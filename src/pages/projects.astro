@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTable from '../components/ProjectTable.astro';
+import { projects, cats } from '../data/projects.js';
+---
+<Base title="수행실적" description="은행, 저축은행, 보험, 카드, 공공기관에서 수행한 비에스엔텍의 시스템 구축, 솔루션 공급, 유지보수 실적입니다.">
+  <section class="band blue"><p style="font-weight:650;margin-bottom:12px">수행실적</p><h1>2016년부터 이어온 금융 시스템 구축 기록</h1><p class="lead" style="margin-top:20px;color:#e6e9ff">시스템 구축과 솔루션 공급, 유지보수 실적을 분야별로 확인할 수 있습니다.</p></section>
+  <section class="band">
+    <div class="filter" role="group" aria-label="분야 선택"><button type="button" data-f="" aria-pressed="true">전체</button>{Object.entries(cats).map(([k, v]) => <button type="button" data-f={k} aria-pressed="false">{v}</button>)}</div>
+    <ProjectTable items={projects} showCat />
+  </section>
+  <script>
+    const bs = document.querySelectorAll<HTMLButtonElement>('[data-f]');
+    bs.forEach((b) => b.addEventListener('click', () => {
+      bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('tr[data-cat]').forEach((r) => { r.hidden = !!b.dataset.f && r.dataset.cat !== b.dataset.f; });
+    }));
+  </script>
+</Base>

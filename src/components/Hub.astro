@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+const { title, heading, lead, items, base } = Astro.props;
+---
+<Base title={title} description={lead}>
+  <section class="band blue"><p style="font-weight:650;margin-bottom:12px">{title}</p><h1>{heading}</h1><p class="lead" style="margin-top:20px;color:#e6e9ff">{lead}</p></section>
+  <section class="band">
+    <div class="rows">{items.map((i) => (
+      <a href={`${base}${i.slug}/`}><h3>{i.problem ?? i.name}{i.status && <span class="tag" style="color:var(--blue)">{i.status}</span>}</h3>
+        <p>{i.problem ? <><strong style="color:var(--ink)">{i.name}</strong> ({i.maker} {i.role})<br />{i.lead}</> : i.lead}</p><span class="go" aria-hidden="true">→</span></a>))}</div>
+  </section>
+</Base>

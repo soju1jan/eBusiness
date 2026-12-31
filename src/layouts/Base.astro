@@ -1,0 +1,74 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/global.css';
+import { company, nav } from '../data/site.js';
+const { title, description, noindex = false, cta = true, topic = '' } = Astro.props;
+const path = Astro.url.pathname;
+const full = path === '/' ? title : `${title} | 비에스엔텍`;
+const url = new URL(path, Astro.site).href;
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '주식회사 비에스엔텍', alternateName: 'BSnTech', url: Astro.site.href, logo: new URL('/logo.png', Astro.site).href, telephone: '+82-2-592-7993', email: company.email, address: { '@type': 'PostalAddress', addressCountry: 'KR', addressLocality: '서울특별시 서초구', streetAddress: '서운로 19 서초월드빌딩 1307~1310호' } };
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="비에스엔텍" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+  <meta name="theme-color" content="#0a1fe0" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />}
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/"><img src="/logo.png" width="484" height="108" alt="비에스엔텍 홈" /></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴">
+      <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M0 2h26M0 10h26M0 18h26" stroke="currentColor" stroke-width="2.5" /></svg>
+    </button>
+    <nav id="nav" aria-label="주 메뉴">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn" href="/contact/">상담 문의</a>
+    </nav>
+  </header>
+  <main>
+    <slot />
+    {cta && (
+      <section class="band blue">
+        <div class="head" style="margin:0;align-items:center">
+          <div><h2>검토 중인 업무가 있다면 알려 주세요</h2><p class="sub" style="margin-top:10px">업무 상황과 일정을 남겨 주시면 담당자가 확인하고 연락드립니다.</p></div>
+          <a class="btn" href={topic ? `/contact/?topic=${encodeURIComponent(topic)}` : '/contact/'}>상담 문의</a>
+        </div>
+      </section>
+    )}
+  </main>
+  <footer>
+    <div class="band">
+      <div>
+        <b>{company.name}</b>
+        <p style="margin-top:12px">{company.address}<br />대표이사 {company.ceo} · 사업자등록번호 {company.regNo}<br />전화 {company.tel} · 팩스 {company.fax}<br />{company.email}</p>
+        <p style="margin-top:16px">© BSnTech. All rights reserved.</p>
+      </div>
+      <nav aria-label="하단 메뉴">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/contact/">상담 문의</a>
+        <a href="/privacy/"><strong>개인정보처리방침</strong></a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const b = document.querySelector<HTMLButtonElement>('.menu')!;
+    const n = document.getElementById('nav')!;
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', String(n.classList.toggle('open'))));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+  </script>
+</body>
+</html>

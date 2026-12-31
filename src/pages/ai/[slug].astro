@@ -1,0 +1,6 @@
+---
+import Detail from '../../components/Detail.astro';
+import { ai } from '../../data/ai.js';
+export const getStaticPaths = () => ai.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+---
+<Detail item={Astro.props.item} parent={{ href: '/ai/', label: 'AI·신사업' }} />
