@@ -40,6 +40,7 @@ import { company, topics } from "../data/site.js";
         netlify-honeypot="website"
       >
         <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="subject" value="[비에스엔텍 홈페이지] 신규 상담 문의" />
         <p class="hide" aria-hidden="true">
           <label
             >비워 두세요<input
@@ -48,13 +49,13 @@ import { company, topics } from "../data/site.js";
               autocomplete="off"
             /></label>
         </p>
-        <label for="topic" class="full"
-          >관심 분야<select id="topic" name="topic"
-            ><option value="">선택하지 않음</option>{
-              topics.map((t) => <option value={t}>{t}</option>)
-            }</select
-          ></label
-        >
+        <div class="full">
+          <label for="topic" style="margin:0">관심 분야</label>
+          <select id="topic" name="topic">
+            <option value="">선택하지 않음</option>
+            {topics.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
         <label for="company"
           >회사명<input
             id="company"
@@ -137,6 +138,13 @@ import { company, topics } from "../data/site.js";
         status.textContent = "회사명, 담당자명, 문의 내용을 입력해 주세요.";
         return;
       }
+      // Keep user input on one line and out of Netlify subject placeholders.
+      const companyName = Array.from(body.get("company")!
+        .replace(/[\p{Cc}\p{Cf}|%{}]+/gu, " ")
+        .replace(/\s+/g, " ").trim()).slice(0, 40).join("");
+      const topic = s.value || "일반 문의";
+      const subject = form.querySelector<HTMLInputElement>('input[name="subject"]')!;
+      body.set("subject", [subject.defaultValue, topic, companyName].filter(Boolean).join(" | "));
       send.disabled = true;
       send.textContent = "전송 중…";
       try {
