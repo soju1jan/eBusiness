@@ -1,44 +1,170 @@
 ---
-import Base from '../layouts/Base.astro';
-import ProjectTable from './ProjectTable.astro';
-import { projects } from '../data/projects.js';
-const { item, parent } = Astro.props;
-const related = item.cat ? projects.filter((p) => p.cat === item.cat).slice(0, 8) : [];
-const steps = [['기술 미팅', '업무 상황과 현재 구성을 확인합니다.'], ['대상 협의', '적용할 업무와 확인할 기준을 정합니다.'], ['PoC', '고객 환경에서 기능과 효과를 검증합니다.'], ['구축·안정화', '연동, 시험, 교육을 거쳐 운영에 반영합니다.']];
+import Base from "../layouts/Base.astro";
+import details from "../data/details.json";
+import { contact, payments } from "../data/site.js";
+const { id } = Astro.props;
+const { meta, intro, steps, second, cards, faq, questions, end } = details[id];
+const [, name, label, title, description, cta, link, a, b] = meta;
+const art = import.meta.glob("../data/*.svg", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+const finance = id === "F00";
+const href = contact(name);
+const links = [
+  "/cases/payments/",
+  "/business/core/",
+  "/business/integration/",
+  "/business/governance/",
+  "/business/governance/#asset",
+];
 ---
-<Base title={item.name} description={item.lead} topic={item.short ?? item.name}>
-  <section class="band blue">
-    <p class="crumb"><a href={parent.href}>{parent.label}</a></p>
-    <div class="hero" style="padding:0">
-      <div>
-        <p style="font-weight:650;margin-bottom:12px">{item.name}{item.role && <span class="tag">{item.maker} {item.role}</span>}{item.status && <span class="tag">{item.status}</span>}</p>
-        <h1 style="font-size:clamp(30px,3.7vw,46px)">{item.title}</h1>
-        <p class="lead">{item.lead}</p>
+
+<Base title={name} description={description} topic={name}>
+  <div style={"--a:" + a + ";--b:" + b}>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <div class="kicker">{label}</div><h1
+            class:list={{ product: id.startsWith("P") }}
+            set:html={title}
+          />
+          <p>{description}</p><div class="actions">
+            <a class="action" href={href}>{cta}</a><a
+              href="#lab"
+              class="action alt">{link}</a>
+          </div>
+        </div>
+        <Fragment set:html={art["../data/" + id + ".svg"]} />
       </div>
-      <ol class="flow" aria-label="처리 흐름">{item.flow.map((f) => <li>{f}</li>)}</ol>
     </div>
-  </section>
-  <section class="band">
-    <div class="two"><h2>이런 과제를 다룹니다</h2><ul class="issues">{item.issues.map((i) => <li>{i}</li>)}</ul></div>
-  </section>
-  <section class="band tint">
-    <div class="head"><h2>{item.role ? '주요 기능' : item.status ? '설계 방향' : '수행 범위'}</h2></div>
-    <div class="grid" style={item.scope.length === 4 ? 'grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))' : ''}>{item.scope.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
-  </section>
-  {item.checks && (
-    <section class="band">
-      <div class="two"><h2>금융권 도입 전에 함께 확인합니다</h2><ul class="issues">{item.checks.map((i) => <li>{i}</li>)}</ul></div>
+    <section class="wrap" id="lab">
+      <div class="kicker">{intro[0]}</div><h2>{intro[1]}</h2><p>{intro[2]}</p>
+      <div class="lab">
+        <div class="tabs">
+          {
+            steps.map(([t], i) => (
+              <button data-step={i} aria-pressed={i === 0}>
+                <span class="num">0{i + 1}</span>
+                {t}
+              </button>
+            ))
+          }
+        </div>
+        <div class="panel" aria-live="polite">
+          {
+            steps.map(([t, h, p, f], i) => (
+              <div data-panel={i} hidden={i !== 0}>
+                <>
+                  <strong>
+                    0{i + 1}　/　{t}
+                  </strong>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </>
+                <div class="flow">
+                  {f.split(" / ").map((item, j) => (
+                    <>
+                      {j > 0 && <span>→</span>}
+                      <b>{item}</b>
+                    </>
+                  ))}
+                </div>
+                {finance && (
+                  <a class="openCase" href={links[i]}>
+                    관련 업무 보기 →
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </section>
-    <section class="band tint">
-      <div class="head"><h2>도입 절차</h2></div>
-      <ol class="steps">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <section class="band" id="cases">
+      <div class="wrap">
+        <div class="kicker">{second[0]}</div><h2>{second[1]}</h2><p>
+          {second[2]}
+        </p>
+        <div class="cards">
+          {
+            cards.map(([h, t, p], i) => (
+              <div class="card">
+                <p>{p}</p>
+                {finance && (
+                  <a
+                    class="openCase"
+                    href={
+                      [
+                        "/cases/iso-20022/",
+                        "/projects/open-api/",
+                        "/projects/edms/",
+                      ][i]
+                    }
+                  >
+                    사례 보기 →
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+        {
+          finance && (
+            <div class="related">
+              {payments.map(([url, text]) => (
+                <a href={url}>{text} ↗</a>
+              ))}
+            </div>
+          )
+        }
+      </div>
     </section>
-  )}
-  {item.note && <section class="band"><div class="two"><h2>{item.note.title}</h2><p class="lead" style="max-width:38em">{item.note.text}</p></div></section>}
-  {related.length > 0 && (
-    <section class="band">
-      <div class="head"><h2>관련 수행실적</h2><a class="more" href="/projects/">전체 실적 보기</a></div>
-      <ProjectTable items={related} />
+    <section class="wrap faq">
+      <div><div class="kicker">{faq[0]}</div><h2>{faq[1]}</h2></div><div>
+        {
+          questions.map(([h, p], i) => (
+            <details open={i === 0}>
+              <>
+                <summary>{h}</summary>
+                <p>{p}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
     </section>
-  )}
+    {
+      !finance && (
+        <div class="process">
+          <div class="wrap">
+            <>
+              <h3>도입 검토 절차</h3>
+              <ol>
+                {[
+                  "기술 미팅|현재 업무와 연계 환경을 확인합니다.",
+                  "범위 협의|검토할 대상과 평가 기준을 정합니다.",
+                  "시범 검증|예제 데이터로 적용 가능성을 검토합니다.",
+                  "구축 계획|검증 결과에 따라 연동과 운영 범위를 협의합니다.",
+                ].map((x, j) => (
+                  <li>
+                    <b>
+                      0{j + 1}　{x.split("|")[0]}
+                    </b>
+                    <p>{x.split("|")[1]}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          </div>
+        </div>
+      )
+    }
+    <div class="end">
+      <div class="wrap">
+        <h2>{end}</h2><a href={href} class="action">{cta}</a>
+      </div>
+    </div>
+  </div>
 </Base>

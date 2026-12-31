@@ -1,5 +1,14 @@
 ---
-import Hub from '../../components/Hub.astro';
-import { solutions } from '../../data/solutions.js';
+import Hub from "../../components/Hub.astro";
+import { solutions } from "../../data/catalog.js";
 ---
-<Hub title="솔루션" heading="해결할 과제에서 출발해 제품을 고릅니다" lead="개발 생산성, 보안관제, 접근통제, 침해 확산 방지, 데이터 암호화 분야의 솔루션을 금융권 환경에 맞춰 공급하고 구축합니다." items={solutions} base="/solutions/" />
+
+<Hub
+  title="과제로 찾는 솔루션"
+  description="금융기관의 개발, 보안, 데이터 보호 과제에 맞는 제품과 기술을 확인하세요."
+  items={solutions.map(([slug, label, text]) => [
+    "/solutions/" + slug + "/",
+    label,
+    text,
+  ])}
+/>

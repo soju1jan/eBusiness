@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { services } from "../data/catalog.js";
+import { contact } from "../data/site.js";
+export function getStaticPaths() {
+  return services.map((item) => ({
+    params: { service: item[0] },
+    props: { item },
+  }));
+}
+const [, category, title, topic, description, rows, url, label] =
+  Astro.props.item;
+---
+
+<Base title={title} description={description} topic={topic}>
+  <section class="blue">
+    <div class="wrap">
+      <strong>{category}</strong><h1>{title}</h1><p>{description}</p>
+      <a class="action" href={contact(topic)}>{topic} 상담</a>
+    </div>
+  </section>
+  <section class="wrap checks">
+    <div class="kicker">{category}</div><h2>업무별 검토 항목</h2><div
+      class="checklist"
+    >
+      {
+        rows.map(([h, p], i) => (
+          <div id={i === 1 ? "asset" : undefined}>
+            <>
+              <em>0{i + 1}</em>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </>
+          </div>
+        ))
+      }
+    </div><a class="openCase" href={url}>{label} →</a>
+  </section>
+</Base>

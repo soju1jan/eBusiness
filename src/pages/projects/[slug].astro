@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { records, groups, slugs } from "../../data/projects.js";
+export function getStaticPaths() {
+  return slugs.map((slug, i) => ({
+    params: { slug },
+    props: { row: records[i + 3] },
+  }));
+}
+const [g, title, role, description, url] = Astro.props.row;
+---
+
+<Base title={title} description={description} topic="금융 IT">
+  <section class="blue">
+    <div class="wrap">
+      <a href={"/projects/?group=" + g}>← {groups[g]} 수행실적</a><h1>
+        {title}
+      </h1><p>{role}</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>사업 참여 범위</h2><p>{description}</p><div class="actions">
+      <a href={url} class="action"
+        >{url.startsWith("/contact") ? "관련 상담" : "관련 업무 보기"}</a
+      ><a href="/projects/" class="openCase">수행실적 목록</a>
+    </div>
+  </section>
+</Base>

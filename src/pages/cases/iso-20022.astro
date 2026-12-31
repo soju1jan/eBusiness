@@ -1,0 +1,127 @@
+---
+import Base from "../../layouts/Base.astro";
+import { payments } from "../../data/site.js";
+---
+
+<Base
+  title="한은망 ISO 20022 지급결제 표준 전환"
+  topic="ISO 20022"
+  description="비에스엔텍은 국내 금융기관의 한은망 ISO 20022 도입을 위한 시스템 구축에 주사업자로 참여했습니다."
+  pay="R01"
+  ><div class="case">
+    <div class="lead">
+      <div class="wrap">
+        <div class="titleblock">
+          <div class="kicker">금융 IT　 /　 대표 수행사례</div>
+          <h1>한은망 ISO 20022<br />지급결제 표준 전환</h1>
+          <p>
+            비에스엔텍은 국내 금융기관의 한은망 ISO 20022 도입을 위한 시스템
+            구축에 주사업자로 참여했습니다.
+          </p>
+          <div class="actions">
+            <a class="action" href="#lab">전문 변환 예시 보기</a><a
+              class="action alt"
+              href="/contact/?topic=ISO%2020022">유사 사업 문의</a>
+          </div>
+        </div>
+        <img class="glass" alt="" src="/glass.webp" />
+      </div>
+    </div>
+    <div class="facts">
+      <div class="wrap">
+        <div>사업 분야<b>지급결제 · 대외계</b></div><div>
+          참여 역할<b>주사업자</b>
+        </div><div>전환 대상<b>한은망 결제 전문</b></div><div>
+          메시지 표준<b>ISO 20022</b>
+        </div>
+      </div>
+    </div>
+    <section class="wrap story">
+      <div>
+        <div class="kicker">01　/　전환 과제</div><h2>
+          전문 형식이 바뀌어도<br />거래의 의미는 같아야 합니다.
+        </h2>
+      </div>
+      <div>
+        <p>
+          결제 전문은 금융기관이 거래 정보를 주고받는 메시지입니다. 기존
+          시스템에서 ‘금액’으로 관리하던 값을 새 전문에 담을 때는 금액이 어떤
+          통화로 표시되는지까지 함께 살펴야 합니다.
+        </p><p>
+          한은망 표준 전환에서는 내부 시스템의 각 항목이 새 XML 메시지의 어디에
+          들어가는지 정하고, 변환 전후에 같은 거래를 가리키는지 검증하는 일이
+          중요합니다.
+        </p>
+      </div>
+    </section>
+    <section class="band" id="lab">
+      <div class="wrap">
+        <div class="kicker">02　/　가상 거래로 보는 전문 변환</div>
+        <h2>같은 거래가 어떻게 달라 보일까요?</h2><p>
+          10만 원을 보내는 가상 거래입니다. 아래 상황을 선택해 변환 결과를
+          비교해 보세요.
+        </p>
+        <div class="switch">
+          <button data-sim="0">정상 변환</button><button data-sim="1"
+            >금액 불일치</button
+          ><button data-sim="2">거래번호 누락</button>
+        </div>
+        <div id="display" aria-live="polite"></div>
+        <div class="note">
+          이해를 돕기 위해 만든 가상 데이터와 간소화한 XML입니다. 실제 한은망
+          전문 규격이나 고객 시스템 화면과는 다릅니다.
+        </div>
+      </div>
+    </section>
+    <section class="wrap checks">
+      <div class="kicker">03　/　검증 관점</div><h2>
+        전환 과정에서 무엇을 확인할까요?
+      </h2>
+      <div class="checklist">
+        <div>
+          <em>01</em><h3>항목 대응</h3><p>
+            내부 거래번호와 금액, 통화가 새 전문의 어느 항목에 연결되는지
+            정리합니다. 필수값이 비어 있을 때 처리 기준도 함께 정합니다.
+          </p>
+        </div>
+        <div>
+          <em>02</em><h3>변환 결과</h3><p>
+            원본과 변환 결과를 같은 거래번호로 대조합니다. 금액과 통화가
+            일치하는지 확인하고 값이 달라진 항목을 찾습니다.
+          </p>
+        </div>
+        <div>
+          <em>03</em><h3>기관 간 송수신</h3><p>
+            요청과 응답을 연결해 처리 상태를 추적합니다. 응답 지연이나 중복
+            수신이 발생했을 때 운영자가 확인할 기록도 점검합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="more">
+      <div class="wrap">
+        <div>
+          <div class="kicker">관련 연구　/　금융 AI</div><h3>
+            AI가 만든 금융 전문은 어떻게 검토할까요?
+          </h3><p>구축 사업과 별도로 살펴보는 연구 주제입니다.</p>
+        </div><a href="/ai/financial-ai/">연구 내용 보기　↗</a>
+      </div>
+    </div>
+    <div class="related wrap">
+      {
+        payments
+          .filter(([path]) => path !== Astro.url.pathname)
+          .map(([path, label]) => <a href={path}>{label}　↗</a>)
+      }
+    </div><div class="end">
+      <div class="wrap">
+        <div>
+          <h2>지급결제 시스템 전환을 준비하고 계신가요?</h2><p>
+            연계할 기관과 현재 업무를 바탕으로 검토할 범위를 함께 정리합니다.
+          </p>
+        </div><a class="action" href="/contact/?topic=ISO%2020022"
+          >지급결제 구축 상담</a>
+      </div>
+    </div>
+  </div></Base
+>

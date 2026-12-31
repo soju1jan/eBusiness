@@ -1,32 +1,163 @@
 ---
-import Base from '../layouts/Base.astro';
-import { company } from '../data/site.js';
-import { business } from '../data/business.js';
-import { ai } from '../data/ai.js';
-import { solutions } from '../data/solutions.js';
-const topics = [...business, ...ai, ...solutions].map((i) => i.short ?? i.name);
+import Base from "../layouts/Base.astro";
+import { company, topics } from "../data/site.js";
 ---
-<Base title="상담 문의" description="금융 시스템 구축, AI, 보안 솔루션 도입을 검토 중이라면 비에스엔텍에 문의해 주세요." cta={false}>
-  <section class="band blue"><h1>상담 문의</h1><p class="lead" style="margin-top:20px;color:#e6e9ff">검토 중인 업무와 일정을 알려 주세요. 담당자가 확인하고 연락드립니다.</p></section>
-  <section class="band"><div class="two">
-    <div><h2 style="font-size:26px">바로 연락하기</h2><dl class="info" style="margin-top:20px"><dt>전화</dt><dd>{company.tel}</dd><dt>이메일</dt><dd>{company.email}</dd><dt>운영시간</dt><dd>평일 9시~18시</dd></dl></div>
-    <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
-      <input type="hidden" name="form-name" value="contact" />
-      <p class="hide" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off" /></label></p>
-      <label for="topic" class="full">관심 분야<select id="topic" name="topic"><option value="기타">선택하지 않음</option>{topics.map((t) => <option>{t}</option>)}</select></label>
-      <label for="company">회사명<input id="company" name="company" autocomplete="organization" required /></label>
-      <label for="person">담당자명<input id="person" name="name" autocomplete="name" required /></label>
-      <label for="email">이메일<input id="email" name="email" type="email" autocomplete="email" required /></label>
-      <label for="tel">연락처 (선택)<input id="tel" name="tel" type="tel" autocomplete="tel" /></label>
-      <label for="message" class="full">문의 내용<textarea id="message" name="message" rows="6" required></textarea></label>
-      <div class="full tint" style="padding:18px 20px;font-size:15px">수집 항목: 관심 분야(선택), 회사명, 담당자명, 이메일, 연락처(선택), 문의 내용<br />이용 목적: 문의 확인과 답변 · 보유 기간: 문의 처리 완료 후 1년<br />동의하지 않을 수 있으며, 이 경우 온라인 문의는 접수되지 않습니다. 문의 내용은 미국에 있는 Netlify 서버에 저장됩니다. <a href="/privacy/">개인정보처리방침</a></div>
-      <label for="agree" class="agree full"><input id="agree" type="checkbox" name="agree" value="동의" required />개인정보 수집·이용에 동의합니다.</label>
-      <div class="full"><button class="btn" type="submit">문의 보내기</button></div>
-    </form>
-  </div></section>
+
+<Base
+  title="상담 문의"
+  description="금융 시스템 구축, AI, 보안 솔루션 도입을 검토 중이라면 비에스엔텍에 문의해 주세요."
+  cta={false}
+>
+  <section class="blue">
+    <div class="wrap">
+      <h1>상담 문의</h1><p
+        class="intro-copy"
+        style="margin-top:20px;color:#e6e9ff"
+      >
+        검토 중인 업무와 일정을 알려 주세요. 담당자가 확인하고 연락드립니다.
+      </p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="two wrap">
+      <div>
+        <h2 style="font-size:26px">바로 연락하기</h2><dl
+          class="info"
+          style="margin-top:20px"
+        >
+          <dt>전화</dt><dd>
+            <a href={"tel:" + company.tel}>{company.tel}</a>
+          </dd><dt>이메일</dt><dd>
+            <a href={"mailto:" + company.email}>{company.email}</a>
+          </dd>
+        </dl>
+      </div>
+      <form
+        name="contact"
+        method="POST"
+        action="/thanks/"
+        data-netlify="true"
+        netlify-honeypot="website"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hide" aria-hidden="true">
+          <label
+            >비워 두세요<input
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            /></label>
+        </p>
+        <label for="topic" class="full"
+          >관심 분야<select id="topic" name="topic"
+            ><option value="">선택하지 않음</option>{
+              topics.map((t) => <option value={t}>{t}</option>)
+            }</select
+          ></label
+        >
+        <label for="company"
+          >회사명<input
+            id="company"
+            name="company"
+            autocomplete="organization"
+            required
+          /></label
+        >
+        <label for="person"
+          >담당자명<input
+            id="person"
+            name="name"
+            autocomplete="name"
+            required
+          /></label
+        >
+        <label for="email"
+          >이메일<input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          /></label
+        >
+        <label for="tel"
+          >연락처 (선택)<input
+            id="tel"
+            name="tel"
+            type="tel"
+            autocomplete="tel"
+          /></label
+        >
+        <label for="message" class="full"
+          >문의 내용<textarea
+            id="message"
+            name="message"
+            maxlength="3000"
+            placeholder="실제 거래 정보, 소스 코드 및 계정 정보는 제외해 주세요."
+            rows="6"
+            required></textarea></label
+        >
+        <div class="full tint" style="padding:18px 20px;font-size:15px">
+          수집 항목: 관심 분야(선택), 회사명, 담당자명, 이메일, 연락처(선택),
+          문의 내용<br />이용 목적: 문의 확인과 답변 · 보유 기간: 문의 처리 완료
+          후 1년<br />동의하지 않을 수 있으며, 이 경우 온라인 문의는 접수되지
+          않습니다. 문의 내용은 미국에 있는 Netlify 서버에 저장됩니다. <a
+            href="/privacy/">개인정보처리방침</a>
+        </div>
+        <label for="agree" class="agree full"
+          ><input
+            id="agree"
+            type="checkbox"
+            name="agree"
+            value="동의"
+            required
+          />개인정보 수집·이용에 동의합니다.</label
+        >
+        <div class="full">
+          <button class="btn" type="submit">문의 보내기</button>
+        </div>
+        <p id="error" class="full" role="alert"></p>
+      </form>
+    </div>
+  </section>
   <script>
-    const t = new URLSearchParams(location.search).get('topic');
-    const s = document.getElementById('topic') as HTMLSelectElement;
+    const t = new URLSearchParams(location.search).get("topic");
+    const s = document.getElementById("topic") as HTMLSelectElement;
     if (t && [...s.options].some((o) => o.value === t)) s.value = t;
+    const form = document.querySelector("form")!;
+    const send = form.querySelector("button")!;
+    const status = document.getElementById("error")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (send.disabled) return;
+      status.textContent = "";
+      const body = new URLSearchParams();
+      for (const [k, v] of new FormData(form)) body.append(k, String(v).trim());
+      if (["company", "name", "message"].some((k) => !body.get(k))) {
+        status.textContent = "회사명, 담당자명, 문의 내용을 입력해 주세요.";
+        return;
+      }
+      send.disabled = true;
+      send.textContent = "전송 중…";
+      try {
+        const response = await fetch("/thanks/", {
+          method: "POST",
+          body,
+          signal: AbortSignal.timeout(20000),
+        });
+        if (!response.ok) throw new Error();
+        form.reset();
+        location.assign("/thanks/");
+      } catch {
+        status.textContent =
+          "접수 결과를 확인할 수 없습니다. 입력 내용을 확인한 뒤 다시 시도하거나 전화 또는 이메일로 문의해 주세요.";
+        send.disabled = false;
+        send.textContent = "문의 보내기";
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      send.disabled = false;
+      send.textContent = "문의 보내기";
+    });
   </script>
 </Base>

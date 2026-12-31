@@ -1,12 +1,48 @@
 ---
-import Base from '../layouts/Base.astro';
-import { company, history, credentials } from '../data/site.js';
-const values = [['전문성', '은행과 증권, 카드 업무를 경험한 인력이 요구사항을 업무 언어로 이해합니다.'], ['혁신', 'API, 데이터, AI 기술을 금융 업무에 맞게 검증하고 적용합니다.'], ['고객 만족', '오픈 이후의 운영까지 고려해 안정적인 시스템을 만듭니다.'], ['상생 협력', '고객사, 협력사와 오래 이어지는 관계를 지향합니다.']];
+import Base from "../layouts/Base.astro";
+import { company } from "../data/site.js";
 ---
-<Base title="회사소개" description="비에스엔텍은 2015년 설립된 금융 IT 전문기업입니다. 연혁, 인증, 지식재산과 오시는 길을 안내합니다.">
-  <section class="band blue"><p style="font-weight:650;margin-bottom:12px">회사소개</p><h1>금융 현장에서 배운 것을 시스템으로 옮깁니다</h1><p class="lead" style="margin-top:20px;color:#e6e9ff">비에스엔텍은 2015년 설립 이후 은행, 증권, 카드 등 금융회사의 전산 시스템을 새로 구축하고 고도화해 온 금융 IT 전문기업입니다.</p></section>
-  <section class="band"><div class="head"><h2>일하는 기준</h2></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">{values.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div></section>
-  <section class="band tint"><div class="two"><h2>연혁</h2><ol class="years">{history.map(([y, l]) => <li><b>{y}</b><ul>{l.map((t) => <li style="display:block;padding:2px 0;border:0">{t}</li>)}</ul></li>)}</ol></div></section>
-  <section class="band"><div class="head"><h2>인증과 지식재산</h2></div><div class="grid">{credentials.map((c) => <div><h3>{c.name}</h3><p>{c.note}</p></div>)}</div></section>
-  <section class="band tint"><div class="two"><h2>오시는 길</h2><div><dl class="info"><dt>주소</dt><dd>{company.address}</dd><dt>전화</dt><dd>{company.tel}</dd><dt>팩스</dt><dd>{company.fax}</dd><dt>이메일</dt><dd>{company.email}</dd></dl><div class="btns"><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%9A%B4%EB%A1%9C%2019" target="_blank" rel="noopener">네이버 지도에서 보기</a></div></div></div></section>
+
+<Base
+  title="회사소개"
+  description="비에스엔텍의 금융 IT 사업, 기업 인증, 지식재산과 연락처를 소개합니다."
+>
+  <section class="blue">
+    <div class="wrap">
+      <strong>2015년 6월 설립</strong><h1>비에스엔텍</h1><p>
+        은행과 증권사, 카드사의 업무 시스템을 구축하고 IT 솔루션을 공급합니다.
+        지급결제와 전자금융, 데이터 연계 경험을 바탕으로 금융 AI와 정보 보호
+        기술을 연구합니다.
+      </p><a class="action" href="/projects/">수행실적 보기</a>
+    </div>
+  </section>
+  <section class="wrap checks">
+    <h2>기업 인증과 지식재산</h2><div class="checklist">
+      <div>
+        <h3>기업 인증</h3><p>
+          경영혁신형 중소기업 Main-Biz<br />기술혁신형 중소기업 Inno-Biz
+        </p>
+      </div>
+      <div>
+        <h3>프로그램 저작권 등록</h3><p>
+          ISO 20022 도메인 특화 AI 모델 데이터 전처리·학습·검증·배포 프로그램<br
+          />메타데이터 관리 시스템
+        </p>
+      </div>
+      <div>
+        <h3>국내 특허출원</h3><p>
+          AI 에이전트에 기반하여 평가 정보를 생성하는 기술과 조건 검증에 따라
+          알림 메시지 후보를 생성하는 기술
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>본사 안내</h2><p>{company.address}</p><p>
+        <a href={"tel:" + company.tel}>{company.tel}</a>　팩스 {company.fax}
+        <a href={"mailto:" + company.email}>{company.email}</a>
+      </p>
+    </div>
+  </section>
 </Base>

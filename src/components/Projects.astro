@@ -1,0 +1,40 @@
+---
+import { records, groups, slugs } from "../data/projects.js";
+---
+
+<section class="band" id="ref">
+  <div class="wrap">
+    <div class="kicker">PROJECTS</div>
+    <div class="rowtitle">
+      <h2>분야별 수행실적</h2><span id="total" aria-live="polite"
+        >총 {records.length}건</span>
+    </div>
+    <div class="filters" role="group" aria-label="실적 분야">
+      {
+        groups.map((g, i) => (
+          <button data-filter={i} aria-pressed={i === 0}>
+            {g}
+          </button>
+        ))
+      }
+    </div>
+    <div id="records">
+      {
+        records.map(([g, title, role, url], j) => (
+          <a
+            class="entry"
+            data-group={g}
+            href={j < 3 ? url : "/projects/" + slugs[j - 3] + "/"}
+          >
+            <>
+              <span>{groups[g]}</span>
+              <b>{title}</b>
+              <small>{role}</small>
+              <i>↗</i>
+            </>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

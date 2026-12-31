@@ -1,6 +1,0 @@
----
-import Detail from '../../components/Detail.astro';
-import { business } from '../../data/business.js';
-export const getStaticPaths = () => business.map((item) => ({ params: { slug: item.slug }, props: { item } }));
----
-<Detail item={Astro.props.item} parent={{ href: '/business/', label: '사업영역' }} />
