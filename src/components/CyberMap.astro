@@ -1,0 +1,17 @@
+---
+const {p}=Astro.props;
+---
+<svg class="signal" viewBox="0 0 550 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={p.nodes.join(' · ')+' 보안 검토 대상'}>
+<defs><pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a4dcff" opacity=".24"/></pattern>
+<linearGradient id="field" x2=".8" y2="1"><stop stop-color="#245b87"/><stop offset="1" stop-color="#081e44"/></linearGradient></defs>
+<rect width="550" height="338" fill="url(#mesh)"/>
+<g stroke="currentColor" fill="none"><circle cx="275" cy="169" r="130" stroke-dasharray="2 9" opacity=".5"/><circle cx="275" cy="169" r="100" opacity=".25"/>
+{p.nodes.map((label,i)=>{const x=i%2?466:84,y=i<2?74:264;return <g>
+<path d={'M'+x+' '+y+' H'+(i%2?390:160)+' L275 169'} stroke-width="2"/>
+<rect x={x-72} y={y-33} width="144" height="66" rx="13" fill="url(#field)" stroke="#8bbadb"/>
+<circle cx={x-53} cy={y} r="4" fill="currentColor"/>
+<text x={x+6} y={y+7} text-anchor="middle" fill="white" stroke="none" font-size="20" font-weight="650">{label}</text></g>})}
+<circle cx="275" cy="169" r="81" fill="url(#field)" stroke-width="2"/>
+<g transform="translate(275 169)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+{p.slug==='illumio'?<g>{[-28,6].map(y=><rect x="-39" y={y} width="78" height="23" rx="5"/>)}<path d="M-26 -16h5m-5 34h5"/></g>:p.slug==='tgate-nac'?<g><rect x="-35" y="-30" width="70" height="50" rx="5"/><path d="M-44 31h88M-13 -5l9 9 17-18"/></g>:p.slug==='sdp'?<g><rect x="-32" y="-6" width="64" height="44" rx="8"/><path d="M-19 -6v-13a19 19 0 1 1 38 0v13M0 11v11"/></g>:<path d="M0 -40L34 -27V-1Q33 25 0 43Q-33 25 -34 -1V-27ZM-14 0l10 10 20-22"/>}
+</g></g></svg>

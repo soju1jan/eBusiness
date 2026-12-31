@@ -1,0 +1,33 @@
+---
+const people=[
+ ['A','고급','9년 2개월','지급결제 연계 시스템 구축','은행 계정계 서비스 개발','Java · SQL','Oracle','Spring Boot','Kafka','Git'],
+ ['B','특급','14년','기업뱅킹 채널 고도화','카드 승인 시스템 개발','Java · Kotlin','PostgreSQL','Spring','Tomcat','Jenkins'],
+ ['C','중급','6년 1개월','외환 송금 서비스 구축','증권 주문 시스템 개선','Java · Python','DB2','Spring Batch','WebLogic','Git']
+];
+---
+<div class="hc163">
+<b>03　투입 후보 비교　 /　 가상 프로젝트</b>
+<h4>지급결제 연계 프로젝트에 누가 적합할까요?</h4>
+<p>세 명 모두 Java를 사용했습니다. 가상 인력 A의 갱신이 끝난 시점을 가정한 별도 예시입니다. 후보를 두 명 이상 선택해 수행 근거와 기술을 비교하세요.</p>
+<div class="hpeople">{people.map(([id,grade,years,project],i)=><label><input type="checkbox" checked={i!==2} data-person={id}/><strong>가상 인력 {id}</strong><span>{grade} · {years}</span><span>{project}</span></label>)}</div>
+<div class="hcount" role="status"></div>
+<div class="hscroll" tabindex="0" role="region" aria-label="선택 후보 비교표"><table><thead><tr><th>비교 항목</th>{people.map(([id])=><th scope="col" data-col={id}>가상 인력 {id}</th>)}</tr></thead>
+<tbody>{['기술등급','산정 경력','2026년 수행','2025년 수행','개발언어','DBMS','프레임워크','미들웨어','기타 기술'].map((k,j)=><tr><th scope="row">{k}</th>{people.map(row=><td data-col={row[0]}>{row[j+1]}</td>)}</tr>)}</tbody></table></div>
+<div class="hbuttons"><button data-export>선택 후보 비교표 저장 ↓</button><button data-all>모두 선택</button></div>
+</div>
+<script is:inline>
+document.addEventListener('DOMContentLoaded',()=>{
+const card=document.querySelector('.hc163'),all=[...card.querySelectorAll('[data-person]')],save=card.querySelector('[data-export]'),table=card.querySelector('table');
+function update(){
+const ids=all.filter(x=>x.checked).map(x=>x.dataset.person);
+card.querySelectorAll('[data-col]').forEach(e=>e.hidden=!ids.includes(e.dataset.col));
+save.disabled=table.parentElement.hidden=ids.length<2;
+card.querySelector('.hcount').textContent=ids.length+'명 선택　·　'+(ids.length<2?'비교할 후보를 두 명 이상 선택하세요.':'가상 인력 '+ids.join(' · ')+'의 확정 이력 비교');
+}
+all.forEach(x=>x.onchange=update);card.querySelector('[data-all]').onclick=()=>{all.forEach(x=>x.checked=true);update()};
+card.closest('[data-lab]').querySelector('[data-do="reset"]').addEventListener('click',()=>{all.forEach((x,i)=>x.checked=i<2);update()});
+save.onclick=()=>{const txt=[...table.rows].map(r=>[...r.cells].filter(t=>!t.hidden).map(t=>t.textContent).join('\t')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFFHRMS · 후보 비교 체험 · 가상 데이터\r\n'+txt],{type:'text/tab-separated-values;charset=utf-8'}));a.download='HRMS_Sample_Comparison.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+update()
+});
+</script>

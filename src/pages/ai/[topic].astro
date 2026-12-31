@@ -1,0 +1,6 @@
+---
+import RdPage from '../../components/RdPage.astro';
+import {pages} from '../../data/innovation.js';
+export function getStaticPaths(){return pages.slice(1).map(p=>({params:{topic:p.slug},props:{p}}))}
+---
+<RdPage p={Astro.props.p}/>

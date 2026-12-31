@@ -1,0 +1,6 @@
+---
+import CyberPage from '../../components/CyberPage.astro';
+import {pages} from '../../data/cyber.js';
+export function getStaticPaths(){return pages.slice(1).map(p=>({params:{cyber:p.slug},props:{p}}))}
+---
+<CyberPage p={Astro.props.p} />

@@ -1,13 +1,5 @@
 ---
-import Hub from "../components/Hub.astro";
-import { solutions } from "../data/catalog.js";
+import CyberPage from '../components/CyberPage.astro';
+import {pages} from '../data/cyber.js';
 ---
-
-<Hub
-  title="사이버보안"
-  topic="사이버보안"
-  description="관제 담당자의 사건 조사와 사용자 접근 제어, 서버 간 통신 정책을 함께 검토합니다."
-  items={solutions
-    .filter(([slug]) => ["stellar-cyber", "illumio", "tgate"].includes(slug))
-    .map(([slug, label, text]) => ["/solutions/" + slug + "/", label, text])}
-/>
+<CyberPage p={pages[0]} />

@@ -1,0 +1,58 @@
+---
+import {patents} from '../data/sri.js';
+---
+<section id="controls" class="wrap">
+<div class="xeye">SRI　 /　 비에스엔텍 국내 특허출원 2건</div>
+<h2>평가와 알림, 각각 언제 저장할 수 있을까요?</h2>
+<p class="xintro">비에스엔텍은 평가에 사용할 근거를 검증하는 기술과 내부 알림 후보의 생성 조건을 확인하는 기술을 각각 출원했습니다. 평가정보를 저장해도 알림 후보가 자동으로 만들어지지 않습니다.</p>
+<div class="scgrid">
+{patents.map(({key,title,question,intro,checks,number,date,name})=><article data-ctrl={key}>
+<div class="scbar"><span>{key}</span>{title}</div>
+<div class="scbody"><h3>{question}</h3><p>{intro}</p>
+{checks.map(([k,a,b,,d],i)=><label>{k}<select data-error={checks[i][3]}><option>{a}</option><option>{b}</option>{d&&<option>{d}</option>}</select></label>)}
+<div class="scresult" role="status"><strong></strong><div></div></div>
+<div class="scbtn"><button data-ok>모든 조건 충족</button><button data-retry>처음 예시로</button></div>
+<details><summary>국내 출원 {number}</summary><p>{name}</p><p>출원인 ㈜비에스엔텍 · {date} 출원</p></details></div></article>)}
+</div>
+<small>두 체험은 서로 독립된 가상 시나리오입니다. 조건을 바꾸면 판단 예시가 바뀌며 실제 데이터 저장, 위험결과 확정, 메시지 발송은 수행하지 않습니다. 두 기술은 출원 단계입니다.</small>
+<div class="xcallout"><h3>금융기관에서는 어디에 적용할 수 있을까요?</h3><p>여신심사에서는 재무자료의 출처와 대상 기간을 대조하고, 이상거래 탐지나 자금세탁방지 업무에서는 확정된 결과에 대한 중복 알림 요청을 확인하는 방안을 검토할 수 있습니다. 금융기관과의 공동 검증을 위한 제안입니다.</p>
+<a href="/briefs/BSnTECH_H16.3.1_SRI.pdf" download>SRI 기술 소개서　PDF · 2쪽 ↓</a></div>
+</section>
+<script is:inline>
+document.querySelectorAll('[data-ctrl]').forEach(card=>{
+ const fields=[...card.querySelectorAll('select')],p1=card.dataset.ctrl==='P1',box=card.querySelector('.scresult');
+ function draw(){
+ const errors=fields.flatMap((f,i)=>{
+ const v=f.selectedIndex;f.classList.toggle('scbad',v>0);
+ if(v===0||(!p1&&i===1&&v===1))return [];
+ return [v===2?(i===1?'요청 번호가 같지만 내용이 달라 충돌합니다.':'필수 항목이 누락됐습니다.'):f.dataset.error]});
+ const repeat=!p1&&fields[1].selectedIndex===1;
+ box.dataset.state=errors.length?'stop':repeat?'repeat':'pass';
+ box.querySelector('strong').textContent=errors.length?'저장 보류':repeat?'중복 요청 · 추가 0건':p1?'평가정보 저장 가능':'내부 알림 후보 1건 저장 가능';
+ box.querySelector('div').textContent=errors.length?errors.join(' '):repeat?'기존 요청과 같아 후보를 다시 만들지 않습니다.':p1?'평가 범위 안에서만 처리합니다. 위험결과나 알림은 생성하지 않습니다.':'내부 검토용 후보입니다. 메시지를 외부로 보내지 않습니다.';
+ }
+ function reset(isExample){fields.forEach((f,i)=>f.selectedIndex=Number(isExample&&i===(p1?2:1)));draw()}
+ fields.forEach(f=>f.onchange=draw);card.querySelector('[data-ok]').onclick=()=>reset(false);card.querySelector('[data-retry]').onclick=()=>reset(true);reset(true);
+});
+</script>
+<style is:global>
+#controls .scgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px;word-break:keep-all}
+.scgrid article{--tone:#58449d;overflow:hidden;border:1px solid #d3dcef;border-radius:20px;background:white;box-shadow:0 12px 30px #051e4210}
+.scgrid article+article{--tone:#006b68}
+#controls .scbar{position:static;display:flex;align-items:center;gap:15px;color:white;background:linear-gradient(115deg,#0a2247,var(--tone));padding:22px 6%;font-size:22px;font-weight:720;height:auto}
+.scbar span{color:#9ffbea;font-size:16px}
+.scbody{padding:12px 6% 22px}
+#controls .scbody p{font-size:16px;line-height:1.65;margin-bottom:18px}
+.scbody label{display:grid;grid-template-columns:33% 1fr;align-items:center;gap:5px;font-weight:680;border-top:1px solid #e4ebf5;padding:10px 0}
+.scbody select,.scbtn button{font:inherit;color:#152d50;border:1px solid #c4d3e8;border-radius:8px;padding:12px 8px;cursor:pointer;min-width:0;background:#fff;font-size:15px}
+.scbody .scbad{color:#893d07;border-color:#dfae7e;background:#fffbf0}
+.scresult{padding:18px;margin:12px 0 18px;line-height:1.6;background:#e3f9f4;color:#03524c;border-radius:12px;min-height:130px}
+.scresult strong{font-size:20px;display:block;margin-bottom:4px}
+.scresult[data-state=stop]{background:#fff2df;color:#79330a}
+.scresult[data-state=repeat]{background:#ebf3ff;color:#184280}
+.scbtn{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.scbtn button:first-child{background:var(--tone);color:white;border-color:transparent}
+#controls summary{font-size:16px}
+@media(max-width:960px){#controls .scgrid{grid-template-columns:100%}}
+@media(max-width:560px){.scbody label{grid-template-columns:100%;gap:9px}.scbtn button{font-size:14px}#controls .scbar{font-size:19px}}
+</style>

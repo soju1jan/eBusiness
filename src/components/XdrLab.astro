@@ -1,0 +1,15 @@
+---
+import {events} from '../data/xdr.js';
+import Case from './Case161.astro';
+---
+  <div class="xlab">
+   <div class="xtimes" role="group" aria-label="가상 경보 선택">{events.map(([time,source],i)=><button data-step={i} aria-pressed={i===0}><span>{time}</span>{source}</button>)}</div>
+   <div aria-live="polite">{events.map(([time,source,title,desc,check,decision,entity,kind],i)=><div class="xscene" data-panel={i} hidden={i!==0}>
+   <div class="xtrace"><div>CASE　 /　 024 <span>가상 사건</span></div>
+   <h3>{title}</h3><p>{desc}</p>
+   <dl><div><dt>발생 시각</dt><dd>{time}</dd></div><div><dt>연결 정보</dt><dd>{entity}</dd></div><div><dt>관찰 항목</dt><dd>{kind}</dd></div></dl></div>
+   <div class="xnotes"><b>조사할 근거</b><p>{check}</p><b>담당자의 판단</b><p>{decision}</p></div>
+   </div>)}</div>
+  </div>
+  <small>이해를 돕기 위해 재구성한 가상 상황입니다. 실제 금융기관의 기록이나 제품 화면이 아닙니다.</small>
+  <Case/>

@@ -1,0 +1,37 @@
+---
+import Feature from './XdrFeature.astro';
+import Base from '../layouts/Base.astro';
+import CyberMap from './CyberMap.astro';
+import {cards,routes,brief} from '../data/cyber.js';
+import {contact} from '../data/site.js';
+import '../styles/xdr.css';
+import '../styles/cyber.css';
+const {p}=Astro.props,hub=p.slug==='security',ask=contact(p.topic);
+---
+<Base title={p.name+' | '+p.headline} topic={p.topic} description={p.desc}>
+<div class={'xdr cy cy-'+p.slug}>
+<div class="xhero"><div class="wrap"><div>
+<div class="xeye">{p.brand}</div><h1>{p.name}</h1>
+<h2>{p.headline}</h2><p>{p.desc}</p>
+<div class="xactions"><a class="action" href={hub?'#choose':'#practice'}>{hub?'보안 과제로 찾기':'정책 예시 비교'} ↓</a><a class="download" href={brief} download>금융권 소개서 PDF ↓</a></div></div>
+<CyberMap p={p}/></div></div>
+<div class="xjump wrap"><a href="#choose">{hub?'솔루션 선택':'적용 방식'}</a><a href="#practice">금융 업무 예시</a><a href="#poc">PoC 평가 기준</a><a href={ask}>도입 상담 ↗</a></div>
+<section class="wrap" id="choose"><div class="xeye">{hub?'SECURITY PORTFOLIO':'HOW IT WORKS'}</div><h2>{p.title}</h2><p class="xintro">{p.lead}</p>
+{hub?<div class="cselector">{cards.map(([k,name,what,why],i)=><a href={routes[k]}><b>0{i+1}　{what}</b><h3>{name}</h3><p>{why}</p><span>상세 보기　→</span></a>)}</div>:
+<div class="xmap">{p.flow.map(([title,desc],i)=><div><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></div>)}</div>}
+{hub&&<Feature hub/>}
+</section>
+<section class="xsoft" id="practice"><div class="wrap"><div class="xeye">FINANCIAL SCENARIOS</div><h2>{p.caseTitle}</h2><p>상황을 선택해 담당자의 판단과 적용 전에 확인할 조건을 비교해 보세요.</p>
+<div class="xlab">
+<div class="xtimes" role="group" aria-label="업무 상황 선택">{p.cases.map(([label],i)=><button data-step={i} aria-pressed={i===0}>{label}</button>)}</div>
+<div aria-live="polite">{p.cases.map(([label,title,body,tag,action,q],i)=><div class="xscene" data-panel={i} hidden={i!==0}><div class="xtrace"><div>SCENARIO　0{i+1}<span>가상 업무</span></div><h3>{title}</h3><p>{body}</p></div>
+<div class="xnotes"><b>{tag}</b><p>{action}</p><b>담당자 확인 사항</b><p>{q}</p></div></div>)}</div>
+</div><small>금융기관의 도입 검토를 위한 가상 사례입니다. 실제 고객 실적이나 제품의 자동 판정 결과를 의미하지 않습니다.</small></div></section>
+<section class="wrap" id="poc"><div class="xeye">PROOF OF CONCEPT</div><h2>{hub?'정상 업무를 기준으로 검증합니다':p.name+' 시범 검증에서 확인할 세 가지'}</h2>
+<p class="xintro">대표 업무 하나를 선정해 허용해야 할 경우와 제한할 경우를 미리 정의합니다. 시험 구간에서 기존 방식과 결과를 비교하고 예상과 다른 항목은 원인과 조치 방법을 기록합니다.</p>
+<div class="xmetrics"><div class="xmhead"><span>검증 항목</span><span>확인할 결과</span><span>비교 조건</span></div>{p.metrics.map(([k,v,t])=><div><b>{k}</b><p>{v}</p><p>{t}</p></div>)}</div>
+<div class="xcallout"><h3>비에스엔텍과의 기술 미팅</h3><p>대상 업무와 현재 운영 방식, 개선하려는 점을 알려 주세요. 비에스엔텍이 검증 범위를 정리하고 제조사 확인이 필요한 제품 버전과 연계 조건을 구분합니다.</p><a href={brief} download>금융기관 미팅 자료　PDF · 4쪽 ↓</a></div></section>
+<section class="xsoft"><div class="wrap xsplit"><div><div class="xeye">FAQ</div><h2>도입 전 자주 묻는 질문</h2></div><div>{p.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+<div class="crelated wrap"><a href="/security/">사이버보안 전체</a>{cards.filter(([k])=>k!==p.slug).map(([k,n])=><a href={routes[k]}>{n} →</a>)}</div>
+<section class="end"><div class="wrap"><div><h2>{p.name} 도입을 상담하세요.</h2><p>첫 문의에는 내부망 구성도, 원본 로그, 계정 정보를 첨부하지 마세요.</p></div><a class="action" href={ask}>{p.topic} 상담</a></div></section>
+</div></Base>

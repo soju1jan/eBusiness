@@ -1,0 +1,95 @@
+---
+import '../styles/labs.css';
+import FinanceResearch from './FinanceResearch.astro';
+import FinanceReview from './FinanceReview.astro';
+import HrCompare from './HrCompare.astro';
+const {p}=Astro.props,hub=p.slug==='ai';
+const labs=[
+ ['financial-ai','금융 AI','파인튜닝과 검증','프로그램 저작권 등록','비에스엔텍의 ISO 20022 연구 기록과 가상 실습으로 학습부터 응답 검토까지 살펴봅니다. 실제 학습이나 모델 호출은 수행하지 않습니다.'],
+ ['hrms','HRMS','기술경력서 검토','자체 개발 · 사내 활용','접수, 동일인 확인, 갱신 확정, 제안용 출력으로 이어지는 사내 업무를 가상 인력으로 따라갑니다.'],
+ ['sri','SRI','반도체 기업 비교','개발 중 · 관련 기술 특허출원','두 기업의 매출 대비 재고 비율을 비교하고, 계산에 사용한 가상 재무 수치를 추적합니다.']
+];
+---
+<div class="labs163" data-hub={hub?'yes':'no'}>
+{hub&&<div class="lmenu" role="group" aria-label="체험 분야">{labs.map(([slug,name,title],i)=><button data-labkey={slug} aria-pressed={i===0}><span>0{i+1}　{name}</span>{title}</button>)}</div>}
+{labs.filter(([slug])=>hub||slug===p.slug).map(([slug,name,title,status,intro],i)=>
+<div class={'lcard '+slug} data-lab={slug} hidden={i!==0}>
+<div class="lhead"><div><span>BSnTECH　/　{name}</span><h3>{title}</h3></div><strong>{status}</strong></div>
+<div class="lintro">{intro}</div>
+{slug==='financial-ai'&&<><FinanceResearch/><FinanceReview/></>}
+{slug==='financial-ai'&&<div class="lgrid">
+<div><b>01　별도 실습 · 가상 거래</b><h4>어떤 항목을 바꿔 볼까요?</h4>
+<p>원본은 추적 번호 TX-042가 있는 원화 120만 원 이체 요청입니다. 아래 값으로 오류를 만들어 보세요.</p>
+{[['거래 추적 번호','TX-042','누락'],['통화','KRW','USD'],['금액','1,200,000','120,000']].map(([k,a,b],i)=><label class="lselect">{k}<select data-field={i}><option selected={i!==1}>{a}</option><option selected={i===1}>{b}</option></select></label>)}
+<button class="lprimary" data-do="verify">원본과 대조하기 →</button></div>
+<div class="ldark"><span>02　검증 결과　 /　 가상 메시지</span>
+<div aria-live="polite" data-out="validation"></div>
+<button data-do="restore">원본 값으로 수정 후 재검증</button></div>
+</div>}
+{slug==='hrms'&&<div class="lgrid">
+<div><b>01　접수 문서 대조</b><h4>새 경력을 기존 인력에 반영할까요?</h4>
+<p>가상 인력 A의 최신 경력서에 지급결제 연계 경험이 추가됐습니다. 동일인 여부는 담당자가 확인합니다.</p>
+<div class="lline">기존 프로필<strong>Java · 계정계 개발</strong></div><div class="lline">추가 경력<strong>지급결제 연계 · 12개월</strong></div>
+<label class="lcheck"><input type="checkbox" data-identity/>기존 인력 A와 동일인임을 확인했습니다.</label>
+<div class="lbuttons"><button data-do="update" class="lprimary" disabled>갱신 확정</button><button data-do="hold">확정 보류</button></div></div>
+<div class="ldark"><span>02　확정 인력 검색</span>
+<h4 data-out="state" aria-live="polite">접수 · 검토 중</h4>
+<label class="lselect">검색 조건<select data-search><option>지급결제 연계</option><option>Java</option></select></label>
+<div data-out="candidate" aria-live="polite"></div>
+<button data-do="profile" disabled>제안용 경력 요약 저장 ↓</button></div>
+</div>}
+{slug==='sri'&&<div class="lgrid">
+<div><b>01　가상 기업 A와 B</b><h4>같은 재고 증가, 다른 매출 흐름</h4>
+<p>두 기업의 기준 분기는 재고 100억 원, 매출 500억 원입니다. 비교 분기 A는 두 값이 모두 10% 증가합니다.</p>
+<label class="lslide">B 매출 증가율 <output id="growth"></output><input id="rdslider" type="range" min="-30" max="30" value="10"/></label>
+<label class="lslide">B 재고 증가율 <output id="igrowth"></output><input id="inventory163" type="range" min="-20" max="40" value="10"/></label>
+<div class="lbuttons"><button data-do="flat">B 매출 정체</button><button data-do="rise">B 매출 20% 증가</button></div></div>
+<div class="ldark"><span>02　분기 매출 대비 재고 비율</span>
+<div class="lbars" aria-live="polite">{['기준 분기','기업 A','기업 B'].map((t,i)=><div><div>{t}<strong id={i===2?'ratio':undefined}>20.00%</strong></div><div class="ltrack"><i></i></div></div>)}</div>
+<p data-out="interpret"></p>
+<details><summary>계산식과 가상 원자료 보기</summary><div data-out="math"></div></details>
+</div></div>}
+{slug==='hrms'&&<HrCompare/>}
+{slug==='sri'&&!p.center&&<div class="lfoot"><a href={hub?'/ai/sri/#controls':'#controls'}>평가 근거와 알림 후보 검증 체험 →</a></div>}
+<div class="lfoot"><button data-do="reset">↻　다시 체험하기</button>
+{hub?<a href={'/ai/'+slug+'/'}>{name} 개발 현황 보기 →</a>:<a href="/ai/#practice">다른 자체 기술 체험하기 →</a>}</div>
+</div>)}
+</div>
+<script is:inline>
+(()=>{
+const root=document.querySelector('.labs163'),cards=root.querySelectorAll('[data-lab]'),keys=root.querySelectorAll('[data-labkey]');
+keys.forEach(b=>b.onclick=()=>{keys.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));cards.forEach(c=>c.hidden=c.dataset.lab!==b.dataset.labkey)});
+for(const c of cards){
+const q=s=>c.querySelector(s),out=k=>q('[data-out="'+k+'"]'),act=k=>q('[data-do="'+k+'"]');
+if(c.dataset.lab==='financial-ai'){
+ const fields=[...c.querySelectorAll('[data-field]')],original=fields.map(f=>f.options[0].value),names=['추적 번호','통화','금액'];
+ function validate(){
+ const ok=fields.map((f,i)=>f.value===original[i]),count=ok.filter(Boolean).length;
+ out('validation').innerHTML='<h4>'+count+'/3 일치　·　'+(count===3?'세 항목 일치':'수정 필요')+'</h4>'+fields.map((f,i)=>'<div class="lline '+(ok[i]?'':'lwarn')+'">'+names[i]+'<strong>'+f.value+' · '+(ok[i]?'일치':i===0?'필수값 누락':'불일치')+'</strong></div>').join('')+'<p>'+(count===3?'요청과 세 값이 같습니다. 전체 메시지 구조와 업무 규칙은 별도 검증 대상입니다.':ok.map((v,i)=>v?'':names[i]+' 항목의 원본 값은 '+original[i]+'입니다.').join(' '))+'</p>';
+ }
+ fields.forEach(f=>f.onchange=()=>{out('validation').textContent='값이 바뀌었습니다. 원본과 다시 대조하세요.'});
+ act('verify').onclick=validate;act('restore').onclick=()=>{fields.forEach(f=>f.selectedIndex=0);validate()};
+ act('reset').onclick=()=>{fields.forEach((f,i)=>f.selectedIndex=Number(i===1));validate()};validate();
+}
+if(c.dataset.lab==='hrms'){
+ const id=q('[data-identity]'),search=q('[data-search]');let done=false;
+ function find(){const hit=done||search.selectedIndex===1;
+ out('candidate').innerHTML=hit?'<h4>1명　·　가상 인력 A</h4><p>Java · 계정계 개발'+(done?' · 지급결제 연계 12개월':' · 기존 확정 이력')+'</p>':'<h4>0명　·　추가 경력 미반영</h4><p>확정 전에는 기존 경력만 검색됩니다. Java로 검색하거나 동일인 확인 후 갱신하세요.</p>';act('profile').disabled=!hit}
+ id.onchange=()=>act('update').disabled=!id.checked;
+ act('hold').onclick=()=>{id.checked=false;act('update').disabled=true;out('state').textContent='확정 보류 · 동일인 재확인 필요';find()};
+ act('update').onclick=()=>{if(!id.checked)return;done=true;id.disabled=act('hold').disabled=act('update').disabled=true;out('state').textContent='갱신 완료 · 새 경력 반영';find()};
+ search.onchange=find;act('reset').onclick=()=>{done=false;id.checked=id.disabled=act('hold').disabled=false;act('update').disabled=true;search.selectedIndex=0;out('state').textContent='접수 · 검토 중';find()};
+ act('profile').onclick=()=>{const a=document.createElement('a');a.download='BSnTECH_HRMS_Sample.txt';a.href=URL.createObjectURL(new Blob(['\uFEFF비에스엔텍 HRMS | 가상 인력 A · 제안용 경력 요약 예시\r\nJava · 계정계 개발'+(done?'\r\n지급결제 연계 · 12개월':'')+'\r\n실제 제안에 사용할 수 없는 가상 자료입니다.'],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};find();
+}
+if(c.dataset.lab==='sri'){
+ const sales=q('#rdslider'),inventory=q('#inventory163'),fmt=x=>(x>0?'+':'')+x+'%';
+ function calc(){const x=+sales.value,y=+inventory.value,s=500+5*x,i=100+y,r=i*100/s,d=r-20;
+ q('#growth').textContent=fmt(x);q('#igrowth').textContent=fmt(y);q('#ratio').textContent=r.toFixed(2)+'%';
+ c.querySelectorAll('.ltrack i').forEach((bar,k)=>bar.style.width=((k===2?r:20)/40*100)+'%');
+ out('interpret').textContent=Math.abs(d)<.0001?'두 기업의 비율이 같습니다. 재고와 매출이 같은 비율로 변했습니다.':'B의 비율이 A보다 '+Math.abs(d).toFixed(2)+'%p '+(d>0?'높습니다. 매출에 비해 재고가 늘어난 배경을 확인하세요.':'낮습니다. 매출과 재고 각각의 변화를 확인하세요.');
+ out('math').textContent='가상 재무자료 · 단위 억 원\n기준　100 ÷ 500 × 100 = 20%\nA　110 ÷ 550 × 100 = 20%\nB　'+i+' ÷ '+s+' × 100 = '+r.toFixed(2)+'%\n분기 말 재고를 해당 분기 매출로 나눕니다.'}
+ sales.oninput=inventory.oninput=calc;act('flat').onclick=()=>{sales.value=0;calc()};act('rise').onclick=()=>{sales.value=20;calc()};act('reset').onclick=()=>{inventory.value=sales.value=10;q('details').open=false;calc()};calc()
+}
+}
+})();
+</script>

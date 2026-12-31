@@ -1,294 +1,67 @@
 ---
+import GoFeature from "../components/AiseFeature.astro";
+import Feature from '../components/XdrFeature.astro';
+import {demos} from "../data/experience.js";
 import Base from "../layouts/Base.astro";
-import Projects from "../components/Projects.astro";
-import { areas } from "../data/projects.js";
+import Directory from "../components/Directory.astro";
+import {cases,works,sectors} from "../data/home.js";
+import "../styles/home.css";
 ---
-
-<Base
-  title="비에스엔텍 | 금융 IT와 지급결제 전문사업"
-  description="비에스엔텍의 금융 IT, 한은망 ISO 20022, CLS, 역외 원화결제 사업과 금융 AI, 보안 솔루션을 소개합니다."
->
-  <div class="front">
-    <div class="panorama">
-      <div class="wrap">
-        <div class="kicker">FINANCIAL TECHNOLOGY</div>
-        <h1>금융 거래를 연결하고,<br />데이터를 지킵니다.</h1>
-        <p>
-          비에스엔텍은 금융기관의 창구와 결제망을 연결합니다.<br /> 금융 IT 구축 경험을
-          바탕으로 AI와 보안 기술을 제공합니다.
-        </p>
-        <div class="actions">
-          <a class="action" href="/cases/payments/">지급결제 사례 보기</a><a
-            class="action alt"
-            href="/projects/">수행실적 찾기</a>
-        </div>
-      </div>
-    </div>
-    <div class="quick wrap">
-      <a href="/business/"><b>금융 IT</b>지급결제와 시스템 연계</a>
-      <a href="/ai/"><b>AI·신사업</b>금융 AI와 산업 분석</a>
-      <a href="/security/"><b>사이버보안</b>통합관제와 사건 분석</a>
-      <a href="/solutions/cryptolab/"><b>동형암호</b>암호화된 문서 검색</a>
-    </div>
-    <section class="band spotlight">
-      <div class="wrap">
-        <div class="kicker">PAYMENT SYSTEMS</div><div class="rowtitle">
-          <h2>지급결제 전문사업</h2><a href="/cases/payments/"
-            >세 사업 비교하기　→</a>
-        </div><p>
-          비에스엔텍이 주사업자로 참여한 금융기관의 지급결제 사업입니다.
-        </p>
-        <div class="tiles">
-          <a href="/cases/iso-20022/"
-            ><span>01　/　전문 표준화</span><h3>한은망 ISO 20022</h3><p>
-              변환 전후의 거래번호, 금액과 통화를 비교합니다.
-            </p><b>전문 변환 살펴보기　→</b></a
-          >
-          <a href="/cases/cls/"
-            ><span>02　/　외환 동시결제</span><h3>CLS 결제회원 업무</h3><p>
-              수신한 결제예정내역과 내부 자금 기록의 차이를 확인합니다.
-            </p><b>결제자금 대사 살펴보기　→</b></a
-          >
-          <a href="/cases/offshore-krw/"
-            ><span>03　/　원화결제 운영</span><h3>역외 원화결제시스템</h3><p>
-              개별 거래의 응답 지연과 여러 건의 송신 적체를 구분합니다.
-            </p><b>거래 상태 살펴보기　→</b></a>
-        </div>
-      </div>
-    </section>
-    <section class="map wrap" id="areas">
-      <div class="network">
-        <svg
-          viewBox="0 26 660 470"
-          role="img"
-          aria-label="은행 시스템을 중심으로 전자금융, BPR, 내부통제, 결제망, 대외기관, AI와 보안이 연결된 그림"
-          ><path
-            d="M40 100H190L270 180"
-            fill="none"
-            stroke="#fff"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M40 280H250"
-            fill="none"
-            stroke="#fff"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M40 460H190L270 380"
-            fill="none"
-            stroke="#fff"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M620 100H470L390 180"
-            fill="none"
-            stroke="#fff"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M620 280H410"
-            fill="none"
-            stroke="#fff"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M620 460H470L390 380"
-            fill="none"
-            stroke="#4ce1de"
-            stroke-width="8"
-            stroke-linejoin="round"
-            stroke-linecap="round"></path><path
-            d="M212 210L330 128L448 210Z"
-            fill="#fff"></path><path d="M330 128L448 210H330Z" fill="#cdd3ff"
-          ></path><rect x="212" y="210" width="236" height="26" fill="#fff"
-          ></rect><rect x="330" y="210" width="118" height="26" fill="#cdd3ff"
-          ></rect><rect x="226" y="236" width="40" height="120" fill="#fff"
-          ></rect><rect x="250" y="236" width="16" height="120" fill="#cdd3ff"
-          ></rect><rect x="282" y="236" width="40" height="120" fill="#fff"
-          ></rect><rect x="306" y="236" width="16" height="120" fill="#cdd3ff"
-          ></rect><rect x="338" y="236" width="40" height="120" fill="#fff"
-          ></rect><rect x="362" y="236" width="16" height="120" fill="#cdd3ff"
-          ></rect><rect x="394" y="236" width="40" height="120" fill="#fff"
-          ></rect><rect x="418" y="236" width="16" height="120" fill="#cdd3ff"
-          ></rect><rect x="266" y="236" width="16" height="120" fill="#10376c"
-          ></rect><rect x="322" y="236" width="16" height="120" fill="#10376c"
-          ></rect><rect x="378" y="236" width="16" height="120" fill="#10376c"
-          ></rect><rect x="200" y="356" width="260" height="64" fill="#fff"
-          ></rect><rect x="200" y="410" width="260" height="10" fill="#cdd3ff"
-          ></rect><text
-            x="330"
-            y="394"
-            text-anchor="middle"
-            font-size="26"
-            font-weight="750"
-            fill="#10376c">은행 시스템</text
-          ><circle
-            cx="40"
-            cy="100"
-            r="15"
-            fill="#10376c"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="22"
-            y="68"
-            text-anchor="start"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">전자금융·창구</text
-          ><circle
-            cx="40"
-            cy="280"
-            r="15"
-            fill="#10376c"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="22"
-            y="248"
-            text-anchor="start"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">BPR·전자문서</text
-          ><circle
-            cx="40"
-            cy="460"
-            r="15"
-            fill="#10376c"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="22"
-            y="428"
-            text-anchor="start"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">내부통제</text
-          ><circle
-            cx="620"
-            cy="100"
-            r="15"
-            fill="#10376c"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="638"
-            y="68"
-            text-anchor="end"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">결제망</text
-          ><circle
-            cx="620"
-            cy="280"
-            r="15"
-            fill="#10376c"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="638"
-            y="248"
-            text-anchor="end"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">대외기관·API</text
-          ><circle
-            cx="620"
-            cy="460"
-            r="15"
-            fill="#4ce1de"
-            stroke="#fff"
-            stroke-width="7"></circle><text
-            x="638"
-            y="428"
-            text-anchor="end"
-            font-size="27"
-            font-weight="650"
-            fill="#fff">AI·보안</text
-          ></svg>
-      </div><div>
-        <div class="kicker">BANKING SYSTEMS</div><h2>
-          은행 업무로 찾는 사업영역
-        </h2><p>
-          관심 있는 업무를 선택하면 관련 사례와 검토 항목을 볼 수 있습니다.
-        </p><div class="areas">
-          {
-            areas.map(([name], i) => (
-              <button data-area={i} aria-pressed={i === 3}>
-                {name}
-              </button>
-            ))
-          }
-        </div><div class="desc" aria-live="polite">
-          {
-            areas.map(([, desc, text, url], i) => (
-              <div data-description={i} hidden={i !== 3}>
-                <>
-                  <p>{desc}</p>
-                  <a href={url}>{text}　→</a>
-                </>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-    <Projects />
-    <section id="products">
-      <div class="wrap">
-        <div class="kicker">SOLUTIONS</div><h2>과제로 찾는 솔루션</h2>
-        <a href="/solutions/go-aise/"
-          ><span>기존 소스에서 업무 규칙과 변경 범위를 찾고 싶습니다.</span><b
-            >GO AiSE</b
-          ></a
-        >
-        <a href="/solutions/stellar-cyber/"
-          ><span>단말과 네트워크 경보를 한 사건으로 조사하고 싶습니다.</span><b
-            >Open XDR</b
-          ></a
-        >
-        <a href="/solutions/cryptolab/"
-          ><span>사내 지침을 검색할 때 원문 노출을 줄이고 싶습니다.</span><b
-            >동형암호 적용 검토</b
-          ></a>
-      </div>
-    </section>
-    <section id="research" class="wrap">
-      <div class="kicker">RESEARCH & DEVELOPMENT</div><h2>AI와 신사업</h2><div
-        class="studies"
-      >
-        <div>
-          <strong>금융 특화 AI</strong><h3>
-            AI가 만든 결제 전문에서 무엇을 확인할까요?
-          </h3><p>
-            거래번호와 필수 항목이 빠지지 않았는지, XML 구조와 거래 내용이
-            요청에 맞는지 살펴봅니다.
-          </p><a href="/ai/financial-ai/">연구 내용 보기　→</a>
-        </div>
-        <div>
-          <strong>SRI　·　특허출원</strong><h3>
-            재고가 늘었을 때 매출도 함께 늘었을까요?
-          </h3><p>
-            반도체 기업의 재고와 매출을 비교하고 지표의 계산 근거를 추적하는
-            분석 환경을 개발하고 있습니다.
-          </p><a href="/ai/sri/">SRI 살펴보기　→</a>
-        </div>
-      </div>
-    </section>
-    <section class="band" id="company">
-      <div class="wrap">
-        <div class="kicker">BSnTech</div><h2>회사소개</h2><p>
-          2015년 6월 설립된 비에스엔텍은 금융기관의 업무 시스템을 구축하고 IT
-          솔루션을 공급합니다.
-        </p><div class="credentials">
-          <div>기업 인증<b>Main-Biz · Inno-Biz</b></div><div>
-            프로그램 저작권 등록<b>금융 AI · 메타데이터 관리</b>
-          </div><div>국내 특허출원<b>평가정보 생성 · 알림 후보 생성</b></div>
-        </div>
-      </div>
-    </section>
-    <div class="end">
-      <div class="wrap">
-        <h2>어떤 금융 IT 과제를 검토하고 계신가요?</h2><a
-          class="action"
-          href="/contact/">상담 문의</a>
-      </div>
-    </div>
-  </div></Base
->
+<Base title="비에스엔텍 | 금융 IT · AI · 사이버보안" description="한은망 ISO 20022, CLS, 역외 원화결제 주사업자 경험을 바탕으로 금융 AI를 개발하고 보안관제와 동형암호의 금융권 적용을 지원합니다.">
+<div class="h16">
+<section class="sky">
+<div class="wrap">
+<div class="ey16">BSnTECH　 /　 FINANCIAL TECHNOLOGY</div>
+<h1>금융 IT의 경험을<br/><em>AI와 보안으로</em></h1>
+<p>비에스엔텍은 은행의 지급결제 시스템을 구축합니다. 금융 현장의 경험을 바탕으로 결제 전문 검증 프로그램을 개발하고 AI와 보안 기술을 금융 업무에 접목합니다.</p>
+<div class="links16"><a href="#payment" class="action">지급결제 수행사례</a><a href="/experience/" class="action">기술 체험관 →</a></div>
+</div></section>
+<div class="facts16 wrap" id="areas">{sectors.map(([n,t,url,d])=><a href={url}><svg aria-hidden="true" viewBox="0 0 32 32"><path d={d}/></svg><div><b>{n}</b><span>{t}</span></div><i>↗</i></a>)}</div>
+<section class="slab pale" id="payment"><div class="wrap">
+<div class="ey16">PAYMENT SYSTEMS</div>
+<div class="top16"><h2>지급결제 주사업자 수행사례</h2><a href="/projects/">전체 수행실적 보기 →</a></div>
+<p>국내 금융기관의 지급결제 사업 세 건에서 맡은 역할과 업무 예시를 살펴보세요.</p>
+<div class="case16">
+<div class="switch16" role="group" aria-label="지급결제 사업 선택">{cases.map(([n,t],i)=><button data-step={i} aria-pressed={i===0}><small>0{i+1}　{t}</small><strong>{n}</strong><span>→</span></button>)}</div>
+<div class="scene16" aria-live="polite">{cases.map(([n,t,d,q,a,av,b,bv,v,slug],i)=><div hidden={i!==0} data-panel={i}>
+<div class="row16"><b>{i?'주사업자로 수행 중':'주사업자 참여'}</b><small>2026.12 기준</small></div>
+<h3>{n}</h3><p>{d}</p>
+<div class="ticket16"><div class="row16"><b>{q}</b><small>가상 예시</small></div>
+<div class="values16"><div>{a}<strong>{av}</strong></div><span>→</span><div>{b}<strong>{bv}</strong></div></div>
+<div class="result16">{v}</div></div>
+<a href={'/cases/'+slug+'/'}>수행사례 자세히 보기　→</a></div>)}</div>
+</div>
+<div class="other16"><b>다른 금융 IT 사업</b><a href="/projects/?group=2#ref">업무시스템 ↗</a><a href="/projects/?group=3#ref">대외연계·API ↗</a><a href="/projects/?group=4#ref">내부통제·운영 ↗</a></div>
+</div></section>
+<section class="teaser164"><div class="wrap">
+<div><div class="ey16">TECHNOLOGY EXPERIENCE CENTER</div><h2>기술 체험관</h2><p>금융 업무에서 마주하는 여섯 가지 질문을 직접 풀어보세요.</p><a href="/experience/">체험관 전체 보기　→</a></div>
+<div class="tgrid">{demos.map(([id,name,desc,,,,,,,path])=><a href={'/experience/?demo='+id+'#stage'}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg><strong>{name}</strong><span>{desc}</span></a>)}</div></div></section>
+<section class="wrap slab" id="research">
+<div class="ey16">IN-HOUSE R&amp;D</div>
+<div class="top16"><h2>비에스엔텍 자체 기술 체험관</h2><a href="/ai/#practice">세 가지 체험 한곳에서 보기 →</a></div>
+<p>금융 결제 전문 검증, 기술경력서 관리, 반도체 기업 분석을 가상 데이터로 직접 체험하세요.</p>
+<div class="works16">{works.map(([title,label,text,id,link,d])=><a href={'/ai/'+id+'/#practice'}><svg viewBox="0 0 44 44" aria-hidden="true"><path d={d}/></svg><small>{label}</small><h3>{title}</h3><p>{text}</p><b>{link}　→</b></a>)}</div>
+</section>
+<section class="he16"><div class="wrap">
+<div class="ey16">HOMOMORPHIC ENCRYPTION</div><h2>금액을 볼 수 없어도<br/>합계를 구할 수 있을까요?</h2>
+<p>동형암호 체험관에서 거래 금액을 바꿔 보세요. 브라우저에서 실제 암호문을 계산하고 복호화한 결과를 원래 값과 비교할 수 있습니다.</p>
+<div class="links16"><a class="action" href="/solutions/cryptolab/#lab">암호 연산 체험하기</a><a class="action" href="/solutions/cryptolab/#hepartner">크립토랩 시연 안내</a></div>
+<small>공개 라이브러리 기반 체험입니다. 금융기관 대상 제품 시연은 크립토랩 엔지니어가 진행합니다.</small>
+</div></section>
+<section id="products" class="wrap slab">
+<div class="ey16">AI &amp; CYBERSECURITY</div><div class="top16"><h2>개발과 보안에 필요한 솔루션</h2><a href="/solutions/">솔루션 자료실 →</a></div>
+<p>개발 환경에 AI를 적용하거나 보안 체계를 개선할 때 기존 시스템과의 연계 조건부터 확인합니다.</p>
+<GoFeature/>
+<Feature/>
+<Directory compact/>
+<a class="see16" href="/security/">금융기관 보안 과제별로 비교하기　→</a>
+</section>
+<section id="company" class="pale slab"><div class="wrap">
+<div class="ey16">COMPANY</div><div class="top16"><h2>금융 IT 전문기업 비에스엔텍</h2><a href="/company/">회사소개 →</a></div>
+<p>2015년 설립 이후 금융기관의 창구와 대외 결제망을 연결해 왔습니다. 기업부설연구소를 기반으로 금융 AI와 데이터 분석 기술을 연구합니다.</p>
+<div class="proof16">{[['2015','년','회사 설립','history'],['3','건','지급결제 주사업자 참여','business'],['2','건','프로그램 저작권 등록','research'],['2','건','국내 특허출원','research']].map(([n,u,t,id])=><a href={'/company/#'+id}><strong>{n}<small>{u}</small></strong>{t}</a>)}</div>
+<small>2026년 12월 기준 · 지급결제 사업은 수행 중인 2건을 포함합니다.</small></div>
+</section>
+<div class="ask16"><div class="wrap"><div><h2>어떤 금융 업무를 개선하고 싶으신가요?</h2><p>검토 중인 과제를 알려 주시면 담당자가 적용 범위와 다음 단계를 안내합니다.</p></div><a class="action" href="/contact/">사업 상담 문의</a></div></div>
+</div>
+</Base>

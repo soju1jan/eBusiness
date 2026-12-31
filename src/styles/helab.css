@@ -1,0 +1,32 @@
+#helab{margin:32px 0 24px}
+#helab *{box-sizing:border-box}
+#helab [hidden]{display:none!important}
+#helab button,#helab select{font:inherit;font-weight:670;cursor:pointer;border:1px solid #c6dae4;border-radius:8px;background:white;color:#143354;padding:15px}
+.htabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#helab .htabs button[aria-pressed=true],#helab #runhe{background:#006b68;color:white;border-color:#006b68}
+.hgrid{display:grid;grid-template-columns:45% 55%;border-radius:15px;overflow:hidden;background:#f1f7fa}
+.hleft,.hright{padding:clamp(24px,3vw,50px);min-width:0}
+.hleft label{display:block;margin:22px 0;color:#183b57;font-weight:650}
+.hleft output{float:right;color:#006760}
+.hleft input,.hleft select{display:block;accent-color:#00756e;width:100%;margin-top:12px}
+#helab select{font-size:16px;padding:13px 6px}
+#helab #runhe{margin:16px 9px 0 0}
+#helab #runhe:disabled{opacity:.7}
+#helab #vectors,#rankhe{white-space:pre-line;font-size:15px;line-height:1.85;padding:10px 0;font-variant-numeric:tabular-nums}
+.hright{color:white;background:radial-gradient(ellipse at 95% 5%,#11516c,transparent 70%),#071f40;display:flex;flex-direction:column}
+.hstatus,.comparehe,#timings{display:flex;justify-content:space-between;gap:10px}
+.hstatus{font-size:18px;font-weight:700;padding-bottom:19px;border-bottom:1px solid #ffffff40}
+#heState,.comparehe>div:last-child strong{color:#7ff3d6}
+#emptyhe{margin:auto;text-align:center;padding:30px 0}
+#emptyhe svg{max-width:100%}
+#helab .hright p{color:#d7ebf2;font-size:16px;margin-top:14px}
+.comparehe{margin-top:24px}
+.comparehe>div{flex:1;color:#c5d8e9}
+.comparehe strong{display:block;color:white;font-size:clamp(19px,1.7vw,27px);margin:8px 0}
+.sampleshe>div{margin-top:18px;font-size:14px}
+.sampleshe span{float:right;color:#b1d2e0}
+.sampleshe code{display:block;word-break:break-all;padding:10px;margin-top:8px;background:#031933;color:#a4f5dd;border-radius:5px;font-size:14px}
+#timings{flex-wrap:wrap;margin-top:24px;font-size:14px;color:#c5d8e9}
+#timings strong{display:block;color:white;margin-top:6px}
+#hepartner .action{margin:24px 0 0;background:#75f4dd;color:#052344}
+@media(max-width:850px){.hgrid{grid-template-columns:1fr}.htabs{gap:5px}#helab .htabs button{padding:13px 2px;font-size:15px}.htabs button{white-space:normal}#timings>div{width:45%}#helab #runhe{margin-right:4px}.hleft,.hright{padding:20px 16px}#helab button{padding:13px 9px}#helab select{font-size:14px}}

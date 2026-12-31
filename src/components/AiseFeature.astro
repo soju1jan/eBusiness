@@ -1,0 +1,35 @@
+<div class="go162">
+ <div><strong>GRIDONE　 /　 GO AiSE 총판 비에스엔텍</strong>
+ <h3>모바일 이체 수수료를 바꾸면<br/>창구 거래도 달라질까요?</h3>
+ <p>월 면제 횟수를 선택해 보세요. GO AiSE 체험관에서 변경할 코드와 그대로 유지해야 할 거래를 확인할 수 있습니다.</p>
+ <a id="visit162" href="/solutions/go-aise/?limit=5#investigation">GO AiSE 체험하기　→</a></div>
+ <div class="tile162"><div>개인 이체 수수료 <span>가상 과제</span></div>
+ <div class="pick162" role="group" aria-label="모바일 월 면제 횟수">{[5,7,10].map(n=><button data-limit={n} aria-pressed={n===5}>월 {n}회</button>)}</div>
+ <div class="row162">모바일 <i>3회　→　<em id="new162">5회</em></i></div>
+ <div class="row162">창구 <i>3회 유지</i></div></div>
+</div>
+<script is:inline>
+(()=>{const buttons=document.querySelectorAll('[data-limit]');buttons.forEach(b=>b.onclick=()=>{
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ document.getElementById('new162').textContent=b.dataset.limit+'회';
+ const a=document.getElementById('visit162'),url='/solutions/go-aise/?limit='+b.dataset.limit+'#investigation';
+ if(window.previewSearch!==undefined){a.href='#'+url;a.onclick=e=>{e.preventDefault();parent.location.hash=url}}
+ else a.href=url;
+})})();
+</script>
+<style is:global>
+.go162{margin:38px 0 0;padding:42px 5%;border-radius:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:center;background:linear-gradient(115deg,#edf5ff,#dcefff 50%,#c5dffa);word-break:keep-all}
+.go162 strong,.go162 a{font-size:16px;color:#0749ac;font-weight:750}
+body .go162 h3{margin:17px 0;font-size:clamp(25px,2.46vw,39px);line-height:1.3;color:#071e40;letter-spacing:-.04em}
+body .go162 p{font-size:17px;line-height:1.6;color:#354e6f;max-width:29em}
+.go162 a{display:inline-block;margin-top:20px}
+.go162 a:hover{text-decoration:underline}
+.tile162{padding:8%;background:#fff;border:1px solid #b4d3f7;box-shadow:0 14px 35px #17458d15;border-radius:16px;font-size:17px;font-weight:680;color:#142f51}
+.tile162 span{float:right;color:#466387;font-size:14px}
+.pick162{display:flex;gap:5px;margin:18px 0}
+.pick162 button{flex:1;background:#eff4fa;color:#224064;border:0;border-radius:7px;font:inherit;padding:13px 0;cursor:pointer}
+.pick162 button[aria-pressed=true]{color:white;background:#0957c6}
+.row162{border-top:1px solid #dce6f1;padding:12px 0 6px;display:flex;justify-content:space-between}
+.row162 i,.row162 em{font-style:normal}.row162 em{color:#0957c6}
+@media(max-width:820px){.go162{grid-template-columns:100%;gap:20px;padding:28px 5%}.go162 strong,.tile162{font-size:14px}.tile162{padding:6%}.tile162 span{font-size:12px}}
+</style>

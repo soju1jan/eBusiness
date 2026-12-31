@@ -1,0 +1,48 @@
+---
+import {steps} from "../data/he.js";
+---
+<div class="hedemo">
+<template set:html={JSON.stringify(steps)}></template>
+<div class="sliders">{['A','B'].map((x,i)=><label>거래 {x} <output>{i?15:30}만 원</output><input type="range" min="5" max="95" step="5" value={i?15:30} aria-label={'거래 '+x+' 금액 (만 원)'}/></label>)}</div>
+<div class="heframe" data-phase="0">
+<div class="brandhe">BSnTECH　 /　 동형암호 원리 <span>01　/　04</span></div>
+<div class="heline">{steps.map(([t],i)=><button aria-pressed={i===0}>{t}</button>)}</div>
+<div class="hecaption" aria-live="polite"><h3>{steps[0][1]}</h3><p>{steps[0][2]}</p></div>
+<div class="zones"><div><b>은행　·　비밀키 보관</b><strong>30 + 15</strong><span>입력 금액 (만 원)</span></div>
+<div class="lane"><i></i></div>
+<div><b>연산 서버　·　비밀키 없음</b><strong>—</strong><span>수신 대기</span></div></div>
+<div class="helast">가상 거래　·　원리 설명용 시뮬레이션</div>
+</div>
+<div class="hebuttons"><button id="resetHe">처음으로</button><button id="playHe">▶ 자동 재생</button><button id="nextHe">다음 단계 →</button></div>
+</div>
+<script is:inline>
+(()=>{
+const root=document.querySelector('.hedemo'),list=q=>[...root.querySelectorAll(q)],one=q=>root.querySelector(q);
+const inputs=list('input'),play=one('#playHe'),next=one('#nextHe'),frame=one('.heframe');
+let phase=0,timer;
+function stop(){clearInterval(timer);timer=null;play.textContent=phase===3?'▶ 다시 재생':'▶ 자동 재생'}
+function show(n){
+ phase=n;
+ const [a,b]=inputs.map((x,i)=>{list('output')[i].textContent=x.value+'만 원';return Number(x.value)});
+ frame.dataset.phase=n;
+ one('.brandhe span').textContent='0'+(n+1)+'　/　04';
+ list('.heline button').forEach((x,i)=>x.setAttribute('aria-pressed',String(n===i)));
+ const row=JSON.parse(root.dataset.steps)[n];
+ one('h3').textContent=row[1];one('p').textContent=row[2];
+ const bank=[a+' + '+b,'암호 A　암호 B','결과 대기',a+b+'만 원'];
+ const server=['—','—','암호 A ⊕ 암호 B','암호 합계'];
+ list('strong').forEach((s,i)=>s.textContent=(i?server:bank)[n]);
+ list('.zones span')[0].textContent=['입력 금액 (만 원)','두 금액을 각각 암호화','비밀키는 은행에 유지',a+' + '+b+' = '+(a+b)][n];
+ list('.zones span')[1].textContent=['수신 대기','원래 금액은 전송하지 않음','암호문 덧셈 → 암호 합계','은행에 암호문 반환'][n];
+ next.textContent=n===3?'다시 보기 ↺':'다음 단계 →';
+ if(n===3)stop();
+}
+root.dataset.steps=one('template').innerHTML;
+inputs.forEach(x=>x.oninput=()=>{stop();show(0);stop()});
+list('.heline button').forEach((b,i)=>b.onclick=()=>{stop();show(i);stop()});
+one('#resetHe').onclick=()=>{show(0);stop()};
+next.onclick=()=>{show((phase+1)%4);stop()};
+play.onclick=()=>{if(timer){stop();return}if(phase===3)show(0);play.textContent='Ⅱ 일시 정지';timer=setInterval(()=>show(phase+1),3800)};
+show(0)
+})();
+</script>

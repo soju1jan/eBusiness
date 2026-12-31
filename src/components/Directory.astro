@@ -1,0 +1,9 @@
+---
+import {catalog} from '../data/home.js';
+const {compact=false}=Astro.props;
+---
+<div class="directory">
+{catalog.filter((_,i)=>!compact||i!==5).map(([cat,name,company,desc,slug,pdf])=><div>
+<a href={'/solutions/'+slug+'/'}><div><small>{cat}</small><h3>{name}</h3></div><div><b>{company}</b><p>{desc}</p></div><span aria-hidden="true">↗</span></a>
+{!compact&&<a class="dirpdf" download href={'/briefs/BSnTECH_H'+pdf+'.pdf'}>{['tgate-nac','sdp','illumio'].includes(slug)?'보안 통합':'소개서'} PDF ↓</a>}</div>)}
+</div>

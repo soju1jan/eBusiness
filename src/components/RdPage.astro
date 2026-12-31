@@ -1,0 +1,43 @@
+---
+import SriControls from './SriControls.astro';
+import HrScreens from './HrScreens.astro';
+import '../styles/hrms.css';
+import Base from '../layouts/Base.astro';
+import RdVisual from './RdVisual.astro';
+import RdLab from './RdLab.astro';
+import {cards,routes,brief} from '../data/innovation.js';
+import {contact} from '../data/site.js';
+import '../styles/xdr.css';
+import '../styles/cyber.css';
+import '../styles/rd.css';
+const {p}=Astro.props,hub=p.slug==='ai',ask=contact(p.topic);
+const help={ai:'관심 분야를 선택하고 가상 데이터를 바꿔 결과를 확인하세요.','financial-ai':'학습 데이터와 모델을 살펴보고, 한국어 표현과 거래 오류를 진단한 뒤 개선 실험을 설계하세요.',hrms:'새 경력을 확정하고 검색 결과를 확인한 뒤 제안 후보를 직접 비교하세요.',sri:'기업 B의 재고와 매출 증가율을 조절한 뒤 두 기업의 차이를 확인하세요.'};
+const note={ai:'가상 데이터로 구성한 체험입니다. 실제 AI나 운영 시스템에 연결하지 않으며, SRI의 단일 지표는 투자 판단 기준이 아닙니다.','financial-ai':'선택한 예시 값을 대조합니다. 실제 AI 호출이나 전체 ISO 20022 스키마 검증, 거래 실행은 수행하지 않습니다.',hrms:'사내 업무 흐름을 가상 데이터로 재구성했습니다. 체험은 사내 시스템과 연결되지 않으며, 저장 파일도 가상 자료입니다.',sri:'가상 수치를 이용한 계산입니다. 한 지표로 기업의 위험 수준을 판단하거나 투자 순위를 매기지 않습니다.'};
+const cta={ai:'자체 기술과 공동 연구를 상담하세요.','financial-ai':'금융 전문 검증 과제를 논의하세요.',hrms:'경력 관리 업무의 시스템화를 상담하세요.',sri:'산업 데이터 분석 협력을 제안해 주세요.'};
+---
+<Base title={p.name+' | '+p.headline} topic={p.topic} description={p.desc}>
+<div class={'xdr cy rd rd-'+p.slug}>
+{p.slug==='hrms'?<>
+<div class="hhero"><picture><source media="(max-width:600px)" srcset="/BSnTECH_HRMS_Mobile.webp"/><img src="/BSnTECH_HRMS_Hero.webp" fetchpriority="high" alt="HRMS 확정 인력 검색과 프로젝트별 기술 근거를 보여주는 사내 운영 화면 · 가상 데이터 예시"/></picture></div>
+<div class="wrap hintro"><div><h1>HRMS — IT 인력 소싱·관리 시스템</h1><p>{p.desc}</p></div><div><a class="action" href="#practice">후보 비교 체험 ↓</a><a href="/briefs/BSnTECH_H16.3.2_HRMS.pdf" download>HRMS 소개서 PDF ↓</a></div></div>
+</>:<><div class="xhero"><div class="wrap"><div>
+<div class="xeye">{p.brand}</div><h1>{p.name}</h1><h2>{p.headline}</h2><p>{p.desc}</p>
+<div class="xactions"><a class="action" href={'#practice'}>{hub?'자체 기술 체험하기':p.name+' 체험하기'} ↓</a><a class="download" href={p.slug==='sri'?'#controls':brief} download={p.slug!=='sri'}>{p.slug==='sri'?'평가·알림 조건 확인 ↓':'기술 소개서 PDF ↓'}</a></div></div>
+<RdVisual p={p}/></div></div>
+</>}
+<div class="xjump wrap"><a href={p.slug==='hrms'?'#screens':'#choose'}>{p.slug==='hrms'?'사내 운영 화면':hub?'연구개발 분야':'기술과 업무'}</a><a href="#practice">인터랙티브 체험관</a><a href={p.slug==='sri'?'#controls':'#proof'}>{p.slug==='sri'?'특허출원 기술 체험':'개발 현황'}</a><a href={ask}>기술 협력 문의 ↗</a></div>
+<section class="wrap" id="choose"><div class="xeye">BSnTECH　 /　 IN-HOUSE DEVELOPMENT</div><h2>{p.title}</h2><p class="xintro">{p.lead}</p>
+{hub?<div class="cselector">{cards.map(([k,name,what,why],i)=><a href={routes[k]}><b>0{i+1}　{what}</b><h3>{name}</h3><p>{why}</p><span>자세히 보기　→</span></a>)}</div>:
+<div class="xmap">{p.flow.map(([title,desc],i)=><div><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></div>)}</div>}
+</section>
+{p.slug==='hrms'&&<HrScreens/>}
+<section class="xsoft" id="practice"><div class="wrap"><div class="xeye">BSnTECH　 /　 자체 기술 체험관</div><h2>{hub?'세 가지 기술을 직접 체험하세요':p.slug==='sri'?'재고가 늘었을 때 매출도 함께 늘었을까요?':p.caseTitle}</h2><p>{help[p.slug]}</p>
+<RdLab p={p}/><small>{note[p.slug]}</small></div></section>
+{p.slug==='sri'&&<SriControls/>}
+<section class="wrap" id="proof"><div class="xeye">DEVELOPMENT STATUS</div><h2>{hub?'비에스엔텍 자체 개발 현황':p.name+' 연구·개발 현황'}</h2>
+<div class="xmetrics"><div class="xmhead"><span>분야</span><span>주요 내용</span><span>적용 범위</span></div>{p.metrics.map(([k,v,t])=><div><b>{k}</b><p>{v}</p><p>{t}</p></div>)}</div>
+<div class="xcallout"><h3>기술 협력의 출발점</h3><p>적용할 업무와 현재 확인하는 기준을 알려 주시면 가상 데이터로 검증할 범위를 함께 정리하겠습니다.</p><a href={brief} download>비에스엔텍 자체 기술 소개서　PDF · 4쪽 ↓</a></div></section>
+<section class="xsoft"><div class="wrap xsplit"><div><div class="xeye">FAQ</div><h2>자주 묻는 질문</h2></div><div>{p.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+<div class="crelated wrap"><a href="/ai/">AI·신사업 전체</a>{cards.filter(([k])=>k!==p.slug).map(([k,n])=><a href={routes[k]}>{n} →</a>)}<a href="/company/#research">회사 연구개발 현황 →</a></div>
+<section class="end"><div class="wrap"><div><h2>{cta[p.slug]}</h2><p>첫 문의에는 실제 거래 전문, 인력의 경력서, 비공개 재무 자료를 첨부하지 마세요.</p></div><a class="action" href={ask}>{p.topic} 문의</a></div></section>
+</div></Base>

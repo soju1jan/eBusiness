@@ -1,13 +1,5 @@
 ---
-import Hub from "../../components/Hub.astro";
-import { services } from "../../data/catalog.js";
+import RdPage from '../../components/RdPage.astro';
+import {pages} from '../../data/innovation.js';
 ---
-
-<Hub
-  title="AI·신사업"
-  topic="금융 AI"
-  description="금융 전문에 특화한 AI와 반도체 산업 리스크 분석 연구를 소개합니다."
-  items={services
-    .filter((x) => x[0].startsWith("ai/"))
-    .map((x) => ["/" + x[0] + "/", x[2], x[4]])}
-/>
+<RdPage p={pages[0]}/>

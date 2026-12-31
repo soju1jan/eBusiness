@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import { areas } from "../data/finance.js";
+import { contact } from "../data/site.js";
+import art from "../data/F00.svg?raw";
+import "../styles/finance.css";
+const {slug} = Astro.props;
+const page=areas[slug];
+const menu = Object.entries(areas);
+const intro="창구에서 접수한 문서와 외부 기관에서 받은 데이터, 결제망을 오가는 거래를 업무별로 연결합니다.";
+const topics=[
+ ["지급결제","거래 결과가 늦을 때 무엇부터 확인할까요?","거래번호로 요청과 응답을 연결하고, 결제 예정 내역과 내부 기록을 대조합니다.","전문 변환","자금 대사","상태 추적","지급결제 사례 3건","/cases/payments/"],
+ ["스마트창구","접수한 신청서를 거래번호로 찾을 수 있나요?","전자서식 작성부터 보관까지 살펴보고, 접수한 문서가 검색되지 않는 경우를 비교합니다.","서식 확인","문서 등록","거래별 조회","스마트창구 상세","/business/core/"],
+ ["대외연계·API","수집한 데이터는 왜 두 건이 부족할까요?","요청한 건수와 실제로 받은 건수, 저장한 건수를 비교해 누락이 발생한 구간을 찾습니다.","기관별 수집","변환·적재","결과 대조","대외연계 상세","/business/integration/"],
+ ["준법·내부통제","변경 전의 승인 자료를 다시 찾을 수 있나요?","업무 요청과 당시의 증빙 버전, 검토자가 남긴 의견을 연결합니다.","요청 등록","검토·승인","사후 점검","내부통제 상세","/business/governance/"],
+ ["IT 구매·자산관리","지원이 끝나는 장비를 어떻게 찾을까요?","검토 예시입니다. 구매 이력과 자산대장을 비교하고 기술지원 종료일과 사용 부서를 확인합니다.","구매 요청","검수·등록","교체 계획","자산관리 검토 항목","/business/governance/#asset"]
+];
+const cases=[
+ ["한은망 ISO 20022 도입","주사업자 참여","기존 전문의 금액과 통화가 변환 후에도 일치하는지 확인하는 사례입니다.","iso-20022"],
+ ["CLS 결제회원 업무 구축","주사업자로 수행 중","통화별 결제 예정액과 내부 기록의 차이를 찾는 과정을 살펴봅니다.","cls"],
+ ["역외 원화결제시스템 구축","주사업자로 수행 중","접수부터 응답까지 가상 거래를 따라가며 지연 구간을 확인합니다.","offshore-krw"]
+];
+const questions=[
+ ["어떤 자료가 있어야 상담할 수 있나요?","업무 이름과 현재 불편한 상황만으로 시작할 수 있습니다. 화면 예시가 필요할 때는 실제 고객 정보나 거래 내역을 가상의 값으로 대체해 주세요."],
+ ["기존 시스템을 유지하면서 일부만 바꿀 수 있나요?","기존 시스템이 제공하는 정보와 바꿀 수 있는 범위를 먼저 확인합니다. 예를 들어 수집 결과를 확인하기 어렵다면 기관별 요청 이력과 저장 결과를 연결할 수 있는지부터 검토합니다."],
+ ["사업 범위가 아직 정해지지 않았다면요?","어떤 상황에서 누가 어떤 판단을 내려야 하는지 알려 주세요. 관련 업무와 연계 대상, 결과를 확인하는 방법을 함께 정리할 수 있습니다."]
+];
+---
+<Base title={page?.name || "금융 IT"} description={page?.intro || intro} topic="금융 IT">
+<div class="fi" style={'--glow:'+(page?.color||'#67e5ed')}>
+  <div class="fhero"><div class="wrap">
+    <div>
+      {page ? <a class="fback" href="/business/">← 금융 IT　 /　{page.short}</a> : <div class="ftag">FINANCIAL SYSTEMS</div>}
+      <h1>{page ? page.head[0] : '창구에서 결제망까지,'}<br/>{page ? page.head[1] : '금융 IT를 연결합니다.'}</h1>
+      <p>{page?.intro || intro}</p>
+      <div class="fbuttons"><a class="action" href="#lab">{page?'가상 사례 살펴보기':'업무 분야 찾기'}</a><a class="fmore" href="#cases">수행사례 보기 ↓</a></div>
+    </div>
+    {page ? <div class="screen">
+      <div class="screenhead"><span>{page.en}</span><i>가상 예시</i></div>
+      <h3>{page.preview[0]}</h3>
+      <dl>{[1,3,5,7].map(i=><div><dt>{page.preview[i]}</dt><dd>{page.preview[i+1]}</dd></div>)}</dl>
+    </div> : <Fragment set:html={art}/>}
+  </div></div>
+  <div class="froutes wrap" role="navigation" aria-label="금융 IT 세부 업무">
+    {[[ "/business/","금융 IT 개요"],...menu.map(([id,x])=>['/business/'+id+'/',x.short])].map(([url,label])=><a href={url} aria-current={Astro.url.pathname===url?'page':undefined}>{label}</a>)}
+  </div>
+  {page && <section class="wrap">
+    <div class="ftag">WORKFLOW</div><h2>{page.name}</h2>
+    <div class="fsteps">{page.steps.map(([label,info],i)=><div><strong>0{i+1}</strong><h3>{label}</h3><p>{info}</p></div>)}</div>
+  </section>}
+  <section class="wash" id="lab"><div class="wrap">
+    <div class="ftag">{page?'SCENARIO':'FIND YOUR TOPIC'}</div>
+    <h2>{page?.question || '어떤 업무를 검토하고 계신가요?'}</h2>
+    <p>{page?.lead || '업무를 선택하면 확인할 항목과 관련 사례를 볼 수 있습니다.'}</p>
+    <div class="flab">
+      <div class="fchoices" role="group" aria-label={page?'가상 상황 선택':'업무 선택'}>
+        {(page?.examples || topics).map(([title],i)=><button data-step={i} aria-pressed={i===0}><span>0{i+1}</span>{title}</button>)}
+      </div>
+      <div class="fpanels" aria-live="polite">
+        {page ? page.examples.map((e,i)=><div data-panel={i} hidden={i!==0}>
+          <dl class="readings">{page.cols.map((k,j)=><div><dt>{k}</dt><dd>{e[j+1]}</dd></div>)}</dl>
+          <h3>{e[4]}</h3><p>{e[5]}</p>
+        </div>) : topics.map((e,i)=><div data-panel={i} hidden={i!==0}>
+          <b>{e[0]}</b><h3>{e[1]}</h3><p>{e[2]}</p>
+          <div class="fchain">{e.slice(3,6).map(x=><span>{x}</span>)}</div>
+          <a class="fj" href={e[7]}>{e[6]} →</a>
+        </div>)}
+      </div>
+    </div>
+    {page && <small>이해를 돕기 위한 가상 데이터입니다. 실제 고객의 업무 화면이나 처리 결과와는 다릅니다.</small>}
+  </div></section>
+  {page && <section class="wrap" id={slug==='governance'?'asset':'compare'}>
+    <div class="ftag">DESIGN CONSIDERATIONS</div><h2>{page.compare}</h2>
+    {slug==='governance' && <p>다음은 도입을 검토할 때 활용할 수 있는 업무 예시입니다.</p>}
+    <div class="fpairs">{page.pairs.map(([name,q,answer])=><div><b>{name}</b><h3>{q}</h3><p>{answer}</p></div>)}</div>
+  </section>}
+  <section id="cases" class:list={{wash:!!page}}><div class="wrap">
+    <div class="ftag">PROJECTS</div>
+    <div class="fheading"><h2>{page?'관련 사업에서 맡은 역할':'지급결제 주사업자 수행사례'}</h2><a href="/projects/" class="fj">전체 수행실적 →</a></div>
+    {page ? <div>{page.work.map(([label,role,id])=><a class="frow" href={'/projects/'+id+'/'}><b>{role}</b><h3>{label}</h3><span>↗</span></a>)}</div> :
+    <div>
+      <p>국내 금융기관의 지급결제 사업 세 건을 주사업자로 맡았습니다. 각 사례는 가상 거래를 통해 설명합니다.</p>
+      <div class="fwork">{cases.map(([title,role,info,id],i)=><a href={'/cases/'+id+'/'}>
+        <b>{role}</b><h3>{title}</h3><p>{info}</p><span class="fj">사례 살펴보기 ↗</span>
+      </a>)}</div><small>사업 진행 상태는 2026년 12월 기준입니다.</small>
+    </div>}
+  </div></section>
+  {!page && <section class="wash"><div class="wrap fother">
+    <div><div class="ftag">EXPERIENCE</div><h2>금융 업무시스템<br/> 구축과 운영</h2><p>시스템 구축 참여부터 유지보수와 솔루션 공급까지 사업별 역할을 확인해 보세요.</p></div>
+    <div>{menu.map(([id,x])=><a class="fline" href={'/business/'+id+'/'}>
+      <h3>{x.short} <span>↗</span></h3><p>{x.work.map(a=>a[0]+' '+a[1]).join(' · ')}</p>
+    </a>)}</div>
+  </div></section>}
+  <section class="wrap fother">
+    <div><div class="ftag">CONSULTATION</div><h2>상담 전에</h2></div>
+    <div>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+  <section class="fend"><div class="wrap"><div><h2>금융 IT 상담</h2><p>{page?.ask || '현재 업무에서 가장 먼저 개선하고 싶은 상황을 알려 주세요.'}</p></div><a href={contact("금융 IT")} class="action">상담 문의</a></div></section>
+</div>
+</Base>

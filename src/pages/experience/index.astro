@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import {demos,tracks} from '../../data/experience.js';
+import {contact} from '../../data/site.js';
+import HeLab from '../../components/HeLab.astro';
+import AiseLab from '../../components/AiseLab.astro';
+import XdrLab from '../../components/XdrLab.astro';
+import RdLab from '../../components/RdLab.astro';
+import SriControls from '../../components/SriControls.astro';
+import '../../styles/xdr.css';
+import '../../styles/helab.css';
+import '../../styles/rd.css';
+import '../../styles/hrms.css';
+import '../../styles/experience.css';
+---
+<Base title="기술 체험관 | Technology Experience Center" description="비에스엔텍과 금융 IT·정보보호 과제를 직접 체험하세요. 동형암호, Open XDR, GO AiSE, 금융 AI, HRMS, SRI 시연과 검증 자료를 제공합니다.">
+<div id="tec">
+<div class="tcintro"><div class="wrap">
+<div class="tcbrand">BSnTECH　 /　 TECHNOLOGY EXPERIENCE CENTER</div>
+<h1>기술 체험관</h1>
+<p>금융 현장의 질문을 고르고, 가상 데이터로 결과를 확인하세요.</p>
+<div class="tcflex"><div role="group" aria-label="시연 코스 선택" id="routes164">
+{tracks.map(([title],i)=><button data-route={i} aria-pressed={i===0}>{title}</button>)}</div>
+<a href="/briefs/BSnTECH_H16.4.2_Guide.pdf" download>미팅 가이드 PDF ↓</a></div>
+<div class="tcgrid">{demos.map(([id,name,task,,,,,,,path],i)=><button data-select={id} aria-pressed={i===0}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg><span>{name}</span><small>{task}</small></button>)}</div>
+</div></div>
+<div id="stage" class="wrap">
+<div class="tcbar"><div><strong id="progress164" aria-live="polite"></strong><select aria-label="현재 체험 전환" id="choose164">{demos.map(([id,name])=><option value={id}>{name}</option>)}</select></div>
+<div><button id="back164">← 이전</button><button id="next164">다음 →</button><button id="focus164" aria-pressed="false">발표 모드</button><button id="list164">전체 목록 ↑</button></div></div>
+{demos.map(([id,name,task,brand,question,action,ask,url,pdf],i)=><div data-info={id} hidden={i!==0}>
+<div class="tctitle"><div><strong>{brand}</strong><h2>{question}</h2></div>
+<div class="tcresources"><a href={url}>상세 보기 ↗</a><a href={'/briefs/BSnTECH_H'+pdf+'.pdf'} download>소개서 PDF ↓</a><a href={contact(i===1?'Open XDR':name)}>상담 문의 →</a></div></div>
+<div class="tctip"><b>시연 순서</b><span>{action}</span></div>
+</div>)}
+<div class="xdr">
+<div data-space="he" class="he"><HeLab/></div>
+<div data-space="xdr" hidden><XdrLab/></div>
+<div data-space="aise" hidden><small>비에스엔텍이 구성한 가상 금융 업무입니다. 정해진 코드 예시와 브라우저 계산을 사용하며 실제 GO AiSE를 호출하지 않습니다.</small><AiseLab/></div>
+<div data-space="rd" hidden class="rd"><small>가상 데이터로 자체 기술을 설명합니다. 실제 AI·운영 시스템과 연결하지 않으며 SRI 지표는 투자 판단 기준이 아닙니다.</small><RdLab p={{slug:'ai',center:true}}/></div>
+<div data-space="sri" hidden><SriControls/></div>
+</div>
+<div id="talk164"><span>함께 검토할 질문</span><h3 id="ask164"></h3><button id="continue164">다음 체험 →</button></div>
+<div class="tcnote">동형암호는 공개 라이브러리로 실제 연산합니다. 나머지 체험은 업무 이해를 위한 예시입니다. 고객 정보나 내부 자료는 필요하지 않습니다.</div>
+</div>
+</div>
+<script is:inline define:vars={{tracks,demos}}>
+(()=>{
+ const root=document.getElementById('tec'),$=id=>document.getElementById(id+'164'),all=s=>root.querySelectorAll(s),query=new URLSearchParams(window.previewSearch??location.search);
+ let route=tracks.findIndex((_,i)=>String(i)===query.get('track'));if(route<0)route=0;
+ let current=demos.findIndex(x=>x[0]===query.get('demo'));if(!tracks[route][2].includes(current))current=tracks[route][2][0];
+ const stage=()=>document.getElementById('stage').scrollIntoView({block:'start',behavior:'instant'});
+ function render(jump=true){
+ const [name,,order]=tracks[route],idx=order.indexOf(current),key=demos[current][0];
+ all('[data-route]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+ all('[data-select]').forEach((b,i)=>{b.hidden=!order.includes(i);b.setAttribute('aria-pressed',String(i===current))});
+ all('[data-info]').forEach(t=>t.hidden=t.dataset.info!==key);
+ all('[data-space]').forEach(t=>t.hidden=!(t.dataset.space===key||(t.dataset.space==='rd'&&current>=3)));
+ if(current>=3)root.querySelector('[data-labkey="'+key+'"]').click();
+ $('progress').textContent=name+'　'+(idx+1)+' / '+order.length;
+ [...$('choose').options].forEach((o,i)=>{o.hidden=o.disabled=!order.includes(i)});$('choose').value=key;
+ $('back').disabled=idx===0;$('next').textContent=idx===order.length-1?'처음으로 ↺':'다음 →';
+ $('ask').textContent=demos[current][6];$('continue').textContent=idx===order.length-1?'코스 다시 보기 ↺':demos[order[idx+1]][1]+' 체험 →';
+ if(jump)stage();
+ }
+ all('[data-route]').forEach((b,i)=>b.onclick=()=>{route=i;current=tracks[i][2][0];render(false)});
+ all('[data-select]').forEach((b,i)=>b.onclick=()=>{current=i;render()});
+ $('choose').onchange=()=>{current=$('choose').selectedIndex;render()};
+ function move(delta){const order=tracks[route][2];current=order[(order.indexOf(current)+delta+order.length)%order.length];render()}
+ $('next').onclick=$('continue').onclick=()=>move(1);$('back').onclick=()=>move(-1);
+ function focus(on){root.classList.toggle('present',on);$('focus').textContent=on?'발표 종료':'발표 모드';$('focus').setAttribute('aria-pressed',String(on));stage()}
+ $('focus').onclick=()=>focus(!root.classList.contains('present'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('present'))focus(false)});
+ $('list').onclick=()=>{focus(false);route=0;render(false);root.scrollIntoView({behavior:'instant'})};
+ render(false);
+})();
+</script>
+</Base>

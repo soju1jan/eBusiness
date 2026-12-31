@@ -1,0 +1,40 @@
+<div class="case161">
+<p>먼저 세 경보를 연결하고, 배포 기록을 대조해 다음 조치를 선택해 보세요.</p>
+<button id="run161" aria-expanded="false" aria-controls="result161">AI 상관분석 실행　→</button>
+<div id="result161" hidden>
+<div class="chain161">{[['09:12','계정 A 로그인'],['09:16','단말 B 프로그램 실행'],['09:21','단말 B 외부 통신']].map(([t,k])=><div><strong>{t}</strong>{k}</div>)}</div>
+<div role="status" id="summary161"></div>
+<h3>정기 배포 기록과 일치하나요?</h3>
+<div class="options161"><button data-evidence="0" aria-pressed="false">배포 기록 일치</button><button data-evidence="1" aria-pressed="false">배포 기록 없음</button></div>
+<p id="evidence161" aria-live="polite"></p>
+<div id="actions161" hidden><b>담당자의 다음 조치</b>
+<div class="options161"><button data-decision="0">근거를 남기고 종결</button><button data-decision="1">추가 조사 및 승인 요청</button></div></div>
+<p id="decision161" role="status"></p>
+</div>
+<small>사전에 구성한 교육용 시뮬레이션입니다. 실제 AI 호출이나 보안 장비 제어 없이 브라우저에서만 실행됩니다.</small>
+</div>
+<script is:inline>
+(()=>{
+const q=id=>document.getElementById(id+'161'),run=q('run'),choices=document.querySelectorAll('[data-evidence]');let state=-1;
+function choose(i){state=i;choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+q('evidence').textContent=['기기 교체가 승인됐고, 프로그램과 통신 목적지도 정기 배포 계획에 일치합니다. 본인 사용을 확인했습니다.','배포 기록을 찾을 수 없고 통신 목적지의 승인 여부도 확인되지 않았습니다.'][i]||'';
+q('actions').hidden=i<0;q('decision').textContent=''}
+run.onclick=()=>{const panel=q('result');panel.hidden=!panel.hidden;run.setAttribute('aria-expanded',String(!panel.hidden));run.textContent=panel.hidden?'AI 상관분석 실행　→':'처음부터 다시 보기　↺';choose(-1);
+q('summary').textContent=panel.hidden?'':'AI 조사 요약 예시　·　사건 024\n계정 A로 로그인한 단말 B에서 프로그램이 실행되고 5분 뒤 외부 통신이 발생했습니다. 같은 단말에서 이어진 기록을 하나의 사건으로 묶었습니다. 기기 교체와 프로그램 배포 일정을 확인하세요.'};
+choices.forEach((b,i)=>b.onclick=()=>choose(i));document.querySelectorAll('[data-decision]').forEach((b,i)=>b.onclick=()=>{q('decision').textContent=[['종결 근거가 충분합니다. 본인 확인 결과와 배포 승인 기록을 사건에 첨부합니다.','추가 조사 전, 이미 확인한 배포 승인과 본인 사용 기록을 검토하세요. 다른 이상 징후가 없다면 종결할 수 있습니다.'],['아직 종결하기 어렵습니다. 프로그램 출처와 통신 목적지를 먼저 확인하세요.','추가 조사가 필요합니다. 프로그램 출처와 영향 범위를 확인하고 격리가 필요하면 업무 영향과 복구 계획을 함께 보고합니다.']][state][i]});
+})();
+</script>
+<style is:global>
+.case161{background:white;border:1px solid #ccdae8;margin-top:26px;border-radius:18px;padding:clamp(20px,3vw,46px)}
+.case161 button{font:inherit;font-weight:700;color:#075357;background:#edfbfa;border:1px solid #7abcb7;border-radius:9px;padding:13px 20px;cursor:pointer}
+.case161 button:is(:hover,[aria-pressed=true]),#run161{background:#006769;color:white}
+#run161,.options161{margin-top:15px}
+.options161{display:flex;flex-wrap:wrap;gap:10px}
+.chain161{display:flex;background:#081f41;color:white;gap:35px;border-radius:16px;padding:24px;margin:24px 0 15px}
+.chain161 div{position:relative;flex:1;text-align:center;font-size:18px}
+.chain161 strong{display:block;color:#76efdc;margin-bottom:5px}
+.chain161 div+div:before{content:'→';position:absolute;left:-26px;top:25%;color:#74e9da}
+#summary161,#decision161:not(:empty){white-space:pre-line;background:#eaf4ff;padding:20px;line-height:1.8;border-left:4px solid #1566bc;margin:15px 0 30px}
+#evidence161:not(:empty){margin:17px 0}
+@media(max-width:650px){.chain161{flex-direction:column}.chain161 div+div:before{content:'↓';left:49%;top:-31px}.options161 button{width:100%}}
+</style>

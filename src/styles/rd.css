@@ -1,0 +1,25 @@
+.rd{--x:#1e51a8;--mint:#8de0ff}
+.rd-hrms{--x:#006963;--mint:#83f5d9}
+.rd-sri{--x:#5c429e;--mint:#d3bfff}
+.rd-ai{--x:#174aaa;--mint:#98f7e4}
+.rd .cselector{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rd .cselector a{border-top:4px solid #2867d8}
+.rd .cselector a:nth-child(2){border-top-color:#069d8b}
+.rd .cselector a:nth-child(3){border-top-color:#8057bd}
+.rd .cselector h3{font-size:31px}
+.rd .xhero h2{max-width:17em}
+.rd .rdrows{display:grid;color:white;font-size:16px;margin-top:24px}
+.rdrows>div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff40;padding:12px 0;gap:10px}
+.rdrows .flag,.rdrows .flag span{color:#ffcf80}
+.rdrows .flag strong:before{content:'확인 필요 · '}
+.rdlink{display:inline-block;margin-top:23px;color:var(--x);font-weight:700}
+.rdrange{display:block;margin-top:35px;font-weight:650}
+.rdrange output,.rdbar strong{float:right;font-variant-numeric:tabular-nums}
+.rdrange input{display:block;accent-color:#ceaaff;width:100%;margin:18px 0}
+.rdbar{margin-top:22px;font-weight:650}
+.rdbar i{display:block;height:14px;border-radius:3px;margin:10px 0 22px;background:#9db3d1}
+.rdbar #newBar{background:#7048bf}
+.rd .xmap>div:nth-child(2){background:#10315c}
+.rd .xtrace>div:first-child{letter-spacing:0}
+@media(max-width:820px){.rd .cselector{grid-template-columns:1fr}.rd .xtimes button{font-size:14px}.rd .rdrows{font-size:14px}}
+@container(max-width:780px){.rd .xmetrics p:last-child:before{content:"적용 범위　"}}

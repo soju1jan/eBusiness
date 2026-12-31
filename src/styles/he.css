@@ -1,0 +1,55 @@
+.he .xhero h1{font-size:clamp(52px,5.7cqw,88px)}
+.he .xhero{background:radial-gradient(ellipse at 70% 50%,#0b4663,transparent 57%),#071933}
+.hedemo{max-width:960px;margin:30px auto 0}
+.hedemo button{cursor:pointer;font:inherit;font-weight:650;border:0;border-radius:7px;padding:14px 17px;background:#e6eef6;color:#093550}
+.sliders,.hebuttons,.brandhe,.heline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sliders{gap:6%;margin-bottom:20px}
+.sliders label{flex:1;font-size:18px;font-weight:650}
+.sliders output{float:right;color:#00736a}
+.sliders input{accent-color:#007974;width:100%;display:block;margin:16px 0 0;cursor:pointer}
+.heframe{background:radial-gradient(ellipse at 83% 70%,#124969,transparent 65%),#071d3d;color:white;padding:4%;border-radius:16px;overflow:hidden}
+.brandhe{font-size:16px;color:#8ffae4;letter-spacing:.04em;font-weight:680}
+.heline{margin:24px 0 32px}
+.heline button{background:#244364;flex:1;color:#d7eafb;padding:11px 0;font-size:17px}
+.heline button[aria-pressed=true],.hebuttons #nextHe{background:#76f0d5;color:#072945}
+.heframe h3{font-size:clamp(22px,2.1vw,31px);margin:0 0 10px}
+.he .heframe p{color:#d9ebfa;line-height:1.55;font-size:18px}
+.hecaption{min-height:122px}
+.zones{display:grid;grid-template-columns:43% 14% 43%;align-items:center;text-align:center}
+.zones>div:not(.lane){background:#092344bb;border:1px solid #557b9b;border-radius:12px;padding:24px 6px;display:grid;gap:16px}
+.zones b{color:#89f0dc;font-size:17px}
+.zones strong{font-size:clamp(20px,2.1vw,32px);font-weight:730;letter-spacing:-.025em}
+.zones span,.helast{color:#c7dcef;font-size:16px}
+.helast{margin-top:24px;font-size:14px}
+.lane{height:2px;background:#6f9eb7;position:relative}
+.lane i{position:absolute;left:0;top:-9px;width:18px;height:19px;background:#85ffe3;border-radius:4px;box-shadow:0 0 17px #4ae5fa}
+.lane i:before{content:'';position:absolute;left:3px;top:-9px;width:12px;height:11px;border:3px solid #85ffe3;border-radius:9px 9px 0 0}
+[data-phase="0"] .lane i{display:none}
+[data-phase="2"] .lane i{animation:sendhe 1.4s ease-in-out forwards}
+[data-phase="3"] .lane i{animation:backhe 1s ease-in-out forwards}
+@keyframes sendhe{from{left:0}to{left:calc(100% - 18px)}}
+@keyframes backhe{from{left:calc(100% - 18px)}to{left:0}}
+[data-phase="2"] .zones>div:last-child,[data-phase="3"] .zones>div:first-child{border-color:#70ffe0;box-shadow:0 0 16px #56f0dd30}
+.hebuttons{margin-top:16px}
+.hebuttons #playHe{background:#11375c;color:white;margin-left:auto}
+.he .xtimes button{font-size:17px}
+.hescore{margin:15px 0 0;display:grid;gap:12px}
+.hescore div{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+.hescore meter{width:100%;height:16px;display:block;accent-color:#65edce}
+@media(max-width:700px){
+.sliders label,.sliders output{font-size:15px;float:none;display:block}
+.heframe{padding:20px 14px}
+.heline{gap:5px;margin:18px 0}
+.heline button,.hedemo .hebuttons button,.brandhe{font-size:14px;padding:11px 2px}
+.hebuttons button{flex:1}
+.hebuttons{gap:5px}
+.he .heframe p,.zones b,.zones span{font-size:15px}
+.hecaption{min-height:159px}
+.zones{grid-template-columns:1fr;grid-template-rows:auto 38px auto}
+.zones>div:not(.lane){gap:7px;padding:13px 6px}
+.lane{width:38px;margin:auto;transform:rotate(90deg)}
+.helast{font-size:12px;margin-top:18px}
+.he .xtimes button{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.heframe .lane i{animation:none}}
+.heframe,.heframe *,.heframe *::before{box-sizing:border-box}.heframe .zones strong{line-height:1.35}.heframe .lane i::before{height:12px}

@@ -1256,7 +1256,7 @@ section {
   font-size: 20px;
 }
 .panorama .kicker,
-#products .kicker {
+.front #products .kicker {
   color: #50edda;
   letter-spacing: 0.15em;
   font-size: 14px;
@@ -1389,11 +1389,11 @@ section {
   color: #124adb;
   text-align: right;
 }
-#products {
+.front #products {
   background: #071f42;
   color: white;
 }
-#products :is(button, a) {
+.front #products :is(button, a) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1404,13 +1404,13 @@ section {
   text-align: left;
   gap: 12px;
 }
-#products h2 {
+.front #products h2 {
   margin-bottom: 28px;
 }
-#products b {
+.front #products b {
   color: #79ecdf;
 }
-#products b:after {
+.front #products b:after {
   content: "　↗";
 }
 .studies {
@@ -1588,12 +1588,12 @@ dialog textarea {
   .entry span {
     color: #124adb;
   }
-  #products :is(button, a) {
+  .front #products :is(button, a) {
     display: block;
     font-size: 17px;
     line-height: 1.5;
   }
-  #products b {
+  .front #products b {
     display: block;
     margin-top: 8px;
   }
@@ -1896,3 +1896,11 @@ main > header {
     flex-wrap: wrap;
   }
 }
+
+@media(min-width:1000px){#research .studies{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer .legal16{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px}
+footer a:hover{text-decoration:underline}
+footer .wrap{max-width:1376px}
+#ref,#areas,#lab,#hepartner{scroll-margin-top:90px}
+
+@container(min-width:1071px){#navigation{gap:clamp(14px,1.7cqw,32px);white-space:nowrap;font-size:clamp(15px,1.29cqw,17px)}}

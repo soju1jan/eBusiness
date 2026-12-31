@@ -1,0 +1,35 @@
+---
+const { id }=Astro.props;
+const icons={
+ edms:"M-33 -45H12L33 -24V45H-33ZM12 -45V-24H33M-18 -8H18M-18 6H18M-18 20H5",
+ bpr:"M-43 -35H-12V-10H-43ZM12 10H43V35H12ZM-12 -23H28V-2M20 -10L28 -2L36 -10M12 23H-28V2M-36 10L-28 2L-20 10",
+ 'open-api':"M-22 -23L-46 0L-22 23M22 -23L46 0L22 23M10 -36L-10 36",
+ integration:"M-46 -14H-19V14H-46ZM19 -44H46V-16H19ZM19 16H46V44H19ZM-19 0H0V-30H19M0 0V30H19",
+ compliance:"M0 -46L38 -30V-2Q36 26 0 47Q-36 26 -38 -2V-30ZM-18 -2L-4 12L20 -14",
+ itsm:"M-43 -32H43V21H-43ZM0 21V36M-22 36H22M-31 0H-19L-12 -15L0 11L9 -6L16 0H30",
+ home:"M-44 -12L0 -40L44 -12ZM-32 0V25M-11 0V25M11 0V25M32 0V25M-44 38H44",
+};
+---
+<svg class="pr-art" viewBox="0 0 500 340" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="pr-slab" x2="1" y2=".6"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset=".53" stop-color="#134281"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="pr-tile" x2=".65" y2="1"><stop stop-color="currentColor" stop-opacity=".75"/><stop offset=".4" stop-color="#1556a1"/><stop offset="1" stop-color="#051f4e"/></linearGradient>
+ <pattern id="pr-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" opacity=".32"/></pattern>
+ <radialGradient id="pr-halo"><stop stop-color="currentColor" stop-opacity=".52"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M0 0H500V340H0Z" fill="url(#pr-grid)"/>
+<ellipse cx="250" cy="213" rx="235" ry="119" fill="url(#pr-halo)"/>
+<g stroke="currentColor" stroke-linejoin="round">
+{[0,1,2].map(i=><g transform={'translate(0 '+(-i*15)+')'}>
+ <path d="M76 245L250 164L424 245L250 326Z" fill="#072857" opacity=".8"/>
+ <path d="M76 240L250 159L424 240L250 321Z" fill="url(#pr-slab)"/>
+</g>)}
+<path d="M114 210L250 147L386 210L250 273Z" stroke-dasharray="4 5" />
+<g transform="translate(250 127) skewY(-11)">
+{[-28,-14,0].map(i=><rect x={i-80} y={-82-i*.24} width="160" height="164" rx="22" stroke-width="1.6" fill={i===0?'url(#pr-tile)':'#104481'} />)}
+<rect x="-72" y="-74" width="144" height="148" rx="16" stroke-opacity=".44"/>
+<path d={icons[id]} stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+{[[82,104,68],[397,64,101],[438,148,55],[104,171,24]].map(([x,y,h])=><g transform={'translate('+x+' '+y+')'}>
+<path d={'M0 0v'+h} stroke-dasharray="3 4"/><circle r="16" fill="url(#pr-halo)" stroke="none"/><circle r="4" fill="white"/></g>)}
+</g></svg>

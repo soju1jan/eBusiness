@@ -1,48 +1,192 @@
 ---
 import Base from "../layouts/Base.astro";
 import { company } from "../data/site.js";
+const fields = [
+ ["금융 IT", "창구에서 접수한 전자문서를 업무 시스템에 연결하고, 외부 기관과 데이터를 주고받는 시스템을 구축합니다.", "/business/", "M3 10L16 3l13 7H3ZM6 14v10m7-10v10m6-10v10m7-10v10M3 28h26"],
+ ["AI·신사업", "금융 AI를 연구하고 인력 관리 시스템 HRMS를 직접 개발했습니다. 반도체 기업의 재무 지표를 비교하는 SRI도 개발 중입니다.", "/ai/", "M16 3v6m0 14v6M3 16h6m14 0h6M7 7l4 4m10 10 4 4M7 25l4-4M21 11l4-4M9 16a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 16h2"],
+ ["사이버보안", "여러 보안 경보를 한 사건으로 조사하는 Open XDR과 사용자 접근 제어, 서버 간 통신 보호 방안을 제안합니다.", "/security/", "M16 2 28 7v8q0 9-12 15Q4 24 4 15V7ZM10 15l4 4 8-8"],
+ ["동형암호", "데이터를 암호화한 채 계산하는 기술을 금융 문서 검색에 어떻게 적용할 수 있을지 검토합니다.", "/solutions/cryptolab/", "M6 13h20v15H6ZM10 13V9a6 6 0 0 1 12 0v4M16 19v4"],
+];
+const cases = [
+ ["한은망 ISO 20022 도입","기존 거래 정보를 국제표준 전문으로 옮길 때 금액과 통화, 거래번호를 대조하는 방법을 살펴봅니다.","iso-20022","주사업자 참여"],
+ ["CLS 결제회원 업무 구축","통화별 결제 예정액과 내부 자금 기록에 차이가 있을 때 확인할 항목을 살펴봅니다.","cls","주사업자로 수행 중"],
+ ["역외 원화결제시스템 구축","결제 결과가 늦어질 때 요청의 접수부터 송신과 응답까지 처리 상태를 추적하는 과정을 살펴봅니다.","offshore-krw","주사업자로 수행 중"],
+];
+const years = [
+ ["2026","CLS 결제회원 업무와 역외 원화결제시스템 구축 착수","ISO 20022 관련 AI 프로그램 저작권 등록 · 국내 특허 2건 출원"],
+ ["2025","한은망 ISO 20022 도입을 위한 시스템 구축 착수","메타데이터 관리 시스템 프로그램 저작권 등록"],
+ ["2023","차세대 전자문서 관리 시스템(EDMS) 구축 참여",""],
+ ["2021","Open API 데이터 수집 시스템 구축 참여",""],
+ ["2020","기업부설연구소 최초 인정",""],
+ ["2016","인터넷뱅킹과 차세대 전자금융·대외계 구축 참여",""],
+ ["2015","6월, 주식회사 비에스엔텍 설립",""],
+];
+const certs = [
+ ["벤처기업","혁신성장유형","2026.02.03 – 2029.02.02"],
+ ["Main-Biz","경영혁신형 중소기업","2025.02.25 – 2028.02.24"],
+ ["Inno-Biz","기술혁신형 중소기업","2026.09.10 – 2029.09.09"],
+ ["기업부설연구소","최초 인정 2020.11.02","2029.02.02까지"],
+];
 ---
-
-<Base
-  title="회사소개"
-  description="비에스엔텍의 금융 IT 사업, 기업 인증, 지식재산과 연락처를 소개합니다."
->
-  <section class="blue">
-    <div class="wrap">
-      <strong>2015년 6월 설립</strong><h1>비에스엔텍</h1><p>
-        은행과 증권사, 카드사의 업무 시스템을 구축하고 IT 솔루션을 공급합니다.
-        지급결제와 전자금융, 데이터 연계 경험을 바탕으로 금융 AI와 정보 보호
-        기술을 연구합니다.
-      </p><a class="action" href="/projects/">수행실적 보기</a>
-    </div>
+<Base title="회사소개" description="2015년 설립한 금융 IT 전문기업 비에스엔텍의 지급결제 사업, 기업부설연구소, 기술 연구, 인증과 주요 연혁을 소개합니다.">
+<div class="profile">
+  <div class="intro"><div class="wrap">
+    <div class="eyebrow">COMPANY PROFILE</div>
+    <h1>비에스엔텍</h1>
+    <p>은행과 증권사, 카드사의 업무 시스템을 구축하고<br class="wide"/> 금융 현장에 필요한 IT 솔루션을 공급합니다.</p>
+    <a href="/projects/" class="action">수행실적 보기</a>
+  </div></div>
+  <dl class="figures wrap">
+    {["설립|2015|년 6월","기업부설연구소 최초 인정|2020|년","지급결제 주사업자 참여|3|건","프로그램 저작권 등록|2|건"].map(item=>{
+      const [label,num,unit]=item.split("|");
+      return <div><dt>{label}</dt><dd>{num}<span>{unit}</span></dd></div>
+    })}
+  </dl>
+  <section class="soft" id="business"><div class="wrap">
+    <div class="eyebrow">BUSINESS</div>
+    <h2>금융 IT와 주요 사업 분야</h2>
+    <div class="fields">{fields.map(([name,desc,url,d])=><a href={url}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d={d}/></svg>
+      <h3>{name}<span aria-hidden="true">↗</span></h3><p>{desc}</p>
+    </a>)}</div>
+  </div></section>
+  <section class="wrap split">
+    <div><div class="eyebrow">PAYMENT SYSTEMS</div><h2>지급결제 사업과<br class="wide"/> 수행 경험</h2>
+    <p>국내 금융기관의 지급결제 사업 세 건을 주사업자로 맡았습니다. 각 사례에서 가상 거래를 통해 업무별 검증 과정을 확인할 수 있습니다.</p>
+    <a class="jump" href="/cases/payments/">세 사업 비교하기 →</a></div>
+    <div><div class="stamp">2026년 12월 기준</div>
+    {cases.map(([name,desc,slug,state])=><a class="case" href={'/cases/'+slug+'/'}>
+      <small>{state}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{desc}</p>
+    </a>)}</div>
   </section>
-  <section class="wrap checks">
-    <h2>기업 인증과 지식재산</h2><div class="checklist">
-      <div>
-        <h3>기업 인증</h3><p>
-          경영혁신형 중소기업 Main-Biz<br />기술혁신형 중소기업 Inno-Biz
-        </p>
-      </div>
-      <div>
-        <h3>프로그램 저작권 등록</h3><p>
-          ISO 20022 도메인 특화 AI 모델 데이터 전처리·학습·검증·배포 프로그램<br
-          />메타데이터 관리 시스템
-        </p>
-      </div>
-      <div>
-        <h3>국내 특허출원</h3><p>
-          AI 에이전트에 기반하여 평가 정보를 생성하는 기술과 조건 검증에 따라
-          알림 메시지 후보를 생성하는 기술
-        </p>
-      </div>
+  <section class="vision"><div class="wrap">
+    <div class="eyebrow">OUR VISION</div><h2>금융기관이 오래 믿고 맡길 수 있는<br class="wide"/> 기술 파트너가 되겠습니다.</h2>
+    <div class="principles">
+      <div><h3>고객 중심</h3><p>금융 업무를 맡은 사람이 어떤 정보를 확인하고 어디에서 결정을 내리는지부터 살핍니다.</p></div>
+      <div><h3>기술 혁신</h3><p>거래 정보를 정확히 옮기고 데이터를 보호하는 문제를 AI와 암호 기술의 연구 과제로 삼습니다.</p></div>
+      <div><h3>장기 협력</h3><p>금융과 IT를 함께 이해하는 인재를 키우고, 고객사와 협력사가 장기적인 운영 계획을 세울 수 있도록 돕습니다.</p></div>
     </div>
+  </div></section>
+  <section class="wrap split" id="history"><div><div class="eyebrow">HISTORY</div><h2>주요 연혁</h2><p>전자금융과 대외기관 연계에서 시작해 지급결제 시스템 구축과 금융 AI 연구로 사업을 넓혀 왔습니다.</p></div>
+    <ol>{years.map(([year,event,extra])=><li><b>{year}</b><div>{event}{extra && <p>{extra}</p>}</div></li>)}</ol>
   </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>본사 안내</h2><p>{company.address}</p><p>
-        <a href={"tel:" + company.tel}>{company.tel}</a>　팩스 {company.fax}
-        <a href={"mailto:" + company.email}>{company.email}</a>
-      </p>
+  <section class="soft" id="research"><div class="wrap split">
+    <div><div class="eyebrow">RESEARCH &amp; DEVELOPMENT</div><h2>금융 AI 연구와<br class="wide"/> 지식재산</h2>
+    <p>금융 거래 전문의 형식이 맞더라도 금액이나 통화가 달라질 수 있습니다. 비에스엔텍은 AI가 생성한 전문이 원래 거래 의도와 일치하는지 검증하는 방법을 연구합니다.</p>
+    <a class="jump" href="/ai/financial-ai/">금융 AI 연구 보기 →</a></div>
+    <div class="research">
+      <h3>프로그램 저작권 등록 <span>2건</span></h3>
+      <p><b>2026</b> ISO 20022 도메인 특화 AI 모델 데이터 전처리·학습·검증·배포 프로그램</p>
+      <p><b>2025</b> 메타데이터 관리 시스템</p>
+      <h3>국내 특허출원 <span>2건</span></h3>
+      <p>AI 에이전트로 평가 정보를 생성하는 기술과 조건을 검증해 알림 메시지 후보를 생성하는 기술을 각각 출원했습니다.</p>
+      <a class="jump" href="/ai/sri/">SRI 반도체 산업 리스크 분석 보기 →</a>
     </div>
+  </div></section>
+  <section class="wrap"><div class="eyebrow">CERTIFICATIONS</div><h2>기업 인증 및 연구소 현황</h2>
+    <div class="proof">{certs.map(([name,desc,date])=><div><h3>{name}</h3><p>{desc}</p><small>유효기간</small><strong>{date}</strong></div>)}</div>
   </section>
+  <section class="office"><div class="wrap">
+    <div class="eyebrow">CONTACT</div><h2>비에스엔텍 본사</h2>
+    <p>{company.address}</p>
+    <a class="map" href={'https://map.naver.com/p/search/'+encodeURIComponent('서울특별시 서초구 서운로 19')} target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기 ↗</a>
+    <dl>{[["대표전화",company.tel,"tel:"],["이메일",company.email,"mailto:"],["팩스",company.fax,""]].map(([k,v,scheme])=><div><dt>{k}</dt><dd>{scheme?<a href={scheme+v}>{v}</a>:v}</dd></div>)}</dl>
+    <a href="/contact/" class="action">사업 상담 문의</a>
+  </div></section>
+</div>
 </Base>
+<style>
+.profile{--ink:#091f40;--accent:#114ed5;color:var(--ink);overflow-wrap:anywhere}
+.profile section{padding:clamp(60px,6.5cqw,108px) 0}
+.intro,.office,.vision{color:white;background:#051832}
+.intro{background:linear-gradient(90deg,#05162e 0%,#05162e 34%,transparent 65%),url(/glass.webp) right center/64% auto no-repeat,#05162e;padding:clamp(72px,6.5cqw,110px) 0}
+.eyebrow{font-size:14px;letter-spacing:.12em;font-weight:750;color:var(--accent);display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:29px;height:2px;background:currentColor}
+:is(.intro,.office,.vision) .eyebrow{color:#62ecd9}
+.profile h1{font-size:clamp(56px,5.8cqw,90px);margin:21px 0;line-height:1.12;font-weight:770}
+.profile p{font-size:clamp(16px,1.24cqw,19px);line-height:1.73;color:#475d78;max-width:none}
+.intro p{font-size:clamp(18px,1.55cqw,24px);color:#e0eaf8;line-height:1.6}
+.profile .action{margin:32px 0 0;background:#1756e3;color:white}
+.figures,.fields,.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.figures{padding:43px 0}
+.figures div{padding-left:3.6cqw;border-left:1px solid #d8e1ec}
+.figures div:first-child{padding-left:0;border:none}
+.figures dt{font-weight:600;color:#52657d;font-size:clamp(15px,1.2cqw,19px)}
+.profile dd{margin:0}
+.figures dd{margin-top:9px;font-size:clamp(42px,3.5cqw,57px);letter-spacing:-.05em;font-weight:740;line-height:1.12}
+.figures span{font-size:.45em;letter-spacing:-.04em;margin-left:5px}
+.soft{background:#f2f6fc}
+.profile h2{text-wrap:balance;font-size:clamp(34px,3.1cqw,50px);letter-spacing:-.048em;line-height:1.27;margin:16px 0 24px;color:inherit}
+.profile h3{font-size:clamp(22px,1.68cqw,27px);margin:0 0 11px;line-height:1.35;color:inherit;letter-spacing:-.035em}
+.fields,.proof,.principles{gap:2.5cqw;margin-top:46px}
+.fields a{border-top:1px solid #bccde2;padding:28px 0 0;transition:color .2s}
+.fields svg{width:38px;display:block;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;margin-bottom:22px}
+.fields p,.case p,.principles p,.proof p,li p{font-size:clamp(16px,1.15cqw,18px)}
+.profile h3 span{float:right;color:var(--accent);font-weight:600}
+.fields a:hover,.case:hover{opacity:1;color:var(--accent);border-color:var(--accent)}
+.split{display:grid;grid-template-columns:34% 58%;gap:8%;align-items:start}
+.jump,.map{display:inline-block;font-weight:690;font-size:17px;color:var(--accent);margin-top:25px}
+.stamp{text-align:right;margin:0 0 12px;font-size:14px;color:#516582}
+.case{display:block;border-top:1px solid #cbd7e5;padding:22px 0}
+.case:first-of-type{border-color:var(--ink)}
+.case:last-child{padding-bottom:0}
+.case small{display:block;color:var(--accent);font-size:14px;font-weight:700;margin-bottom:8px}
+.vision{background:radial-gradient(ellipse at 100% 0,#114ec5,transparent 75%),#061f52}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:5cqw}
+.principles div{border-top:1px solid #ffffff5c;padding-top:25px}
+.principles p,.office p{color:#dfebff}
+.profile ol{margin:0;padding:0;list-style:none}
+.profile li{display:grid;grid-template-columns:105px 1fr;position:relative;padding:0 0 32px 32px;font-size:18px;line-height:1.6;font-weight:600}
+.profile li:last-child{padding-bottom:0}
+li:before{content:"";position:absolute;top:9px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+li:not(:last-child):after{content:"";position:absolute;top:19px;bottom:-9px;left:4px;width:2px;background:#dbe6f8}
+li b{color:var(--accent);font-size:24px;line-height:1.2}
+li p{margin-top:5px;font-weight:400}
+.research h3{border-top:1px solid #bfcee3;padding-top:23px}
+.research h3:not(:first-child){margin-top:32px}
+.research p{margin-top:12px}
+.research b{color:var(--accent);margin-right:14px}
+.proof div{border-top:3px solid var(--accent);padding-top:22px}
+.proof small{font-size:14px;display:block;color:#52657d;margin:27px 0 6px}
+.proof strong{font-size:clamp(15px,1.18cqw,19px);font-weight:630}
+.office{background:linear-gradient(90deg,#03152d 7%,#03152df5 33%,#07193326 83%),url(/hero.webp) center / cover}
+.map{margin-top:10px;color:#7cf1e4;font-size:16px}
+.office dl{margin:25px 0 0}
+.office dl div{display:flex;line-height:1.9;font-size:17px}
+.office dt{width:90px;color:#c7d6ef}
+@container(max-width:1000px){
+.fields,.proof{grid-template-columns:1fr 1fr;gap:32px}
+.split{grid-template-columns:38% 57%;gap:5%}
+.profile li{grid-template-columns:74px 1fr;padding-left:23px}
+.intro{background-position:center,125% center;background-size:cover,75% auto}
+}
+@container(max-width:760px){
+.wide{display:none}
+.profile .wrap{width:88%}
+.intro{background:linear-gradient(180deg,#05162e 0%,#05162e 45%,transparent 72%),url(/glass.webp) center bottom/auto 58% no-repeat,#05162e;padding:52px 0 clamp(240px,63cqw,310px)}
+.intro p{max-width:430px}
+.profile h1{font-size:clamp(44px,11.8cqw,58px);margin:15px 0}
+.profile .action{margin-top:22px}
+.eyebrow{font-size:12px}
+.figures{grid-template-columns:1fr 1fr;row-gap:26px;padding:32px 0}
+.figures div:nth-child(odd){border:none;padding-left:0}
+.figures dt{font-size:clamp(12px,3.6cqw,16px)}
+.figures dd{font-size:36px}
+.profile h2{font-size:clamp(29px,7cqw,36px);margin:12px 0 18px}
+.split,.principles{grid-template-columns:1fr;gap:32px}
+.fields,.proof,.principles{margin-top:30px}
+.profile li{font-size:16px;grid-template-columns:1fr;gap:7px;padding-bottom:24px}
+li b{font-size:21px}
+.stamp{text-align:left}
+.office{background-position:62% center;background-image:linear-gradient(90deg,#04162eff,#04162eaf),url(/hero.webp)}
+}
+@container(max-width:560px){
+.fields,.proof{grid-template-columns:1fr;gap:18px}
+.fields a{padding:22px 0 6px}
+.fields svg{float:left;width:28px;margin:0 12px 0 0}
+.fields p{clear:both}
+.proof div{padding:17px 0 4px;border-width:1px}
+.proof small{display:inline-block;margin:9px 9px 0 0}
+.proof h3{margin:0 0 4px}
+}
+</style>

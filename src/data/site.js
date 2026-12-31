@@ -14,6 +14,7 @@ export const nav = [
   ["/security/", "사이버보안"],
   ["/solutions/cryptolab/", "동형암호"],
   ["/solutions/", "솔루션"],
+  ["/experience/", "기술 체험관"],
   ["/projects/", "수행실적"],
   ["/company/", "회사소개"],
 ];
@@ -26,10 +27,13 @@ export const topics = [
   "GO AiSE",
   "Open XDR",
   "동형암호",
+  "AI·신사업",
   "금융 AI",
+  "HRMS",
   "SRI",
   "사이버보안",
   "Illumio",
+  "Tgate",
   "TgateSDP",
   "기타",
 ];

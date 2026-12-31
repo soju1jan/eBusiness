@@ -1,0 +1,8 @@
+---
+import Finance from "../../components/Finance.astro";
+import { areas } from "../../data/finance.js";
+export function getStaticPaths() {
+  return Object.keys(areas).map(area => ({params:{area}}));
+}
+---
+<Finance slug={Astro.params.area}/>

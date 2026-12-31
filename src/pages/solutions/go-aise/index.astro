@@ -1,5 +1,73 @@
 ---
-import Detail from "../../../components/Detail.astro";
+import Lab from "../../../components/AiseLab.astro";
+import Base from "../../../layouts/Base.astro";
+import Signal from "../../../components/AiseFlow.astro";
+import {contact} from "../../../data/site.js";
+import {inputs,boundary,metrics,faq} from "../../../data/aise.js";
+import "../../../styles/xdr.css";
+const brief="/briefs/BSnTECH_H16.2_GO_AiSE_Brief.pdf";
+const ask=contact("GO AiSE");
 ---
-
-<Detail id="P01" />
+<Base title="GO AiSE | 금융 IT 개발·운영 자동화 | 비에스엔텍 총판" topic="GO AiSE" description="그리드원 GO AiSE의 레거시 분석, 개발, 테스트를 금융 업무 예시로 확인하고 총판 비에스엔텍과 도입을 상담하세요.">
+<div class="xdr aise">
+ <div class="xhero"><div class="wrap">
+  <div><a class="xeye" href="/ai/">GRIDONE　 /　 총판 비에스엔텍</a>
+  <h1>GO AiSE</h1>
+  <h2>금융 업무의 규칙을 코드에서 찾다</h2>
+  <p>그리드원의 AI 소프트웨어 엔지니어링 플랫폼이 기존 소스에서 업무 규칙을 찾아 요구사항과 코드, 테스트를 연결합니다.</p>
+  <div class="xactions"><a class="action" href="#investigation">GO AiSE 체험 ↓</a><a class="download" href={ask}>총판에 시연 문의</a><a class="download" href={brief} download>금융권 소개서 PDF ↓</a></div></div>
+  <Signal/>
+ </div></div>
+ <div class="xjump wrap" role="navigation" aria-label="GO AiSE 상세 메뉴">
+  <a href="#architecture">핵심 기능</a><a href="#investigation">금융 IT 체험관</a><a href="#partner">총판 역할</a><a href="#poc">PoC 평가 기준</a>
+ </div>
+ <section class="wrap" id="architecture">
+  <div class="xeye">AI SOFTWARE ENGINEERING</div><h2>문서와 실제 코드가 다를 때, 어디부터 볼까요?</h2>
+  <p class="xintro">오래 운영한 금융 시스템에는 문서에 남지 않은 예외 처리가 있습니다. GO AiSE는 소스에서 업무 흐름을 복원하고, 담당자가 확인한 규칙을 개발과 검증에 활용하도록 돕습니다.</p>
+  <div class="xmap">
+  <div><b>01　AiSE Analyzer</b><h3>현행 업무 복원</h3><p>화면에서 API와 백엔드까지 호출 경로를 따라가며 업무 절차와 사용 시나리오를 도출합니다.</p></div>
+  <div><b>02　AiSE Developer</b><h3>요구사항에 맞춘 개발</h3><p>검토한 업무 규칙과 개발 표준을 바탕으로 코드 초안을 만듭니다. 개발자가 변경 범위와 예외 처리를 확인합니다.</p></div>
+  <div><b>03　AiSE Tester</b><h3>테스트와 결과 검토</h3><p>요구사항에 맞춰 테스트 작성을 지원합니다. 담당자는 기대 결과와 실제 동작을 비교해 수정할 부분을 찾습니다.</p></div>
+  </div>
+  <div class="xsplit"><div><h3>금융 IT 업무별 적용 방법</h3><p>프로젝트의 목적에 따라 먼저 확인할 산출물이 달라집니다.</p></div>
+  <div>{inputs.map(([k,v,p],i)=><details open={i===0}><summary>{k}</summary><b>{v}</b><p>{p}</p></details>)}</div></div>
+ </section>
+ <section class="xsoft" id="investigation"><div class="wrap">
+  <div class="xeye">GO AiSE　 /　 금융 IT 체험관</div><h2>이체 수수료를 바꾸면 어디까지 고쳐야 할까요?</h2>
+  <p>모바일 이체의 면제 횟수만 늘려 보세요. 공통 코드를 바꾼 뒤 창구 거래까지 테스트하면 예상하지 못한 영향을 찾을 수 있습니다.</p>
+  <small>비에스엔텍이 구성한 가상 과제입니다. 정해진 예시로 코드와 문서를 만들고 브라우저에서 수수료를 계산합니다. 실제 제품 화면이나 AI 실행 결과가 아닙니다.</small>
+  <Lab/>
+  <div class="xcallout"><h3>우리 기관의 변경 과제로 시연하려면?</h3><p>GO AiSE 총판 비에스엔텍이 금융기관 담당자와 검증할 업무를 선정하고 제조사 그리드원과 시연 및 PoC를 조율합니다. 첫 상담에는 업무 유형과 개발 환경만 알려 주세요. 소스 코드나 고객 정보는 보내지 마세요.</p><a href={ask}>비에스엔텍에 시연 문의　→</a></div>
+ </div></section>
+ <section class="wrap" id="boundary">
+  <div class="xeye">DEPLOYMENT REVIEW</div><h2>금융기관 내부 개발망에서 확인할 세 가지</h2>
+  <p class="xintro">제품 구성에 따라 제공 모듈이 달라집니다. 도입 전에 기관의 기술 조건을 그리드원과 확인하고 시범 환경에서 검증합니다.</p>
+  <div class="xenv">{boundary.map(([label,q,answer,doc],i)=><div><b>0{i+1}　{label}</b><h3>{q}</h3><p>{answer}</p><div><strong>확인 자료</strong>{doc}</div></div>)}</div>
+ </section>
+ <section class="xdark" id="partner"><div class="wrap"><div class="xeye">GRIDONE　 /　 DISTRIBUTOR</div><h2>GO AiSE 총판, 비에스엔텍</h2>
+ <p>비에스엔텍은 금융기관의 도입 상담 창구입니다. 금융 IT 업무에서 해결하려는 문제를 정리하고, 제조사 그리드원과 제품 시연부터 공급 조건까지 협의합니다.</p>
+ <ol>{[["업무 상담","분석에 시간이 걸리거나 변경 영향 파악이 어려운 거래를 함께 선정합니다."],["시연·PoC 조율","기관의 기술 요건을 그리드원에 전달하고 검증할 기능과 결과물, 일정을 조율합니다."],["공급·지원 협의","필요한 모듈과 운영 규모를 바탕으로 공급 구성을 제안하고 구축·교육·유지보수 분담을 협의합니다."]].map(([t,d],i)=><li><b>0{i+1}</b><h3>{t}</h3><p>{d}</p></li>)}</ol>
+ </div></section>
+ <section class="wrap" id="poc">
+  <div class="xeye">PROOF OF CONCEPT</div><h2>같은 변경 과제로 비교하는 금융권 PoC</h2>
+  <p class="xintro">시범 검증에서는 기존 방식과 GO AiSE를 활용한 방식에 같은 과제를 줍니다. 생성 속도와 함께 검토·수정에 쓴 시간과 놓친 업무 규칙을 기록합니다.</p>
+  <ol class="xpoc">{[["표본 선정","가상 거래 또는 승인된 소스 표본을 고릅니다."],["정답 기준 합의","현업과 개발팀이 규칙, 영향 범위, 필수 시험을 확정합니다."],["비교 수행","같은 버전에서 두 방식의 분석 결과와 작업 시간을 기록합니다."],["도입 판단","누락 원인과 운영 제약을 검토해 적용할 업무를 정합니다."]].map(([k,v],i)=><li><b>0{i+1}</b><h3>{k}</h3><p>{v}</p></li>)}</ol>
+  <h3>검증 결과를 판단할 네 가지 지표</h3>
+  <div class="xmetrics"><div class="xmhead"><span>평가 지표</span><span>측정 방법</span><span>비교 조건</span></div>
+  {metrics.map(([key,method,standard])=><div><b>{key}</b><p>{method}</p><p>{standard}</p></div>)}</div>
+  <small>목표 수치와 합격 기준은 검증 전에 협의합니다. 실제 개선 효과는 기관별 데이터와 운영 환경에 따라 달라집니다.</small>
+  <div class="xcallout"><h3>비에스엔텍과의 첫 미팅</h3><p>대상 업무, 개발 언어, 가장 오래 걸리는 작업을 알려 주세요. 첫 상담은 원본 소스 없이 진행할 수 있습니다.</p><a href={brief} download>회의용 소개서 내려받기　PDF · 2쪽 ↓</a></div>
+ </section>
+ <section class="xsoft"><div class="wrap xsplit">
+ <div><div class="xeye">FAQ</div><h2>도입 전 자주 묻는 질문</h2><a class="xsource" href="#partner">총판 지원 범위 ↑</a></div>
+ <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+ <section class="end"><div class="wrap"><div><h2>총판 비에스엔텍과 GO AiSE 도입을 상담하세요.</h2><p>첫 문의에는 고객 정보, 원본 소스, 내부 설계서를 첨부하지 마세요.</p></div><a class="action" href={ask}>GO AiSE 상담</a></div></section>
+</div>
+</Base>
+<style is:global>
+.aise{--x:#2450be;--mint:#98e4ff}
+.aise .xhero,.aise .xdark,.aise .xtrace,.aise .end{background:radial-gradient(ellipse at 82% 40%,#193f89,transparent 64%),#061837}
+.aise .xtimes button[aria-pressed=true],.aise .xmap>div:nth-child(2){background:#12377f}
+.aise .xenv>div>div{background:#edf3ff}
+.aise .xtrace dl{flex-wrap:wrap}
+</style>

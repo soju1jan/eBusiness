@@ -1,0 +1,53 @@
+---
+const cases=[
+ ['pacs.008','송금 전문 작성','pacs.008_CORE 전문 작성 및 검증하는 방법은 ?','응답 요약','전문 구조를 설명하고 헤더와 거래 정보의 XML 작성 예시를 제시한 뒤 검증 방법을 안내했습니다.','XML 예시가 나왔습니다. 다음 단계는 무엇일까요?',['답변을 그대로 송신','적용 규격과 원거래 대조'],1,'대상 시스템의 전문 버전과 스키마를 확인하고 필수값과 거래 의미를 원본 요청과 비교합니다. 실행 화면에는 작성 안내가 나오며, 별도의 검증기 통과 여부는 확인되지 않습니다.'],
+ ['camt.056','취소 요청 검토','camt.056 메시지 구조를 알려주세요.','오류가 포함된 모델 응답 발췌','“camt.056 메시지는 거래 확인 응답을 위한 구조로 다음과 같이 구성됩니다.”','공식 정의에 맞는 camt.056의 용도는 무엇일까요?',['금융기관 간 지급 취소 요청','거래 확인 응답'],0,'camt.056은 금융기관 간 지급 취소 요청입니다. 모델이 요청을 응답으로 잘못 설명했습니다. 취소 요청 자체로 취소나 환불이 완료되는 것은 아닙니다.']
+];
+---
+<div class="fr165">
+<div class="frtitle"><span>ISO 20022　 /　 모델 실행 사례</span><h4>AI가 작성한 답변, 어디까지 확인해야 할까요?</h4><p>비에스엔텍의 금융 전문 특화 모델 실행 기록에서 두 가지 질문을 골랐습니다. 사례를 선택해 답변을 검토해 보세요.</p></div>
+<div class="frtabs" role="group" aria-label="모델 실행 사례 선택">{cases.map(([code,title],i)=><button data-fr={i} aria-pressed={i===0}><strong>{code}</strong>　{title}</button>)}</div>
+{cases.map(([code,title,q,type,answer,ask,options,correct,explain],i)=><div class="frpanel" data-frpanel={i} hidden={i!==0}>
+<div class="frchat"><span>개발자 질문</span><p>{q}</p><span>{type}</span><p>{answer}</p></div>
+<div class="frtest"><b>담당자 검토</b><h5>{ask}</h5>
+{options.map((t,j)=><button data-eval={j===correct?'yes':'no'} aria-pressed="false">{t}</button>)}
+<div role="status"><div class="frresult" hidden><strong></strong><p>{explain}</p>{i===1&&<a href="https://www.iso20022.org/iso-20022-message-definitions?search=camt.056" target="_blank" rel="noopener noreferrer">ISO 20022 공식 정의 확인 ↗</a>}</div></div>
+</div></div>)}
+<small>질문과 답변은 실행 기록을 바탕으로 재구성했습니다. 선택지와 해설은 교육용이며 실시간 모델 호출이나 실제 송금은 수행하지 않습니다.</small>
+</div>
+<script is:inline>
+document.addEventListener("DOMContentLoaded",()=>{
+const root=document.querySelector('.fr165'),tabs=root.querySelectorAll('[data-fr]'),panels=root.querySelectorAll('[data-frpanel]');
+function show(i){tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));panels.forEach((v,j)=>v.hidden=i!==j)}
+tabs.forEach((t,i)=>t.onclick=()=>show(i));
+panels.forEach(panel=>{
+ const answers=panel.querySelectorAll('[data-eval]'),box=panel.querySelector('.frresult');
+ answers.forEach(b=>b.onclick=()=>{
+ answers.forEach(a=>a.setAttribute('aria-pressed',String(b===a)));
+ const ok=b.dataset.eval==='yes';box.hidden=false;box.classList.toggle('miss',!ok);
+ box.querySelector('strong').textContent=ok?'정확합니다.':'다시 확인해 보세요.';
+ });
+});
+root.closest('[data-lab]').querySelector('[data-do="reset"]').addEventListener('click',()=>{show(0);root.querySelectorAll('.frresult').forEach(x=>x.hidden=true);root.querySelectorAll('[data-eval]').forEach(x=>x.setAttribute('aria-pressed','false'))});
+});
+</script>
+<style is:global>
+.fr165{margin:24px 4% 0;border-bottom:1px solid #cedfeb;padding-bottom:23px}
+.frtitle span,.frchat span{font-size:14px;font-weight:730;letter-spacing:.04em;color:#1756a8}
+.frtitle h4{margin:9px 0;font-size:clamp(23px,2vw,32px);letter-spacing:-.045em}
+.fr165 .frtitle p,.fr165 .frpanel p{font-size:17px;line-height:1.65;margin:8px 0 18px}
+.frtabs{display:flex;gap:8px;margin:21px 0 14px}
+.fr165 button[aria-pressed=true]{color:white;background:#1056bc;border-color:#1056bc}
+.frpanel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.frchat{background:linear-gradient(135deg,#092246,#123969);padding:28px;border-radius:15px}
+.frchat span{color:#8beeda}
+.fr165 .frchat p{color:#fff}
+.frchat p:first-of-type{border-bottom:1px solid #ffffff38;padding-bottom:18px}
+.frtest h5{font-size:21px;line-height:1.4;margin:10px 0}
+.frtest button{display:block;width:100%;text-align:left;margin:8px 0}
+.frresult{background:#e3f7f2;color:#005649;padding:15px 18px;border-radius:10px;margin-top:12px}
+.frresult.miss{background:#fff1df;color:#7b3b00}
+.fr165 .frresult p{margin:5px 0;font-size:16px;color:inherit}
+.frresult a{display:inline-block;margin-top:8px;color:#0b4696;font-weight:700}
+@media(max-width:830px){.frpanel:not([hidden]){grid-template-columns:100%;gap:18px}.frchat{padding:20px}.frtabs button{flex:1}.frtabs strong{display:block}}
+</style>

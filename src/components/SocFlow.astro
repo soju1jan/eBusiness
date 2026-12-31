@@ -1,0 +1,36 @@
+---
+const stages=[
+['정규화','Normalization','기록 형식 통일','인증 기록의 사용자명과 단말 로그의 계정 ID를 같은 기준으로 읽습니다. 시간대와 필드 이름을 맞춰 기록을 비교할 수 있습니다.','M3 6H27M3 15H27M3 24H27M10 3V27'],
+['정보 보강','Enrichment','업무 맥락 추가','단말의 소속 부서와 자산 중요도, 알려진 취약점 등 추가 정보를 연결합니다. 같은 경보라도 어떤 자산에서 발생했는지에 따라 조사 순서가 달라집니다.','M15 2 28 9 15 16 2 9Z M2 15 15 22 28 15M2 21 15 28 28 21'],
+['위협 탐지','ML-driven detection','평소와 다른 행동 발견','머신러닝으로 사용자와 단말의 평상시 행동을 비교하고 탐지 규칙과 외부 보안 제품의 경보도 함께 검토합니다.','M1 16H7L11 5 17 26 22 11 25 16H30'],
+['상관분석','Graph-based correlation','관련 경보를 사건으로 구성','그래프에서 같은 계정과 단말을 가리키는 기록을 연결합니다. 연관된 경보를 하나의 조사 대상으로 묶고 우선순위를 정하도록 돕습니다.','M6 6 15 15 24 6M15 15 6 24M15 15 24 24M3 3H9V9H3ZM21 3H27V9H21ZM3 21H9V27H3ZM21 21H27V27H21Z'],
+['사건 조사','AI Assistant','자연어로 조사 지원','“이 단말이 외부와 통신하기 전에 어떤 일이 있었나요?”와 같은 질문으로 관련 기록을 살펴봅니다. 분석가는 요약 내용을 원본 로그와 대조합니다.','M20 20 28 28M23 13A10 10 0 1 1 3 13A10 10 0 1 1 23 13Z'],
+['대응','Response','업무 영향과 승인 확인','관제 담당자는 정상 업무인지 확인하고, 조치가 필요하면 단말 격리 등의 영향을 검토합니다. 실제 실행 범위는 연동 제품과 기관의 승인 정책에 따릅니다.','M15 2 27 7V14Q27 23 15 29Q3 23 3 14V7ZM9 15 14 20 22 11']
+];
+---
+<div class="soc161">
+<div class="funnel161" role="group" aria-label="처리 단계 선택">
+<div>{['네트워크','단말','SaaS','클라우드','취약점','계정·인증'].map(t=><span>{t}</span>)}</div>
+{stages.map(([label,,,,path],i)=><button type="button" data-soc={i} aria-pressed={i===3} style={'--i:'+i}>
+<span>0{i+1}</span><svg viewBox="0 0 30 30" aria-hidden="true"><path d={path} stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg>{label}</button>)}
+</div>
+<div aria-live="polite">{stages.map(([label,en,title,desc],i)=><div data-explanation={i} hidden={i!==3}><div><b>0{i+1}　{label}　 /　{en}</b><h3>{title}</h3></div><p>{desc}</p></div>)}</div>
+</div>
+<script is:inline>
+(()=>{const all=document.querySelectorAll('[data-soc]');for(const b of all)b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-explanation]').forEach(x=>x.hidden=x.dataset.explanation!==b.dataset.soc)}})()
+</script>
+<style is:global>
+.soc161{margin:34px 0 20px;border:1px solid #d6e4f1;border-radius:23px;overflow:hidden;background:#f1f7fd}
+.funnel161{padding:32px 3%;display:grid;grid-template-columns:1.16fr repeat(6,1fr);align-items:center;gap:1%;background:radial-gradient(ellipse at 70% 45%,#164c7d,transparent 68%),#061b3a}
+.funnel161>div{display:grid;gap:7px}
+.funnel161>div span{color:white;text-align:center;background:#174981;border:1px solid #2d6095;border-radius:6px;padding:11px 0;font-size:16px;font-weight:600}
+.funnel161>div span:nth-last-child(-n+2){background:#513934;color:#ffd6a6;border-color:#97643b}
+.funnel161 button{border:0;cursor:pointer;color:white;background:linear-gradient(120deg,#1658bf,#0d3374);box-shadow:inset -7px 0 #04163355;clip-path:polygon(0 0,94% 6%,100% 10%,100% 90%,94% 94%,0 100%);display:grid;place-items:center;align-content:center;gap:14px;height:calc(330px - var(--i)*29px);font:inherit;font-weight:700;font-size:clamp(16px,1.45vw,22px)}
+.funnel161 button span{font-size:14px;letter-spacing:.12em}
+.funnel161 svg{width:36px}
+.funnel161 button[aria-pressed=true]{color:#002d43;background:linear-gradient(135deg,#99ffec,#2cd4c0)}
+.funnel161 button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 5px white;filter:brightness(1.15)}
+.soc161 [data-explanation]:not([hidden]){display:grid;grid-template-columns:40% 1fr;gap:18px;align-items:center;padding:30px 4%;min-height:165px}
+.soc161 [data-explanation] :is(h3,p){margin:5px 0}
+@media(max-width:850px){.funnel161{grid-template-columns:repeat(2,1fr);gap:9px;padding:18px}.funnel161>div{grid-column:1/-1;grid-template-columns:repeat(3,1fr);margin-bottom:10px}.funnel161>div span{font-size:14px;padding:6px 0}.funnel161 button{height:90px;clip-path:none;border-radius:9px;gap:5px;grid-template-columns:auto auto;justify-content:center}.funnel161 svg{width:23px}.funnel161 button span{grid-column:1/-1}.soc161 [data-explanation]:not([hidden]){grid-template-columns:1fr;gap:4px;padding:22px}.soc161 [data-explanation] b{font-size:14px}}
+</style>

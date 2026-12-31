@@ -1,5 +1,64 @@
 ---
-import Detail from "../../../components/Detail.astro";
+import Flow from "../../../components/SocFlow.astro";
+import XdrLab from "../../../components/XdrLab.astro";
+import Base from "../../../layouts/Base.astro";
+import Signal from "../../../components/XdrSignal.astro";
+import {contact} from "../../../data/site.js";
+import {inputs,boundary,metrics,faq} from "../../../data/xdr.js";
+import "../../../styles/xdr.css";
+const brief="/briefs/BSnTECH_H16.1_OpenXDR_Brief.pdf";
+const ask=contact("Open XDR");
 ---
-
-<Detail id="P02" />
+<Base title="Stellar Cyber Open XDR | 금융권 통합보안관제" topic="Open XDR" description="기존 보안 도구와 Stellar Cyber Open XDR의 연계 방식, 금융기관의 AI 기반 사건 조사와 대응 승인, 폐쇄망 PoC 검증 항목을 소개합니다.">
+<div class="xdr">
+ <div class="xhero"><div class="wrap">
+  <div><a class="xeye" href="/security/">사이버보안　 /　 STELLAR CYBER</a>
+  <h1>Open XDR</h1>
+  <h2>수많은 경보에서 하나의 사건으로</h2>
+  <p>계정과 단말, 네트워크에서 발생한 경보를 연결합니다. 관제 담당자는 같은 사건의 증거를 시간순으로 검토하고 대응 우선순위를 정할 수 있습니다.</p>
+  <div class="xactions"><a class="action" href={ask}>시연·PoC 문의</a><a class="download try161" href="#investigation">조사 체험 ↓</a><a class="download" href={brief} download>금융권 소개서 PDF ↓</a></div></div>
+  <Signal/>
+ </div></div>
+ <div class="xjump wrap" role="navigation" aria-label="Open XDR 상세 메뉴">
+  <a href="#architecture">AI 관제 구성도</a><a href="#investigation">사건 조사 체험</a><a href="#boundary">AI 처리 환경</a><a href="#poc">PoC 평가 기준</a>
+ </div>
+ <section class="wrap" id="architecture">
+  <div class="xeye">AI SECURITY OPERATIONS CENTER</div><h2>서로 다른 기록에서 어떻게 위협을 찾을까요?</h2>
+  <p class="xintro">인증 담당자는 로그인 이력을, 단말 담당자는 실행 기록을 봅니다. 금융기관 보안관제센터(SOC)에서 이 기록을 함께 보면 로그인 이후의 행동까지 추적할 수 있습니다. 아래 구성도에서 각 단계를 선택해 보세요.</p>
+  <Flow/>
+  <small>Stellar Cyber의 AI 기반 SOC 개념을 재구성했습니다. 실제 수집 범위와 대응 방식은 연동 환경에 따라 달라집니다.</small>
+  <div class="xsplit">
+  <div><h3>연동 대상별로 확인할 정보</h3><p>제품과 버전에 따라 지원하는 센서·커넥터·API와 필요한 권한이 다릅니다. 각 항목을 열어 연계 조건을 확인하세요.</p></div>
+  <div>{inputs.map(([k,v,p],i)=><details open={i===0}><summary>{k}</summary><b>{v}</b><p>{p}</p></details>)}</div></div>
+ </section>
+ <section class="xsoft" id="investigation"><div class="wrap">
+  <div class="xeye">CASE INVESTIGATION</div><h2>세 건의 경보가 같은 사건일까요?</h2>
+  <p>가상 금융기관의 오전 9시 12분부터 9분간 발생한 경보입니다. 시간대를 선택해 조사 근거를 비교해 보세요.</p>
+  <XdrLab/>
+ </div></section>
+ <section class="wrap" id="boundary">
+  <div class="xeye">DATA GOVERNANCE</div><h2>AI가 처리하는 데이터는 어디까지 이동할까요?</h2>
+  <p class="xintro">금융기관에서는 기능별 처리 위치와 외부 전송 여부를 먼저 확인해야 합니다. 아래는 도입 전에 검토할 세 가지 환경입니다. 실제 지원 범위는 제조사와 확인합니다.</p>
+  <div class="xenv">{boundary.map(([label,q,answer,doc],i)=><div><b>0{i+1}　{label}</b><h3>{q}</h3><p>{answer}</p><div><strong>확인 자료</strong>{doc}</div></div>)}</div>
+ </section>
+ <section class="xdark"><div class="wrap"><div class="xeye">HUMAN IN THE LOOP</div><h2>업무에 영향을 주는 조치는 누가 승인할까요?</h2>
+  <p>단말 격리나 계정 잠금은 영업점의 업무에도 영향을 줄 수 있습니다. 다음과 같이 승인 절차를 두는 운영 방식을 제안합니다.</p>
+  <ol>{[["관제 담당자","경보의 근거와 영향 자산을 확인하고 필요한 조치를 제안합니다."],["업무·보안 승인자","업무 중단 가능성과 예외 대상을 검토해 조치 여부를 결정합니다."],["대응 담당자","승인한 범위에서 조치하고 결과와 복구 여부를 티켓에 기록합니다."]].map(([name,desc],i)=><li><b>0{i+1}</b><h3>{name}</h3><p>{desc}</p></li>)}</ol>
+  <small>보안 대응 자동화 도구(SOAR) 연계는 권한과 승인 조건을 검증한 업무부터 검토합니다.</small>
+ </div></section>
+ <section class="wrap" id="poc">
+  <div class="xeye">PROOF OF CONCEPT</div><h2>기존 관제와 비교하는 금융권 PoC</h2>
+  <p class="xintro">도입 전 시범 검증(PoC)에서는 현재 관제 방식과 같은 조건으로 비교합니다. 가상 사건을 먼저 사용하고, 운영 시스템에 직접 조치하지 않는 범위에서 시작합니다.</p>
+  <ol class="xpoc">{[["범위 합의","우선 확인할 사건과 데이터 원천, 처리 위치를 정합니다."],["기준선 측정","현재 관제에서 분류 시간과 경보 처리 결과를 기록합니다."],["병행 검증","같은 가상 사건에서 탐지 결과와 조사 근거를 비교합니다."],["결과 검토","차이가 난 이유와 추가 연계 과제를 결과 보고서에 담습니다."]].map(([k,v],i)=><li><b>0{i+1}</b><h3>{k}</h3><p>{v}</p></li>)}</ol>
+  <h3>검증 결과를 판단할 네 가지 지표</h3>
+  <div class="xmetrics"><div class="xmhead"><span>평가 지표</span><span>측정 방법</span><span>비교 조건</span></div>
+  {metrics.map(([key,method,standard])=><div><b>{key}</b><p>{method}</p><p>{standard}</p></div>)}</div>
+  <small>목표 수치와 합격 기준은 검증 전에 협의합니다. 실제 개선 효과는 기관별 데이터와 운영 환경에 따라 달라집니다.</small>
+  <div class="xcallout"><h3>비에스엔텍이 함께 검토할 사항</h3><p>현재 관제 절차에서 시간이 많이 걸리는 단계와 사용 중인 보안 도구의 종류를 알려 주세요. 비에스엔텍은 금융 IT 구축 경험을 바탕으로 기관 담당자와 연계 우선순위, 업무 영향, 검증 범위를 정리하고 제품 지원 조건은 제조사와 확인합니다.</p><a href={brief} download>회의용 소개서 내려받기　PDF · 2쪽 ↓</a></div>
+ </section>
+ <section class="xsoft"><div class="wrap xsplit">
+ <div><div class="xeye">FAQ</div><h2>도입 전 자주 묻는 질문</h2><a class="xsource" href="https://stellarcyber.ai/product/how-it-works/" target="_blank" rel="noopener noreferrer">제조사 기술 설명 ↗</a></div>
+ <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+ <section class="end"><div class="wrap"><div><h2>Open XDR 시연과 PoC를 상담하세요.</h2><p>첫 문의에는 고객 정보, 보안 로그, 내부망 구성도를 첨부하지 마세요.</p></div><a class="action" href={ask}>Open XDR 상담</a></div></section>
+</div>
+</Base>

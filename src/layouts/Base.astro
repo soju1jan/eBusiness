@@ -88,8 +88,8 @@ const org = {
                 href={href}
                 class:list={{
                   on:
-                    href === path ||
-                    (href === "/projects/" && path.startsWith("/cases/")),
+                    href === path || (href === "/business/" && path.startsWith("/business/")) || (href === "/solutions/" && path === "/solutions/go-aise/") || (href === "/ai/" && path.startsWith("/ai/")) || (href === "/security/" && ["/solutions/illumio/","/solutions/tgate-nac/","/solutions/sdp/","/solutions/stellar-cyber/"].includes(path)) ||
+                    (href === "/projects/" && (path.startsWith("/cases/") || path.startsWith("/projects/"))),
                 }}
                 aria-current={href === path ? "page" : undefined}
               >
@@ -114,12 +114,12 @@ const org = {
           <b>{company.name}</b><p>
             대표이사 {company.ceo}　 사업자등록번호 {company.regNo}
           </p><p>{company.address}</p>
-          <p>
+          <p class="legal16">
             <a href={"tel:" + company.tel}>{company.tel}</a>
             <a href={"mailto:" + company.email}>{company.email}</a>
           </p>
         </div>
-        <div>
+        <div class="legal16">
           <a href="/company/">회사소개</a>
           <a href="/privacy/">개인정보처리방침</a>
           <a href="#top">맨 위로 ↑</a>

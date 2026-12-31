@@ -1,0 +1,19 @@
+---
+import Signal from './XdrSignal.astro';
+const {hub=false}=Astro.props;
+---
+<div class="xf161"><div><span>STELLAR CYBER　 /　 OPEN XDR</span>
+<h3>{hub?'세 가지 경보, 어디부터 조사할까요?':'흩어진 경보를 한 사건으로'}</h3>
+<p>{hub?'새 기기 로그인부터 외부 통신까지 9분간의 기록을 연결해 보세요. 관제 담당자가 어떤 근거로 대응을 결정하는지 살펴볼 수 있습니다.':'계정과 단말, 네트워크에서 포착한 신호를 AI가 어떻게 연결하는지 살펴보세요.'}</p>
+<a href={'/solutions/stellar-cyber/'+(hub?'#investigation':'')}>{hub?'가상 사건 조사하기':'Open XDR 살펴보기'}　→</a></div>
+<Signal/></div>
+<style is:global>
+.xf161{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:4%;background:radial-gradient(ellipse at 78% 45%,#124c6f,transparent 60%),#071e40;border-radius:22px;margin:38px 0 20px;padding:24px 6%;color:white;word-break:keep-all}
+.xf161 span{font-size:13px;letter-spacing:.12em;color:#79f6dc;font-weight:700}
+body .xf161 h3{font-size:clamp(26px,2.55vw,40px);letter-spacing:-.04em;margin:16px 0;color:white;line-height:1.27}
+body .xf161 p{font-size:17px;color:#d3e5fa;line-height:1.65;max-width:28em;margin:0}
+.xf161 a{display:inline-block;color:#79f6dc;font-weight:700;margin-top:22px}
+.xf161 a:hover{text-decoration:underline}
+.xf161 svg{width:100%;max-width:430px;justify-self:center}
+@media(max-width:780px){.xf161{grid-template-columns:100%;gap:12px;padding:32px 6% 12px}.xf161 span{font-size:11px}}
+</style>

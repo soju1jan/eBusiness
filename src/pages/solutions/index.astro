@@ -1,14 +1,10 @@
 ---
-import Hub from "../../components/Hub.astro";
-import { solutions } from "../../data/catalog.js";
+import Base from '../../layouts/Base.astro';
+import Directory from '../../components/Directory.astro';
+import '../../styles/home.css';
 ---
-
-<Hub
-  title="과제로 찾는 솔루션"
-  description="금융기관의 개발, 보안, 데이터 보호 과제에 맞는 제품과 기술을 확인하세요."
-  items={solutions.map(([slug, label, text]) => [
-    "/solutions/" + slug + "/",
-    label,
-    text,
-  ])}
-/>
+<Base title="솔루션 자료실" description="AI 개발, 보안관제, 네트워크 접근제어, 동형암호 제품별 소개와 비에스엔텍의 자체 기술 자료를 제공합니다.">
+<div class="h16"><section class="sol16"><div class="wrap"><div class="ey16">SOLUTION LIBRARY</div><h1>솔루션 자료실</h1><p>제품별 적용 사례를 살펴보고 기술 미팅에 필요한 소개서를 내려받으세요.</p></div></section>
+<section class="slab wrap"><h2>제조사별 제품과 기술</h2><Directory/></section>
+<section class="ask16"><div class="wrap"><div><h2>비에스엔텍 자체 기술</h2><p>금융 AI, HRMS, SRI의 개발 현황과 업무 예시를 소개합니다.</p></div><div class="links16"><a href="/ai/" class="action">자체 기술 보기</a><a href="/briefs/BSnTECH_H16.4.2_Innovation.pdf" download>소개서 PDF ↓</a></div></div></section></div>
+</Base>
