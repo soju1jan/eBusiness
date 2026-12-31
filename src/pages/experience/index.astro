@@ -12,6 +12,14 @@ import '../../styles/helab.css';
 import '../../styles/rd.css';
 import '../../styles/hrms.css';
 import '../../styles/experience.css';
+const notes = {
+  he: '브라우저에서 공개 라이브러리로 데이터를 암호화하고 암호문을 직접 연산합니다.',
+  xdr: '가상의 보안 경보 세 건을 바탕으로 하나의 사건을 조사하는 모의 체험입니다.',
+  aise: '예시 코드로 수수료 변경 전후의 계산 결과를 비교합니다.',
+  'financial-ai': '연구개발 기록과 예시로 학습 과정을 살펴봅니다. 이 화면에서는 AI 모델을 학습하거나 호출하지 않습니다.',
+  hrms: '가상의 기술경력서로 프로젝트 투입 후보를 비교합니다.',
+  sri: '가상 기업의 지표를 비교하는 예시입니다. 결과는 투자 판단 기준이 아닙니다.',
+};
 ---
 <Base title="기술 체험관 | Technology Experience Center" description="비에스엔텍과 금융 IT·정보보호 과제를 직접 체험하세요. 동형암호, Open XDR, GO AiSE, 금융 AI, HRMS, SRI 시연과 검증 자료를 제공합니다.">
 <div id="tec">
@@ -36,14 +44,14 @@ import '../../styles/experience.css';
 <div data-space="he" class="he"><HeLab/></div>
 <div data-space="xdr" hidden><XdrLab/></div>
 <div data-space="aise" hidden><small>비에스엔텍이 구성한 가상 금융 업무입니다. 정해진 코드 예시와 브라우저 계산을 사용하며 실제 GO AiSE를 호출하지 않습니다.</small><AiseLab/></div>
-<div data-space="rd" hidden class="rd"><small>가상 데이터로 자체 기술을 설명합니다. 실제 AI·운영 시스템과 연결하지 않으며 SRI 지표는 투자 판단 기준이 아닙니다.</small><RdLab p={{slug:'ai',center:true}}/></div>
+<div data-space="rd" hidden class="rd"><small>가상 데이터로 자체 기술을 설명합니다. 실제 AI 모델이나 운영 시스템에 연결하지 않습니다.</small><RdLab p={{slug:'ai',center:true}}/></div>
 <div data-space="sri" hidden><SriControls/></div>
 </div>
 <div id="talk164"><span>함께 검토할 질문</span><h3 id="ask164"></h3><button id="continue164">다음 체험 →</button></div>
-<div class="tcnote">동형암호는 공개 라이브러리로 실제 연산합니다. 나머지 체험은 업무 이해를 위한 예시입니다. 고객 정보나 내부 자료는 필요하지 않습니다.</div>
+<div class="tcnote"><span id="note164">{notes.he}</span> 고객 정보나 내부 자료는 필요하지 않습니다.</div>
 </div>
 </div>
-<script is:inline define:vars={{tracks,demos}}>
+<script is:inline define:vars={{tracks,demos,notes}}>
 (()=>{
  const root=document.getElementById('tec'),$=id=>document.getElementById(id+'164'),all=s=>root.querySelectorAll(s),query=new URLSearchParams(window.previewSearch??location.search);
  let route=tracks.findIndex((_,i)=>String(i)===query.get('track'));if(route<0)route=0;
@@ -59,6 +67,7 @@ import '../../styles/experience.css';
  $('progress').textContent=name+'　'+(idx+1)+' / '+order.length;
  [...$('choose').options].forEach((o,i)=>{o.hidden=o.disabled=!order.includes(i)});$('choose').value=key;
  $('back').disabled=idx===0;$('next').textContent=idx===order.length-1?'처음으로 ↺':'다음 →';
+ $('note').textContent=notes[key];
  $('ask').textContent=demos[current][6];$('continue').textContent=idx===order.length-1?'코스 다시 보기 ↺':demos[order[idx+1]][1]+' 체험 →';
  if(jump)stage();
  }
