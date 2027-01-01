@@ -1,4 +1,6 @@
 ---
+import Period from "../components/Period.astro";
+import {assignments} from "../data/schedule.js";
 import ApprovalLab from "./ApprovalLab.astro";
 import BatchLab from "./BatchLab.astro";
 import Icon from "./FinanceIcon.astro";
@@ -22,9 +24,9 @@ const topics=[
  ["IT 구매·자산관리","지원이 끝나는 장비를 어떻게 찾을까요?","검토 예시입니다. 구매 이력과 자산대장을 비교하고 기술지원 종료일과 사용 부서를 확인합니다.","구매 요청","검수·등록","교체 계획","자산관리 검토 항목","/business/governance/#asset"]
 ];
 const cases=[
- ["한은망 ISO 20022 도입","주사업자 참여","기존 전문의 금액과 통화가 변환 후에도 일치하는지 확인하는 사례입니다.","iso-20022"],
- ["CLS 결제회원 업무 구축","주사업자로 수행 중","통화별 결제 예정액과 내부 기록의 차이를 찾는 과정을 살펴봅니다.","cls"],
- ["역외 원화결제시스템 구축","주사업자로 수행 중","접수부터 응답까지 가상 거래를 따라가며 지연 구간을 확인합니다.","offshore-krw"]
+ [assignments["iso-20022"].name,"기존 전문의 금액과 통화가 변환 후에도 일치하는지 확인하는 사례입니다.","iso-20022"],
+ [assignments["cls"].name,"통화별 결제 예정액과 내부 기록의 차이를 찾는 과정을 살펴봅니다.","cls"],
+ [assignments["offshore-krw"].name,"접수부터 응답까지 가상 거래를 따라가며 지연 구간을 확인합니다.","offshore-krw"]
 ];
 const questions=[
  ["어떤 자료가 있어야 상담할 수 있나요?","업무 이름과 현재 불편한 상황만으로 시작할 수 있습니다. 화면 예시가 필요할 때는 실제 고객 정보나 거래 내역을 가상의 값으로 대체해 주세요."],
@@ -86,9 +88,9 @@ const questions=[
     {page ? <div>{page.work.map(([label,role,id])=><a class="frow" href={'/projects/'+id+'/'}><b>{role}</b><h3>{label}</h3><span>↗</span></a>)}</div> :
     <div>
       <p>국내 금융기관의 지급결제 사업 세 건을 주사업자로 맡았습니다. 각 사례는 가상 거래를 통해 설명합니다.</p>
-      <div class="fwork">{cases.map(([title,role,info,id],i)=><a href={'/cases/'+id+'/'}>
-        <b>{role}</b><h3>{title}</h3><p>{info}</p><span class="fj">사례 살펴보기 ↗</span>
-      </a>)}</div><small>사업 진행 상태는 2026년 12월 기준입니다.</small>
+      <div class="fwork">{cases.map(([title,info,id],i)=><a href={'/cases/'+id+'/'}>
+        <b>{assignments[id].role}</b><h3>{title}</h3><Period id={id}/><p>{info}</p><span class="fj">사례 살펴보기 ↗</span>
+      </a>)}</div>
     </div>}
   </div></section>
   {!page && <section class="wash"><div class="wrap fother">

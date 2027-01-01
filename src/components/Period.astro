@@ -1,0 +1,19 @@
+---
+import {assignments} from '../data/schedule.js';
+const {id,dark=false}=Astro.props;
+const item=assignments[id];
+const start=item?.start, end=item?.actualEnd || item?.plannedEnd;
+if(start && (!end || [start,end].some(x=>!/^\d{4}-(0[1-9]|1[012])$/.test(x)) || end<start)) throw Error('Invalid project period: '+id)
+---
+{start && <div class:list={['period17',{night17:dark}]} data-job={id} data-from={start} data-to={end} data-confirmed={item.actualEnd?'yes':'no'}>
+  <em data-state hidden></em>
+  <div>{item.actualEnd?'수행기간':'예정기간'}　<time datetime={start}>{start.replace('-','.')}</time> – <time datetime={end}>{end.replace('-','.')}</time></div>
+</div>}
+<style>
+.period17{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 14px;font-size:14px;line-height:1.6;font-weight:600;color:#405a78;letter-spacing:-.015em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.period17 em:not([hidden]){display:inline-flex;align-items:center;gap:6px;background:#dff7ef;color:#006452;padding:3px 10px;border-radius:16px;font:inherit}
+.period17 em:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+.period17.night17{color:#e0efff;margin:15px 0}
+.period17.night17 em:not([hidden]){background:#a1f4dc;color:#063c3a}
+.period17 time{white-space:nowrap}
+</style>

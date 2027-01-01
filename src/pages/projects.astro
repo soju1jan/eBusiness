@@ -1,10 +1,11 @@
 ---
+import Period from "../components/Period.astro";
 import Base from "../layouts/Base.astro";
 import Art from "../components/CaseArt.astro";
 import {portfolio} from "../data/portfolio.js";
 import {groups,records} from "../data/projects.js";
 import "../styles/cases.css";
-const list=[...Object.entries(portfolio).map(([slug,c])=>({...c,url:'/projects/'+slug+'/'})),...records.slice(0,3).map(([group,name,role,url],i)=>({name,role:i?'주사업자로 수행 중':role,url,group,tag:['ISO 20022','CLS','KRW'][i],question:['전문 전환 전후의 거래 정보는 어떻게 비교할까요?','통화별 결제 예정액과 내부 기록이 다르다면?','결제 요청은 어느 단계에서 멈췄을까요?'][i]}))];
+const list=[...Object.entries(portfolio).map(([slug,c])=>({...c,url:'/projects/'+slug+'/'})),...records.slice(0,3).map(([group,name,role,url,job],i)=>({name,role,job,url,group,tag:['ISO 20022','CLS','KRW'][i],question:['전문 전환 전후의 거래 정보는 어떻게 비교할까요?','통화별 결제 예정액과 내부 기록이 다르다면?','결제 요청은 어느 단계에서 멈췄을까요?'][i]}))];
 ---
 <Base title="수행실적" description="업무시스템, 대외연계, 내부통제와 지급결제 분야에서 비에스엔텍이 맡은 역할을 사업별로 소개합니다.">
 <div class="pr" style="--light:#77dfff">
@@ -19,9 +20,9 @@ const list=[...Object.entries(portfolio).map(([slug,c])=>({...c,url:'/projects/'
  <div role="group" aria-label="실적 분야" class="filters">{groups.map((g,i)=><button data-filter={i} aria-pressed={i===0}>{g}</button>)}</div>
  <div class="pr-grid">{list.map(c=><a href={c.url} data-group={c.group} class="pr-item">
  <div class="pr-top"><b>{c.tag}</b><span>{groups[c.group]}</span></div>
- <h3>{c.name}</h3><p>{c.card ?? c.question}</p><div class="pr-top"><strong>{c.role}</strong><span aria-hidden="true">↗</span></div>
+ <h3>{c.name}</h3>{c.job && <Period id={c.job}/> }<p>{c.card ?? c.question}</p><div class="pr-top"><strong>{c.role}</strong><span aria-hidden="true">↗</span></div>
  </a>)}</div>
- <small>수행 상태는 2026년 12월 기준입니다. 상세 페이지의 업무 예시는 가상 데이터로 구성했습니다.</small>
+ <small>상세 페이지의 업무 예시는 가상 데이터로 구성했습니다.</small>
 </section>
 <div class="pr-contact"><div class="wrap"><h2>유사한 사업을 준비하고 계신가요?</h2><a class="action" href="/contact/?topic=금융%20IT">금융 IT 상담</a></div></div>
 </div></Base>

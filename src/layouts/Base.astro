@@ -1,4 +1,5 @@
 ---
+import calendar from "../scripts/calendar.js?raw";
 import "../styles/global.css";
 import { company, nav, contact } from "../data/site.js";
 const {
@@ -129,5 +130,6 @@ const org = {
     <script>
       import "../scripts/site.js";
     </script>
+    {['/','/business/','/projects/','/company/','/cases/payments/','/cases/cls/','/cases/offshore-krw/'].includes(path) && <script is:inline set:html={calendar}></script>}
   </body>
 </html>

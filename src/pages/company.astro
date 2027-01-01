@@ -1,19 +1,16 @@
 ---
+import Period from "../components/Period.astro";
+import {assignments} from "../data/schedule.js";
 import CompanyStrengths from "../components/CompanyStrengths.astro";
 import Base from "../layouts/Base.astro";
 import { company } from "../data/site.js";
 import CompanyStory from "../components/CompanyStory.astro";
 const cases = [
- ["한은망 ISO 20022 도입","기존 거래 정보를 국제표준 전문으로 옮길 때 금액과 통화, 거래번호를 대조하는 방법을 살펴봅니다.","iso-20022","주사업자 참여"],
- ["CLS 결제회원 업무 구축","통화별 결제 예정액과 내부 자금 기록에 차이가 있을 때 확인할 항목을 살펴봅니다.","cls","주사업자로 수행 중"],
- ["역외 원화결제시스템 구축","결제 결과가 늦어질 때 요청의 접수부터 송신과 응답까지 처리 상태를 추적하는 과정을 살펴봅니다.","offshore-krw","주사업자로 수행 중"],
+ [assignments["iso-20022"].name,"기존 거래 정보를 국제표준 전문으로 옮길 때 금액과 통화, 거래번호를 대조하는 방법을 살펴봅니다.","iso-20022"],
+ [assignments["cls"].name,"통화별 결제 예정액과 내부 자금 기록에 차이가 있을 때 확인할 항목을 살펴봅니다.","cls"],
+ [assignments["offshore-krw"].name,"결제 결과가 늦어질 때 요청의 접수부터 송신과 응답까지 처리 상태를 추적하는 과정을 살펴봅니다.","offshore-krw"],
 ];
-const certs = [
- ["벤처기업","혁신성장유형","2026.02.03 – 2029.02.02"],
- ["Main-Biz","경영혁신형 중소기업","2025.02.25 – 2028.02.24"],
- ["Inno-Biz","기술혁신형 중소기업","2026.09.10 – 2029.09.09"],
- ["기업부설연구소","최초 인정 2020.11.02","2029.02.02까지"],
-];
+import {certificates as certs} from "../data/schedule.js";
 ---
 <Base title="회사소개" description="2015년 설립한 금융 IT 전문기업 비에스엔텍의 지급결제 사업, 기업부설연구소, 기술 연구, 인증과 주요 연혁을 소개합니다.">
 <div class="profile">
@@ -29,9 +26,9 @@ const certs = [
     <div><div class="eyebrow">PAYMENT SYSTEMS</div><h2>지급결제 사업과<br class="wide"/> 수행 경험</h2>
     <p>한은망과 외환·원화 결제 사업에서 주사업자를 맡았습니다. 가상 거래로 전문 변환, 결제 금액 대조, 응답 지연 추적을 체험할 수 있습니다.</p>
     <a class="jump" href="/cases/payments/">지급결제 사업 비교하기 →</a></div>
-    <div><div class="stamp">2026년 12월 기준</div>
-    {cases.map(([name,desc,slug,state])=><a class="case" href={'/cases/'+slug+'/'}>
-      <small>{state}</small><h3>{name} <span aria-hidden="true">↗</span></h3><p>{desc}</p>
+    <div>
+    {cases.map(([name,desc,slug])=><a class="case" href={'/cases/'+slug+'/'}>
+      <small>{assignments[slug].role}</small><h3>{name} <span aria-hidden="true">↗</span></h3><Period id={slug}/><p>{desc}</p>
     </a>)}</div>
   </section>
   <section class="vision"><div class="wrap">
@@ -67,8 +64,8 @@ const certs = [
       </dl></article>
     </div>
   </div></section>
-  <section class="wrap" id="certs"><div class="eyebrow">CERTIFICATIONS</div><h2>기업 인증 및 연구소 현황</h2>
-    <div class="cert15"><img loading="lazy" src="/hq-mainbiz.webp" alt="본사에 전시된 비에스엔텍 Main-Biz 명패" width="780" height="400"/><div class="proof">{certs.map(([name,desc,date])=><div><h3>{name}</h3><p>{desc}</p><small>유효기간</small><strong>{date}</strong></div>)}</div></div>
+  <section class="wrap" id="certs"><div class="eyebrow">CERTIFICATIONS</div><h2>기업 인증 및 연구소 인정 이력</h2>
+    <div class="cert15"><img loading="lazy" src="/hq-mainbiz.webp" alt="본사에 전시된 비에스엔텍 Main-Biz 명패" width="780" height="400"/><div class="proof">{certs.map(([name,desc,from,to])=><div data-certificate={name} data-from={from} data-to={to}><h3>{name}</h3><p>{desc}</p><small>유효기간</small><strong>{from?from.replaceAll('-','.')+' – ':''}{to.replaceAll('-','.')}{!from && '까지'}</strong></div>)}</div></div>
   </section>
   <section class="office" id="office"><div class="wrap"><div>
     <div class="eyebrow">CONTACT</div><h2>비에스엔텍 본사</h2>

@@ -1,3 +1,4 @@
+import {assignments} from "./schedule.js";
 export const areas = [
   [
     "전자금융·창구",
@@ -44,9 +45,7 @@ export const groups = [
   "내부통제·운영",
 ];
 export const records = [
-  [1, "한은망 ISO 20022 도입", "주사업자 참여", "/cases/iso-20022/"],
-  [1, "CLS 결제회원 업무 프로세스 구축", "주사업자로 수행 중", "/cases/cls/"],
-  [1, "역외 원화결제시스템 구축", "주사업자로 수행 중", "/cases/offshore-krw/"],
+  ...['iso-20022','cls','offshore-krw'].map(id=>[1,assignments[id].name,assignments[id].role,'/cases/'+id+'/',id]),
   [
     2,
     "차세대 전자문서 관리 시스템",

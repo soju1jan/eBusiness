@@ -1,4 +1,5 @@
 ---
+import Period from "../../components/Period.astro";
 import Base from "../../layouts/Base.astro";
 import { payments } from "../../data/site.js";
 ---
@@ -6,7 +7,7 @@ import { payments } from "../../data/site.js";
 <Base
   title="지급결제 전문사업 포트폴리오"
   topic="지급결제"
-  description="비에스엔텍이 주사업자로 맡은 지급결제 사업은 세 건입니다. 2026년 12월 기준으로 CLS 결제회원 업무와 역외 원화결제시스템 구축을 수행 중입니다. 결제 전문의 표준 전환부터 외환 결제자금 대사와 역외 원화결제까지 살펴보세요."
+  description="비에스엔텍은 한은망 ISO 20022 도입, CLS 결제회원 업무 및 역외 원화결제시스템 구축을 주사업자로 맡았습니다. 결제 전문의 표준 전환부터 외환 결제자금 대사와 역외 원화결제까지 살펴보세요."
   pay="PAY"
   ><div class="case">
     <div class="lead">
@@ -15,7 +16,7 @@ import { payments } from "../../data/site.js";
           <div class="kicker">금융 IT　 /　 PAYMENT SYSTEMS</div><h1>
             지급결제 전문사업<br />포트폴리오
           </h1><p>
-            비에스엔텍이 주사업자로 맡은 지급결제 사업은 세 건입니다. 2026년 12월 기준으로 CLS 결제회원 업무와 역외 원화결제시스템 구축을 수행 중입니다.
+            비에스엔텍은 한은망 ISO 20022 도입, CLS 결제회원 업무 및 역외 원화결제시스템 구축을 주사업자로 맡았습니다.
             결제 전문의 표준 전환부터 외환 결제자금 대사와 역외 원화결제까지
             살펴보세요.
           </p><div class="actions">
@@ -226,13 +227,13 @@ import { payments } from "../../data/site.js";
           </p><b>전문 변환 예시　→</b></a
         >
         <a href="/cases/cls/"
-          ><span>02　/　외환 동시결제</span><h3>CLS 결제회원 업무</h3><p>
+          ><span>02　/　외환 동시결제</span><h3>CLS 결제회원 업무</h3><Period id="cls"/><p>
             수신한 결제예정내역과 내부 자금 내역이 다르면 어디서 차이를
             찾을까요?
           </p><b>결제자금 대사 예시　→</b></a
         >
         <a href="/cases/offshore-krw/"
-          ><span>03　/　원화결제 운영</span><h3>역외 원화결제시스템</h3><p>
+          ><span>03　/　원화결제 운영</span><h3>역외 원화결제시스템</h3><Period id="offshore-krw"/><p>
             해외 거래의 처리가 늦어질 때 개별 응답 지연과 여러 건의 적체를
             어떻게 구분할까요?
           </p><b>거래 상태 추적 예시　→</b></a
