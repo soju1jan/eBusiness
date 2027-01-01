@@ -1,4 +1,5 @@
 ---
+const {compact=false}=Astro.props;
 const nodes=[
  ['모바일 조회','MobileQuote','예상 수수료를 표시합니다.'],
  ['모바일 이체','MobilePay','이체 시 출금할 수수료를 요청합니다.'],
@@ -12,7 +13,7 @@ const nodes=[
 ];
 ---
 <div id="map51">
- <div class="cap51">GO AiSE　 /　 INTERACTIVE LAB　 ·　 가상 시스템</div>
+ <div class="cap51">{compact?'GO AiSE　 /　 그리드원 · 총판 비에스엔텍':'GO AiSE　 /　 INTERACTIVE LAB　 ·　 가상 시스템'}</div>
  <h3>공통 함수 하나를 바꾸면 어디까지 확인해야 할까요?</h3>
  <div class="mode51" role="group" aria-label="그래프 탐색 방식">
   <button data-view="code" aria-pressed="true">CodeMap · 호출 경로</button>
@@ -27,6 +28,7 @@ const nodes=[
   <div class="key51"><span>선택</span><span>직접 연결</span><span>간접 연결</span><span id="num51"></span></div>
  </div>
  <div class="explain51" aria-live="polite"><strong id="title51"></strong><div id="path51"></div></div>
+ <slot>
  <div class="trial51">
   <div><strong>모바일 면제 한도만 월 3회에서 5회로 늘리려면?</strong>
    <div role="group" aria-label="수수료 변경안"><button data-plan="all" aria-pressed="true">공통 한도 변경</button><button data-plan="mobile" aria-pressed="false">모바일만 변경</button></div>
@@ -34,6 +36,7 @@ const nodes=[
   <div class="out51" aria-live="polite"><div>모바일 4회차 <strong>0원</strong></div><div>창구 4회차 <strong id="fee51"></strong></div></div>
  </div>
  <div class="foot51"><span id="decision51" role="status"></span><button id="test51">이 변경안으로 6건 검증 →</button></div>
+ </slot>
  <small>비에스엔텍이 구성한 모의 실습입니다. 연결선은 가상 호출 관계이며 영향 범위는 확인할 후보를 뜻합니다. 실제 제품이나 고객 소스에 연결하지 않습니다.</small>
 </div>
 <script is:inline define:vars={{nodes}}>
@@ -98,9 +101,10 @@ const nodes=[
  points.forEach((p,i)=>p.onclick=()=>{start=i;render()});
  all('[data-plan]').forEach(b=>b.onclick=()=>{plan=b.dataset.plan;reverse=true;start=6;trial();render()});
  get('play').onclick=()=>draw();
- get('test').onclick=()=>document.getElementById('g162').dispatchEvent(new CustomEvent('review-fee',{detail:plan}));
+ if(get('test'))get('test').onclick=()=>document.getElementById('g162').dispatchEvent(new CustomEvent('review-fee',{detail:plan}));
  new ResizeObserver(()=>{const r=net.getBoundingClientRect(),size=[r.width,r.height].join('/');if(!r.width){last='';return}if(size!==last)draw(!last)}).observe(net);
- trial();render();
+ if(get('test'))trial();
+ render();
 })();
 </script>
 <style is:global>
