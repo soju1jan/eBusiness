@@ -1,0 +1,80 @@
+---
+const {compact=false}=Astro.props;
+const scenarios=[
+ ['승인된 배포','배포 승인서 CHG-24','기기 교체와 본인 사용을 확인했습니다. 실행 파일, 대상 단말, 접속 목적지가 승인서와 일치합니다.','종결','추가 이상 징후가 없습니다. 승인서와 본인 확인 결과를 첨부해 정상 업무로 종결합니다.','근무조 책임자 · 종결 기록 검토'],
+ ['미확인 통신','배포 이력 대조','단말 B는 배포 대상에서 빠져 있습니다. 외부 목적지도 승인 목록에 없으며 프로그램 출처는 확인 중입니다.','추가 조사','같은 목적지에 접속한 다른 단말을 확인합니다. 격리가 필요하면 영업점 업무 영향과 복구 계획을 포함해 승인을 요청합니다.','침해분석 담당자 · 영향 범위 확인'],
+ ['수집 공백','센서 수신 상태','방화벽에는 09:21 접속이 남아 있지만 09:18부터 네트워크 센서 기록이 없습니다. 승인된 배포와 같은 통신인지 확인할 수 없습니다.','판단 보류','수집 담당자에게 누락 구간 확인을 요청합니다. 대체 로그로 교차 확인하고 우선순위와 재검토 시각을 지정합니다.','수집 담당자 · 09:40 재확인']
+];
+---
+<div class="desk66" class:list={{compact66:compact}}>
+ <div class="ey66">SOC　 /　 CASE 024　 ·　 가상 관제 훈련</div>
+ <h3>영업점 단말의 외부 통신, 종결해도 될까요?</h3>
+ <div class="path66">{[['09:12','계정 A 로그인'],['09:16','단말 B 실행 기록'],['09:21','외부 통신']].map(([t,v])=><div><strong>{t}</strong>{v}</div>)}<div><strong>사건 024</strong>계정 A · 단말 B</div></div>
+ <p>같은 단말에서 9분 사이에 발생한 세 경보입니다. 추가로 확보한 자료를 바꿔 보세요.</p>
+ <div class="pick66" role="group" aria-label="추가 증거 선택">{scenarios.map(([s],i)=><button data-proof={i} aria-pressed={i===0}>{s}</button>)}</div>
+ <div aria-live="polite">{scenarios.map(([s,k,e,d,r,o],i)=><div data-file={i} hidden={i!==0}>
+  <div class="proof66"><b>{k}</b><p>{e}</p></div>
+  {!compact&&<div><h4>교대 전에 어떤 결정을 남기시겠어요?</h4><div class="pick66" role="group" aria-label="관제 판단">{scenarios.map(a=><button data-act={a[3]} aria-pressed="false">{a[3]}</button>)}</div></div>}
+  <div class="out66" data-right={d} hidden={!compact}>
+   <b>{compact?'권장 판단':'교대 인계서'}　 /　 {d}</b><p class="feedback66"></p><p>{r}</p>
+   {!compact&&<><p>인계 대상　{ o }</p><button data-save>인계서 예시 저장 ↓</button></>}
+  </div>
+  {compact&&<a href={'/experience/?demo=xdr&case='+i+'#stage'}>이 조건으로 관제 판단 체험하기 →</a>}
+ </div>)}</div>
+ {compact?<div class="links66"><a href="/solutions/stellar-cyber/">Open XDR 상세 보기 →</a><a download href="/briefs/BSnTECH_H16.6_OpenXDR_Brief.pdf">금융권 관제 소개서 PDF ↓</a></div>:<button data-reset>처음부터 다시 하기 ↺</button>}
+ <div class="fine66">비에스엔텍이 구성한 가상 사례입니다. 실제 AI 분석이나 장비 제어 없이 브라우저에서 실행됩니다.</div>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.currentScript.previousElementSibling;
+ const all=(s,r=root)=>[...r.querySelectorAll(s)],tabs=all('[data-proof]'),files=all('[data-file]');
+ function select(i){
+  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));
+  files.forEach((f,j)=>{f.hidden=i!==j;
+   if(!root.classList.contains('compact66'))f.querySelector('.out66').hidden=true;
+   all('[data-act]',f).forEach(b=>b.setAttribute('aria-pressed','false'));
+  });
+ }
+ tabs.forEach((t,i)=>t.onclick=()=>select(i));
+ if(root.classList.contains('compact66'))return;
+ files.forEach(f=>{
+  const out=f.querySelector('.out66');
+  all('[data-act]',f).forEach(b=>b.onclick=()=>{
+   all('[data-act]',f).forEach(t=>t.setAttribute('aria-pressed',String(b===t)));
+   out.hidden=false;
+   out.querySelector('.feedback66').textContent=b.dataset.act===out.dataset.right?'선택한 판단이 권장안과 일치합니다.':'선택한 판단은 ‘'+b.dataset.act+'’입니다. 아래 근거를 보고 권장안과 비교해 보세요.';
+  });
+  f.querySelector('[data-save]').onclick=()=>{
+   const a=document.createElement('a');
+   const s=['비에스엔텍 | 가상 사건 024 · 교대 인계 예시',root.querySelector('.path66').innerText,f.querySelector('.proof66').innerText,out.innerText.split('인계서 예시 저장')[0]].join('\n\n');
+   a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/plain;charset=utf-8'}));a.download='SOC-024.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  }
+ });
+ root.querySelector('[data-reset]').onclick=()=>{select(0);tabs[0].focus()};
+ const k=Number(new URLSearchParams(window.previewSearch??location.search).get('case'));select(tabs[k]?k:0);
+})();
+</script>
+<style is:global>
+.desk66{background:radial-gradient(ellipse at 98% 0,#13496a,transparent 58%),#071e3d;border-radius:22px;margin:32px 0;padding:clamp(18px,4vw,54px);color:white;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:96px}
+body .desk66 h3{font-size:clamp(24px,2.4vw,38px);color:white;line-height:1.32;margin:12px 0 24px;letter-spacing:-.04em}
+.desk66 .ey66,.desk66 strong,body .desk66 b,body .desk66 a{color:#85f1dc;font-weight:710}
+.desk66 .ey66,.fine66{font-size:14px;line-height:1.6}
+body .desk66 p{color:#daebff;margin:7px 0 14px;font-size:17px;line-height:1.65}
+.path66,.pick66,.links66{display:flex;flex-wrap:wrap;gap:10px}
+.path66{gap:26px;margin-bottom:22px}
+.path66 div{position:relative;background:#12375b;border:1px solid #326284;border-radius:12px;padding:15px;flex:1;font-weight:640}
+.path66 div:last-child{background:#06494e;border-color:#5ed2bd}
+.path66 div+div:before{content:'→';position:absolute;top:35%;left:-22px;color:#81ddec}
+.path66 strong{display:block;margin-bottom:5px}
+body .desk66 button{font:inherit;font-size:16px;font-weight:650;cursor:pointer;border:1px solid #6890b3;background:#0c2a4c;color:white;border-radius:9px;padding:12px 17px}
+body .desk66 button:is(:hover,[aria-pressed=true]){background:#8ff3df;color:#072847}
+.desk66 :focus-visible{outline:3px solid #ffcc76;outline-offset:3px}
+.proof66,.out66{padding:20px;margin:20px 0;border-radius:12px;background:#12375b}
+.out66{background:#06434b}
+.desk66 h4{font-size:19px;color:white;margin:18px 0}
+.desk66 .proof66 p,.desk66 .out66 p:last-child{margin-bottom:0}
+.desk66 [data-reset]{margin-top:18px}
+.links66{margin-top:22px;padding-top:20px;border-top:1px solid #376080;gap:22px}
+.fine66{margin-top:22px;color:#b8cde4}
+@media(max-width:760px){.path66{display:grid;grid-template-columns:1fr;gap:16px}.path66 div{padding:10px}.path66 strong{display:inline-block;min-width:85px;margin:0}.path66 div+div:before{content:'↓';left:50%;top:-21px}.desk66 .pick66 button{padding:11px 10px;font-size:15px}.links66{gap:12px}}
+</style>

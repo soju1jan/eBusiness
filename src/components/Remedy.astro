@@ -1,0 +1,110 @@
+---
+import NextStep from "./NextStep.astro";
+import Icon from './FinanceIcon.astro';
+---
+<div id="remedy">
+ <div class="ticket68"><strong>TX-204　<span>가상 신청</span></strong><button data-reset68>↻ 처음부터</button></div>
+ <ol aria-label="보완 진행 상황">{['누락 확인','증빙 추가','재접수','재심사','확인 완료'].map((s,i)=><li><span>{i+1}</span>{s}</li>)}</ol>
+ <div class="places">{[['bank','본부 심사팀'],['pad','영업점'],['db','EDMS']].map(([icon,name])=><div><Icon id={icon}/><div>{name}<strong></strong></div></div>)}</div>
+ <div class="task">
+  <div class="role"></div>
+  <h3 tabindex="-1"></h3><p class="guide"></p>
+  <div class="slip">
+   <div>대출 신청서 <span>DOC-018</span><strong>원본 유지</strong></div>
+   <div>소득 증빙 <span></span><strong></strong></div>
+  </div>
+  <div class="options" hidden>
+   <button data-file68="wrong">신청서 사본</button><button data-file68="right">소득금액증명</button>
+  </div>
+  <label hidden><input type="checkbox"/>요청한 소득 증빙과 추가된 문서가 일치합니다.</label>
+  <p class="msg" role="status"></p>
+  <button class="next68"></button>
+ </div>
+ <details><summary>처리 이력</summary><ul></ul></details>
+ <NextStep kind="bpr"/>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.getElementById('remedy'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+ const steps=[
+ ['본부 심사팀','소득 증빙이 빠졌습니다','서명한 신청서는 보관돼 있습니다. 빠진 소득 증빙만 영업점에 요청하세요.','영업점에 보완 요청','서류 대조','접수 완료','1건 보관','누락','본부가 소득 증빙 누락을 확인했습니다.'],
+ ['영업점','요청받은 서류를 선택하세요','보완 사유는 소득 증빙 누락입니다. 아래 예시 서류 중 한 건을 기존 신청에 추가하세요.','','보완 대기','증빙 접수','1건 보관','미첨부','본부가 영업점에 소득 증빙을 요청했습니다.'],
+ ['영업점','기존 신청에 증빙을 추가했습니다','신청번호와 원본은 그대로입니다. 새로 첨부한 소득금액증명을 보관하고 본부에 재심사를 요청하세요.','증빙 보관 후 재접수','보완 대기','제출 준비','1건 보관','첨부 완료','영업점이 소득금액증명을 첨부했습니다.'],
+ ['본부 심사팀','보완 전후를 대조하세요','최초 접수 때는 신청서 한 건뿐이었습니다. 같은 신청에 추가된 소득금액증명이 보완 요청과 일치하는지 확인하세요.','재심사 결과 기록','재심사 중','재접수 완료','2건 보관','추가 보관','영업점이 증빙을 보관하고 같은 번호로 재접수했습니다.'],
+ ['본부 심사팀','보완이 끝나 심사를 계속할 수 있습니다','본부가 추가 서류를 확인했습니다. 소득 증빙 누락은 해소됐으며, 대출 승인 여부는 이후 심사에서 결정합니다.','다시 체험하기','보완 확인','처리 완료','2건 보관','대조 완료','본부가 요청한 서류와 접수한 증빙을 대조하고 보완 완료를 기록했습니다.']
+ ];
+ const next=q('.next68'),check=q('input'),msg=q('.msg');
+ let n=0;
+ function render(i,focus=true){
+  n=i;const s=steps[i];
+  all('ol li').forEach((el,j)=>{el.dataset.phase=j<i?'done':j===i?'now':'later';el.firstElementChild.textContent=j<i?'✓':j+1;if(i===j)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+  all('.places strong').forEach((el,j)=>{el.textContent=s[4+j];el.parentElement.parentElement.classList.toggle('active68',j===(i===1||i===2?1:0))});
+  q('.role').textContent='0'+(i+1)+' / 05　·　'+s[0]; q('h3').textContent=s[1];q('.guide').textContent=s[2];
+  q('.slip div:last-child span').textContent=i<2?'':i===2?'소득금액증명':'소득금액증명 · DOC-019';
+  q('.slip div:last-child strong').textContent=s[7];q('.slip').classList.toggle('missing',i<2);
+  q('.options').hidden=i!==1; q('label').hidden=i!==3;check.checked=false;msg.textContent='';
+  next.hidden=i===1;next.textContent=s[3]+(i===4?'':'　→');
+  q('summary').textContent='처리 이력 · '+(i+1)+'건';
+  q('ul').replaceChildren(...steps.slice(0,i+1).map(t=>{const li=document.createElement('li');li.textContent=t[8];return li}));
+  if(!i)q('details').open=false;
+  const end=q('[data-after14]');end.hidden=i!==4;
+  if(focus){
+   const task=q(".task");
+   q('h3').focus({preventScroll:true});
+   const offset=(document.querySelector('#tec.present .tcbar')||document.querySelector('main>header'))?.getBoundingClientRect().height||0;
+   const bounds=root.getBoundingClientRect(),box=task.getBoundingClientRect();
+   if(innerWidth<1000 || box.top<offset || box.bottom>innerHeight){
+    const bottom=end.hidden?box.bottom:end.getBoundingClientRect().bottom;
+    const from=bottom-bounds.top>innerHeight-offset-28?box.top:bounds.top;
+    window.scrollBy({top:from-offset-16,behavior:'instant'});
+   }
+  }
+ }
+ q('[data-reset68]').onclick=()=>render(0);
+ q('[data-file68=wrong]').onclick=()=>msg.textContent='신청서는 이미 보관돼 있습니다. 소득을 확인할 수 있는 서류를 선택하세요.';
+ q('[data-file68=right]').onclick=()=>render(2);
+ check.onchange=()=>msg.textContent='';
+ next.onclick=()=>{if(n===3&&!check.checked){msg.textContent='먼저 추가된 서류와 보완 요청이 일치하는지 확인하세요.';check.focus();return}render((n+1)%5)};
+ render(0,false)
+})();
+</script>
+<style>
+#remedy{scroll-margin-top:88px;word-break:keep-all;color:#112d50;font-size:16px;line-height:1.5}
+#remedy [hidden]{display:none}
+#remedy .ticket68,.slip div,.options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#remedy .ticket68{position:static;background:#0b294b;color:white;padding:11px 18px;justify-content:space-between;border-radius:13px 13px 0 0;font-size:18px}
+.ticket68 span{color:#8de5d4;font-size:14px}
+#remedy button{cursor:pointer;font-family:inherit;font-weight:650;min-height:44px;border-radius:9px;padding:10px 16px;font-size:16px}
+#remedy .ticket68 button{color:white;font-size:14px;background:transparent;padding:6px;border:0}
+ol{display:flex;padding:17px 0;margin:0;list-style:none;background:#f1f6fc;border-radius:0 0 12px 12px}
+ol li{flex:1;position:relative;text-align:center;color:#526780;font-weight:650;font-size:14px}
+ol span{display:grid;place-items:center;margin:0 auto 6px;border-radius:50%;background:#dce6f1;width:28px;height:28px;position:relative;z-index:1}
+ol li+li:before{content:'';position:absolute;right:50%;width:100%;height:2px;top:13px;background:#ccd9e8}
+[data-phase=now]{color:#134bc8}
+[data-phase=now] span{background:#114dd6;color:white;box-shadow:0 0 0 4px #d2e2ff}
+[data-phase=done] span{background:#00786b;color:white}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 22px}
+.places>div{border:1px solid #dae4f1;padding:12px;border-radius:11px;display:flex;align-items:center;gap:9px;font-size:14px;color:#485e78}
+.places strong{display:block;color:#152e52;font-size:16px}
+.places .active68{border-color:#6494f5;background:#f1f6ff}
+.places :global(svg){margin:0;width:38px;height:38px;flex-shrink:0}
+.role{color:#124bc1;font-size:14px;font-weight:700}
+#remedy h3{margin:5px 0 8px;outline:none;font-size:clamp(21px,1.9vw,30px)}
+#remedy p{font-size:16px;line-height:1.55}
+.slip{margin:16px 0;border-block:1px solid #dbe5ef;font-weight:650;font-size:15px}
+.slip div{padding:10px 0}.slip div+div{border-top:1px dashed #cedaea}
+.slip span{font-size:14px;color:#526780;font-weight:500}
+.slip strong{margin-left:auto;color:#00695e}
+.missing div:last-child strong,#remedy .msg{color:#a34209}
+#remedy .msg:not(:empty){margin:12px 0;font-weight:600}
+#remedy .next68{background:#114bd0;color:white;border:1px solid #114bd0}
+#remedy .options button{color:#1044af;border:1px solid #6694ee;background:#f6f9ff}
+#remedy button:hover{filter:brightness(.92)}
+#remedy button:focus-visible{outline:3px solid #dc8300;outline-offset:3px}
+label{display:flex;align-items:center;gap:10px;margin-bottom:15px;cursor:pointer}
+input{width:20px;height:20px;flex-shrink:0;accent-color:#124bd3}
+details{margin-top:16px;font-size:15px}summary{cursor:pointer;font-weight:650;color:#35557a}
+ul{padding-left:20px}ul li{margin:7px 0}
+@media(max-width:1190px){.places>div{flex-direction:column;text-align:center;padding:9px 3px;gap:4px}}
+@media(max-width:540px){#remedy .ticket68{padding:6px 10px;font-size:15px;gap:2px}#remedy .ticket68 button,.ticket68 span{font-size:12px}ol li{font-size:12px}ol{padding:12px 0}.places{gap:4px;margin:10px 0 16px}.places>div,.places strong{font-size:13px}.places :global(svg){width:32px;height:32px;padding:5px}.slip div{gap:4px}.slip span:not(:empty){order:3;width:100%}#remedy .task button{width:100%}#remedy p,label{font-size:15px}}
+</style>

@@ -1,4 +1,5 @@
 ---
+import Icon from "./FinanceIcon.astro";
 const cases = [
  ["2024–2025","BPR 시스템 고도화","기존 업무를 새 시스템에 맞게 전환","업무 흐름을 제어하는 워크플로 엔진을 교체하고 전자문서 관리 시스템(EDMS)과 스캔·이미지 처리 기능을 개편하는 사업이었습니다.","공통·계정 업무를 맡아 데이터베이스와 개발 프레임워크 변경에 맞춰 업무 프로그램을 수정하고, 워크플로와 문서·스캔 시스템을 연계했습니다."],
  ["2023","스마트창구","창구에서 작성한 전자서식을 업무에 연결","직원 PC와 고객 태블릿에서 같은 전자서식을 확인하고, 작성한 문서를 보관하는 창구 업무를 개편했습니다.","스마트창구와 전자문서 관리 시스템의 변경에 맞춰 공통·여신·수신·퇴직연금·부수업무의 BPR 프로그램 개발을 주도했습니다."],
@@ -11,7 +12,7 @@ const cases = [
  <h2>은행 업무를 바꾼 네 가지 수행사례</h2>
  <p>두 차례의 BPR 고도화와 스마트창구·집단대출 사업에서 비에스엔텍이 맡은 업무를 소개합니다.</p>
  <div class="bpr-cards">
- {cases.map(([year,area,title,scope,role])=><article>
+ {cases.map(([year,area,title,scope,role],i)=><article><Icon id={["db","pad","flow","team"][i]}/>
    <div class="case-label"><b>{area}</b><span>{year}</span></div>
    <h3>{title}</h3>
    <p>{scope}</p>

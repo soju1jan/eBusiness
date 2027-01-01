@@ -1,4 +1,9 @@
 ---
+import ApprovalLab from "./ApprovalLab.astro";
+import BatchLab from "./BatchLab.astro";
+import Icon from "./FinanceIcon.astro";
+import Remedy from "./Remedy.astro";
+import BprDesk from "./BprDesk.astro";
 import Base from "../layouts/Base.astro";
 import { areas } from "../data/finance.js";
 import { contact } from "../data/site.js";
@@ -6,6 +11,7 @@ import art from "../data/F00.svg?raw";
 import "../styles/finance.css";
 const {slug} = Astro.props;
 const page=areas[slug];
+const topic=({core:"BPR",integration:"대외 연계",governance:"내부통제"})[slug] || "금융 IT";
 const menu = Object.entries(areas);
 const intro="창구에서 접수한 문서와 외부 기관에서 받은 데이터, 결제망을 오가는 거래를 업무별로 연결합니다.";
 const topics=[
@@ -26,14 +32,14 @@ const questions=[
  ["사업 범위가 아직 정해지지 않았다면요?","어떤 상황에서 누가 어떤 판단을 내려야 하는지 알려 주세요. 관련 업무와 연계 대상, 결과를 확인하는 방법을 함께 정리할 수 있습니다."]
 ];
 ---
-<Base title={page?.name || "금융 IT"} description={page?.intro || intro} topic="금융 IT">
+<Base title={page?.name || "금융 IT"} description={page?.intro || intro} topic={topic}>
 <div class="fi" style={'--glow:'+(page?.color||'#67e5ed')}>
   <div class="fhero"><div class="wrap">
     <div>
       {page ? <a class="fback" href="/business/">← 금융 IT　 /　{page.short}</a> : <div class="ftag">FINANCIAL SYSTEMS</div>}
       <h1>{page ? page.head[0] : '창구에서 결제망까지,'}<br/>{page ? page.head[1] : '금융 IT를 연결합니다.'}</h1>
       <p>{page?.intro || intro}</p>
-      <div class="fbuttons"><a class="action" href="#lab">{page?'가상 사례 살펴보기':'업무 분야 찾기'}</a><a class="fmore" href="#cases">수행사례 보기 ↓</a></div>
+      <div class="fbuttons"><a class="action" href="#lab">{page?'가상 사례 살펴보기':'업무 분야 찾기'}</a>{slug==="core"&&<a class="fmore" href="#remedy">증빙 보완 체험 ↓</a>}<a class="fmore" href="#cases">수행사례 보기 ↓</a></div>
     </div>
     {page ? <div class="screen">
       <div class="screenhead"><span>{page.en}</span><i>가상 예시</i></div>
@@ -46,27 +52,27 @@ const questions=[
   </div>
   {page && <section class="wrap">
     <div class="ftag">WORKFLOW</div><h2>{page.name}</h2>
-    <div class="fsteps">{page.steps.map(([label,info],i)=><div><strong>0{i+1}</strong><h3>{label}</h3><p>{info}</p></div>)}</div>
+    <div class="fsteps">{page.steps.map(([label,info],i)=><div><Icon id={{core:['search','flow','pad','check'],integration:['pad','flow','db','check'],governance:['pad','team','check','search']}[slug][i]}/><strong>0{i+1}</strong><h3>{label}</h3><p>{info}</p></div>)}</div>
   </section>}
   <section class="wash" id="lab"><div class="wrap">
     <div class="ftag">{page?'SCENARIO':'FIND YOUR TOPIC'}</div>
     <h2>{page?.question || '어떤 업무를 검토하고 계신가요?'}</h2>
     <p>{page?.lead || '업무를 선택하면 확인할 항목과 관련 사례를 볼 수 있습니다.'}</p>
-    <div class="flab">
+    {slug==="governance"?<ApprovalLab/>:slug==="integration"?<BatchLab/>:<div class="flab">
       <div class="fchoices" role="group" aria-label={page?'가상 상황 선택':'업무 선택'}>
         {(page?.examples || topics).map(([title],i)=><button data-step={i} aria-pressed={i===0}><span>0{i+1}</span>{title}</button>)}
       </div>
       <div class="fpanels" aria-live="polite">
         {page ? page.examples.map((e,i)=><div data-panel={i} hidden={i!==0}>
-          <dl class="readings">{page.cols.map((k,j)=><div><dt>{k}</dt><dd>{e[j+1]}</dd></div>)}</dl>
-          <h3>{e[4]}</h3><p>{e[5]}</p>
+          {slug==="core" && i===3 ? <Remedy/> : slug==="core"?<BprDesk i={i}/>:<dl class="readings">{page.cols.map((k,j)=><div><dt>{k}</dt><dd>{e[j+1]}</dd></div>)}</dl>}
+          {!(slug==="core" && i===3) && <Fragment><h3>{e[4]}</h3><p>{e[5]}</p></Fragment>}
         </div>) : topics.map((e,i)=><div data-panel={i} hidden={i!==0}>
           <b>{e[0]}</b><h3>{e[1]}</h3><p>{e[2]}</p>
           <div class="fchain">{e.slice(3,6).map(x=><span>{x}</span>)}</div>
           <a class="fj" href={e[7]}>{e[6]} →</a>
         </div>)}
       </div>
-    </div>
+    </div>}
     {page && <small>이해를 돕기 위한 가상 데이터입니다. 실제 고객의 업무 화면이나 처리 결과와는 다릅니다.</small>}
   </div></section>
   {page && <section class="wrap" id={slug==='governance'?'asset':'compare'}>
@@ -95,6 +101,6 @@ const questions=[
     <div><div class="ftag">CONSULTATION</div><h2>상담 전에</h2></div>
     <div>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-  <section class="fend"><div class="wrap"><div><h2>금융 IT 상담</h2><p>{page?.ask || '현재 업무에서 가장 먼저 개선하고 싶은 상황을 알려 주세요.'}</p></div><a href={contact("금융 IT")} class="action">상담 문의</a></div></section>
+  <section class="fend"><div class="wrap"><div><h2>{topic} 상담</h2><p>{page?.ask || '현재 업무에서 가장 먼저 개선하고 싶은 상황을 알려 주세요.'}</p></div><a href={contact(topic)} class="action">상담 문의</a></div></section>
 </div>
 </Base>

@@ -6,7 +6,7 @@ import Signal from "../../../components/XdrSignal.astro";
 import {contact} from "../../../data/site.js";
 import {inputs,boundary,metrics,faq} from "../../../data/xdr.js";
 import "../../../styles/xdr.css";
-const brief="/briefs/BSnTECH_H16.1_OpenXDR_Brief.pdf";
+const brief="/briefs/BSnTECH_H16.6_OpenXDR_Brief.pdf";
 const ask=contact("Open XDR");
 ---
 <Base title="Stellar Cyber Open XDR | 금융권 통합보안관제" topic="Open XDR" description="기존 보안 도구와 Stellar Cyber Open XDR의 연계 방식, 금융기관의 AI 기반 사건 조사와 대응 승인, 폐쇄망 PoC 검증 항목을 소개합니다.">
@@ -14,9 +14,9 @@ const ask=contact("Open XDR");
  <div class="xhero"><div class="wrap">
   <div><a class="xeye" href="/security/">사이버보안　 /　 STELLAR CYBER</a>
   <h1>Open XDR</h1>
-  <h2>수많은 경보에서 하나의 사건으로</h2>
-  <p>계정과 단말, 네트워크에서 발생한 경보를 연결합니다. 관제 담당자는 같은 사건의 증거를 시간순으로 검토하고 대응 우선순위를 정할 수 있습니다.</p>
-  <div class="xactions"><a class="action" href={ask}>시연·PoC 문의</a><a class="download try161" href="#investigation">조사 체험 ↓</a><a class="download" href={brief} download>금융권 소개서 PDF ↓</a></div></div>
+  <h2>경보를 닫기 전에, 어떤 근거가 필요할까요?</h2>
+  <p>Stellar Cyber Open XDR은 계정·단말·네트워크의 기록을 사건별로 연결합니다. 보안관제 담당자는 타임라인에서 관련 경보를 살피고 원본 기록을 대조해 조사할 대상을 좁힙니다.</p>
+  <div class="xactions"><a class="action" href={ask}>시연·PoC 문의</a><a class="download try161" href="#investigation">조사 체험 ↓</a><a class="download" href={brief} download>금융권 관제 소개서 PDF ↓</a></div></div>
   <Signal/>
  </div></div>
  <div class="xjump wrap" role="navigation" aria-label="Open XDR 상세 메뉴">
@@ -31,9 +31,19 @@ const ask=contact("Open XDR");
   <div><h3>연동 대상별로 확인할 정보</h3><p>제품과 버전에 따라 지원하는 센서·커넥터·API와 필요한 권한이 다릅니다. 각 항목을 열어 연계 조건을 확인하세요.</p></div>
   <div>{inputs.map(([k,v,p],i)=><details open={i===0}><summary>{k}</summary><b>{v}</b><p>{p}</p></details>)}</div></div>
  </section>
+ <section class="xdark"><div class="wrap"><div class="xeye">SOC OPERATIONS</div>
+ <h2>교대 근무자가 이어서 조사할 수 있도록</h2>
+ <p>“다른 단말에서는 경보가 없었습니다.” 이 한 줄만으로는 조사 범위를 알기 어렵습니다. 어떤 기록을 어디까지 확인했는지 함께 남기세요.</p>
+ <ol>{[
+ ['수집 상태 확인','센서와 커넥터의 마지막 수신 시각을 확인합니다. 수집이 멈춘 구간은 미확인으로 표시하고 방화벽 기록과 대조합니다.'],
+ ['근거 이벤트 대조','사건 타임라인에서 사용자와 단말을 확인합니다. 근거 보고서(Evidence Report)의 원본 레코드를 자산 배정 내역과 비교합니다.'],
+ ['과거 이력 재검색','새로 확인한 목적지를 보존 기간 내 세션 기록에서 다시 찾습니다. 관련 단말과 아직 확인하지 못한 구간을 구분합니다.']
+ ].map(([k,v])=><li><h3>{k}</h3><p>{v}</p></li>)}</ol>
+ <small>비에스엔텍이 제안하는 관제 절차입니다. 자산 연계와 과거 기록 조회 범위는 수집 정책, 보관 기간 및 접근 권한에 따라 달라집니다.</small>
+ </div></section>
  <section class="xsoft" id="investigation"><div class="wrap">
-  <div class="xeye">CASE INVESTIGATION</div><h2>세 건의 경보가 같은 사건일까요?</h2>
-  <p>가상 금융기관의 오전 9시 12분부터 9분간 발생한 경보입니다. 시간대를 선택해 조사 근거를 비교해 보세요.</p>
+  <div class="xeye">CASE INVESTIGATION</div><h2>9분 동안 들어온 경보 세 건을 조사해 보세요</h2>
+  <p>시각별로 근거를 확인하고 아래에서 교대 근무자에게 넘길 판단과 후속 조치를 정해 보세요.</p>
   <XdrLab/>
  </div></section>
  <section class="wrap" id="boundary">

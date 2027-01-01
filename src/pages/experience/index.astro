@@ -1,4 +1,8 @@
 ---
+import Remedy from '../../components/Remedy.astro';
+import EdmsLab from '../../components/EdmsLab.astro';
+import BatchLab from '../../components/BatchLab.astro';
+import ApprovalLab from '../../components/ApprovalLab.astro';
 import Base from '../../layouts/Base.astro';
 import {demos,tracks} from '../../data/experience.js';
 import {contact} from '../../data/site.js';
@@ -13,6 +17,10 @@ import '../../styles/rd.css';
 import '../../styles/hrms.css';
 import '../../styles/experience.css';
 const notes = {
+  bpr:'가상 대출 신청으로 보완 절차를 설명합니다.',
+  edms:'예시 문서로 연결과 조회를 설명합니다. 실제 권한은 변경되지 않습니다.',
+  integration:'100건의 가상 데이터로 수집 과정을 설명합니다.',
+  governance:'가상의 장비 실사표로 승인 근거를 대조합니다.',
   he: '브라우저에서 공개 라이브러리로 데이터를 암호화하고 암호문을 직접 연산합니다.',
   xdr: '가상의 보안 경보 세 건을 바탕으로 하나의 사건을 조사하는 모의 체험입니다.',
   aise: '가상 호출 관계로 변경 영향을 추적합니다.',
@@ -26,10 +34,10 @@ const notes = {
 <div class="tcintro"><div class="wrap">
 <div class="tcbrand">BSnTECH　 /　 TECHNOLOGY EXPERIENCE CENTER</div>
 <h1>기술 체험관</h1>
-<p>금융 현장의 질문을 고르고, 가상 데이터로 결과를 확인하세요.</p>
+<p>금융 IT 업무 4종과 기술 체험 6종 중 관심 있는 주제를 선택하세요.</p>
 <div class="tcflex"><div role="group" aria-label="시연 코스 선택" id="routes164">
-{tracks.map(([title],i)=><button data-route={i} aria-pressed={i===0}>{title}</button>)}</div>
-<a href="/briefs/BSnTECH_H16.4.2_Guide.pdf" download>미팅 가이드 PDF ↓</a></div>
+{[0,4,2,1,3].map(i=><button data-route={i} aria-pressed={i===0}>{tracks[i][0]}</button>)}</div>
+<a href="/briefs/BSnTECH_H16.4.2_Guide.pdf" download>기술 6종 가이드 PDF ↓</a></div>
 <div class="tcgrid">{demos.map(([id,name,task,,,,,,,path],i)=><button data-select={id} aria-pressed={i===0}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg><span>{name}</span><small>{task}</small></button>)}</div>
 </div></div>
 <div id="stage" class="wrap">
@@ -37,7 +45,7 @@ const notes = {
 <div><button id="back164">← 이전</button><button id="next164">다음 →</button><button id="focus164" aria-pressed="false">발표 모드</button><button id="list164">전체 목록 ↑</button></div></div>
 {demos.map(([id,name,task,brand,question,action,ask,url,pdf],i)=><div data-info={id} hidden={i!==0}>
 <div class="tctitle"><div><strong>{brand}</strong><h2>{question}</h2></div>
-<div class="tcresources"><a href={url}>상세 보기 ↗</a><a href={'/briefs/BSnTECH_H'+pdf+'.pdf'} download>소개서 PDF ↓</a><a href={contact(i===1?'Open XDR':name)}>상담 문의 →</a></div></div>
+<div class="tcresources"><a href={url}>상세 보기 ↗</a>{pdf&&<a href={'/briefs/BSnTECH_H'+pdf+'.pdf'} download>소개서 PDF ↓</a>}<a href={contact(i===1?'Open XDR':name)}>상담 문의 →</a></div></div>
 <div class="tctip"><b>시연 순서</b><span>{action}</span></div>
 </div>)}
 <div class="xdr">
@@ -47,7 +55,11 @@ const notes = {
 <div data-space="rd" hidden class="rd"><small>가상 데이터로 자체 기술을 설명합니다. 실제 AI 모델이나 운영 시스템에 연결하지 않습니다.</small><RdLab p={{slug:'ai',center:true}}/></div>
 <div data-space="sri" hidden><SriControls/></div>
 </div>
-<div id="talk164"><span>함께 검토할 질문</span><h3 id="ask164"></h3><button id="continue164">다음 체험 →</button></div>
+<div data-space="bpr" hidden class="bpr14"><Remedy/></div>
+<div data-space="edms" hidden><EdmsLab/></div>
+<div data-space="integration" hidden><BatchLab/></div>
+<div data-space="governance" hidden><ApprovalLab/></div>
+<div id="talk164"><span>함께 검토할 질문</span><h3 id="ask164"></h3><a id="askLink164" href={contact("동형암호")}>상담 문의 →</a><button id="continue164">다음 체험 →</button></div>
 <div class="tcnote"><span id="note164">{notes.he}</span> 고객 정보나 내부 자료는 필요하지 않습니다.</div>
 </div>
 </div>
@@ -57,21 +69,34 @@ const notes = {
  let route=tracks.findIndex((_,i)=>String(i)===query.get('track'));if(route<0)route=0;
  let current=demos.findIndex(x=>x[0]===query.get('demo'));if(!tracks[route][2].includes(current))current=tracks[route][2][0];
  const stage=()=>document.getElementById('stage').scrollIntoView({block:'start',behavior:'instant'});
- function render(jump=true){
+ function render(jump=true,sync=true){
  const [name,,order]=tracks[route],idx=order.indexOf(current),key=demos[current][0];
- all('[data-route]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+ all('[data-route]').forEach((b,i)=>b.setAttribute('aria-pressed',String(Number(b.dataset.route)===route)));
  all('[data-select]').forEach((b,i)=>{b.hidden=!order.includes(i);b.setAttribute('aria-pressed',String(i===current))});
  all('[data-info]').forEach(t=>t.hidden=t.dataset.info!==key);
- all('[data-space]').forEach(t=>t.hidden=!(t.dataset.space===key||(t.dataset.space==='rd'&&current>=3)));
- if(current>=3)root.querySelector('[data-labkey="'+key+'"]').click();
+ all('[data-space]').forEach(t=>t.hidden=!(t.dataset.space===key||(t.dataset.space==='rd'&&current>=3&&current<6)));
+ if(current>=3&&current<6)root.querySelector('[data-labkey="'+key+'"]').click();
  $('progress').textContent=name+'　'+(idx+1)+' / '+order.length;
  [...$('choose').options].forEach((o,i)=>{o.hidden=o.disabled=!order.includes(i)});$('choose').value=key;
  $('back').disabled=idx===0;$('next').textContent=idx===order.length-1?'처음으로 ↺':'다음 →';
  $('note').textContent=notes[key];
+ const topicLink=root.querySelector('[data-info="'+key+'"] .tcresources a:last-child').getAttribute('href');
+ document.querySelector('main>header .action').setAttribute('href',topicLink);
+ $('askLink').setAttribute('href',topicLink);
+ $('askLink').textContent=demos[current][1]+' 상담하기 →';
+ $('askLink').hidden=current>=6;
  $('ask').textContent=demos[current][6];$('continue').textContent=idx===order.length-1?'코스 다시 보기 ↺':demos[order[idx+1]][1]+' 체험 →';
+ if(sync){
+  const url=new URL(window.route12?.href||location.href);
+  url.searchParams.set('demo',key);url.searchParams.set('track',String(route));
+  if(key!=='xdr')url.searchParams.delete('case');
+  else url.searchParams.set('case',root.querySelector('[data-proof][aria-pressed=true]')?.dataset.proof||'0');
+  url.hash=jump?'stage':'tec';
+  if(window.reviewRoute14)window.reviewRoute14(url);else history.replaceState(history.state,'',url);
+ }
  if(jump)stage();
  }
- all('[data-route]').forEach((b,i)=>b.onclick=()=>{route=i;current=tracks[i][2][0];render(false)});
+ all('[data-route]').forEach((b,i)=>b.onclick=()=>{route=Number(b.dataset.route);current=tracks[route][2][0];render(false)});
  all('[data-select]').forEach((b,i)=>b.onclick=()=>{current=i;render()});
  $('choose').onchange=()=>{current=$('choose').selectedIndex;render()};
  function move(delta){const order=tracks[route][2];current=order[(order.indexOf(current)+delta+order.length)%order.length];render()}
@@ -80,7 +105,13 @@ const notes = {
  $('focus').onclick=()=>focus(!root.classList.contains('present'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('present'))focus(false)});
  $('list').onclick=()=>{focus(false);route=0;render(false);root.scrollIntoView({behavior:'instant'})};
- render(false);
+ root.addEventListener('click',e=>{
+  if(current!==1||!e.target.closest('[data-proof],[data-reset]'))return;
+  const u=new URL(window.route12?.href||location.href);
+  u.searchParams.set('demo','xdr');u.searchParams.set('case',root.querySelector('[data-proof][aria-pressed=true]').dataset.proof);u.hash='stage';
+  if(window.reviewRoute14)window.reviewRoute14(u);else history.replaceState(history.state,'',u)
+ });
+ render(false,false);
 })();
 </script>
 </Base>

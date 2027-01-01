@@ -13,7 +13,7 @@ export const works=[
  ['SRI','개발 중 · 국내 특허출원 2건','반도체 기업의 재무 지표를 비교하고 평가 근거와 알림 후보를 각각 검증하는 방식을 체험하세요.','sri','지표 비교와 출원 기술 체험','M4 5v33h36M11 30v-7m9 7V17m9 13V21m9 9V10M9 16l10-8 9 5 10-9']];
 export const catalog=[
  ['운영·유지보수','GO AiSE','그리드원 · 비에스엔텍 총판','업무 인수인계부터 변경 영향 분석과 회귀 테스트까지 기존 시스템의 운영 지식을 연결합니다.','go-aise','16.5.2_GO_AiSE_Brief'],
- ['통합 보안관제','Open XDR','Stellar Cyber','계정·단말·네트워크 경보를 연관 분석해 하나의 사건으로 조사합니다.','stellar-cyber','16.1_OpenXDR_Brief'],
+ ['통합 보안관제','Open XDR','Stellar Cyber','세 경보를 시간순으로 연결하고 배포 기록과 수집 상태에 따라 다음 조치를 판단합니다.','stellar-cyber','16.6_OpenXDR_Brief'],
  ['서버 통신 보호','Illumio','마이크로세그멘테이션','업무에 필요한 서버 간 통신을 확인하고 불필요한 연결을 제한합니다.','illumio','15.8_Cybersecurity'],
  ['네트워크 접근제어','Tgate','엠엘소프트 · NAC','사내망에 접속하는 단말의 등록 여부와 보안 상태를 확인합니다.','tgate-nac','15.8_Cybersecurity'],
  ['서비스 접근제어','TgateSDP','엠엘소프트 · SDP','사용자와 단말을 확인한 뒤 승인된 업무 서비스에만 연결합니다.','sdp','15.8_Cybersecurity'],

@@ -1,10 +1,10 @@
 ---
 import GoFeature from "../components/AiseFeature.astro";
-import Feature from '../components/XdrFeature.astro';
-import {demos} from "../data/experience.js";
+import Feature from '../components/SocDesk.astro';
+import {tracks} from "../data/experience.js";
 import Base from "../layouts/Base.astro";
 import Directory from "../components/Directory.astro";
-import {cases,works,sectors} from "../data/home.js";
+import {cases,sectors} from "../data/home.js";
 import "../styles/home.css";
 ---
 <Base title="비에스엔텍 | 금융 IT · AI · 사이버보안" description="한은망 ISO 20022, CLS, 역외 원화결제 주사업자 경험을 바탕으로 금융 AI를 개발하고 보안관제와 동형암호의 금융권 적용을 지원합니다.">
@@ -13,7 +13,7 @@ import "../styles/home.css";
 <div class="wrap">
 <div class="ey16">BSnTECH　 /　 FINANCIAL TECHNOLOGY</div>
 <h1>금융 IT의 경험을<br/><em>AI와 보안으로</em></h1>
-<p>비에스엔텍은 은행의 업무 절차를 개선하고 지급결제 시스템을 구축합니다. 금융 현장의 경험을 바탕으로 결제 전문 검증 프로그램을 개발하고 AI와 보안 기술을 금융 업무에 접목합니다.</p>
+<p>한은망 ISO 20022, CLS 결제회원 업무, 역외 원화결제시스템까지 지급결제 사업 세 건을 주사업자로 맡았습니다.</p><small class="prime14">2026년 12월 기준　·　CLS 및 역외 원화결제 구축 수행 중</small>
 <div class="links16"><a href="#payment" class="action">지급결제 수행사례</a><a href="/experience/" class="action">기술 체험관 →</a></div>
 </div></section>
 <div class="facts16 wrap" id="areas">{sectors.map(([n,t,url,d])=><a href={url}><svg aria-hidden="true" viewBox="0 0 32 32"><path d={d}/></svg><div><b>{n}</b><span>{t}</span></div><i>↗</i></a>)}</div>
@@ -34,13 +34,12 @@ import "../styles/home.css";
 <div class="other16"><b>다른 금융 IT 사업</b><a href="/projects/bpr/">BPR 수행사례 ↗</a><a href="/projects/?group=2#ref">업무시스템 ↗</a><a href="/projects/?group=3#ref">대외연계·API ↗</a><a href="/projects/?group=4#ref">내부통제·운영 ↗</a></div>
 </div></section>
 <section class="teaser164"><div class="wrap">
-<div><div class="ey16">TECHNOLOGY EXPERIENCE CENTER</div><h2>기술 체험관</h2><p>금융 업무에서 마주하는 여섯 가지 질문을 직접 풀어보세요.</p><a href="/experience/">체험관 전체 보기　→</a></div>
-<div class="tgrid">{demos.map(([id,name,desc,,,,,,,path])=><a href={'/experience/?demo='+id+'#stage'}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg><strong>{name}</strong><span>{desc}</span></a>)}</div></div></section>
-<section class="wrap slab" id="research">
+<div><div class="ey16">EXPERIENCE CENTER</div><h2>금융 업무와 기술 체험관</h2><p>열 가지 체험 중 관심 있는 분야를 고르고, 가상 데이터로 직접 판단해 보세요.</p><a href="/experience/">전체 체험 보기　→</a></div>
+<div class="tgrid">{[4,2,1,3].map((i,j)=><a href={'/experience/?track='+i+'#tec'}><small>0{j+1}　/　{tracks[i][2].length}종</small><strong>{tracks[i][0]} ↗</strong><span>{['BPR · EDMS · 대외 연계 · 내부통제','GO AiSE · 금융 AI','동형암호 · Open XDR','금융 AI · HRMS · SRI'][j]}</span></a>)}</div></div></section>
+<section class="wrap slab rd14" id="research">
 <div class="ey16">IN-HOUSE R&amp;D</div>
-<div class="top16"><h2>비에스엔텍 자체 기술 체험관</h2><a href="/ai/#practice">세 가지 체험 한곳에서 보기 →</a></div>
-<p>금융 결제 전문 검증, 기술경력서 관리, 반도체 기업 분석을 가상 데이터로 직접 체험하세요.</p>
-<div class="works16">{works.map(([title,label,text,id,link,d])=><a href={'/ai/'+id+'/#practice'}><svg viewBox="0 0 44 44" aria-hidden="true"><path d={d}/></svg><small>{label}</small><h3>{title}</h3><p>{text}</p><b>{link}　→</b></a>)}</div>
+<div class="top16"><h2>자체 연구개발</h2><a href="/ai/">연구개발 전체 보기 →</a></div>
+<div class="research14">{[['금융 AI','결제 전문 검증 연구','financial-ai'],['HRMS','인력관리 시스템 자체 개발','hrms'],['SRI','반도체 산업 리스크 분석 개발 중','sri']].map(([name,desc,id])=><a href={'/ai/'+id+'/'}><strong>{name} ↗</strong><span>{desc}</span></a>)}</div>
 </section>
 <section class="he16"><div class="wrap">
 <div class="ey16">HOMOMORPHIC ENCRYPTION</div><h2>금액을 볼 수 없어도<br/>합계를 구할 수 있을까요?</h2>
@@ -50,17 +49,17 @@ import "../styles/home.css";
 </div></section>
 <section id="products" class="wrap slab">
 <div class="ey16">AI &amp; CYBERSECURITY</div><div class="top16"><h2>금융 IT 운영과 보안 솔루션</h2><a href="/solutions/">솔루션 자료실 →</a></div>
-<p>GO AiSE의 CodeMap으로 모바일 이체가 호출하는 함수를 따라가고, X-Ray로 같은 함수를 쓰는 창구 거래까지 확인해 보세요.</p>
+<p>GO AiSE로 수수료 변경이 영향을 주는 업무를 찾고, Stellar Cyber Open XDR로 영업점 단말의 경보를 조사해 보세요.</p>
 <GoFeature/>
-<Feature/>
+<div id="open-xdr" style="scroll-margin-top:95px"><div class="ey16">STELLAR CYBER　 /　 OPEN XDR</div><Feature compact/></div>
 <Directory compact/>
 <a class="see16" href="/security/">금융기관 보안 과제별로 비교하기　→</a>
 </section>
 <section id="company" class="pale slab"><div class="wrap">
 <div class="ey16">COMPANY</div><div class="top16"><h2>금융 IT 전문기업 비에스엔텍</h2><a href="/company/">회사소개 →</a></div>
 <p>2015년 설립 이후 금융기관의 창구와 대외 결제망을 연결해 왔습니다. 기업부설연구소를 기반으로 금융 AI와 데이터 분석 기술을 연구합니다.</p>
-<div class="proof16">{[['2015','년','회사 설립','history'],['3','건','지급결제 주사업자 참여','business'],['2','건','프로그램 저작권 등록','research'],['2','건','국내 특허출원','research']].map(([n,u,t,id])=><a href={'/company/#'+id}><strong>{n}<small>{u}</small></strong>{t}</a>)}</div>
-<small>2026년 12월 기준 · 지급결제 사업은 수행 중인 2건을 포함합니다.</small></div>
+<div class="proof16">{[['2015','년','회사 설립','history'],['3','건','지급결제 주사업자 참여','payments'],['2','건','프로그램 저작권 등록','research'],['2','건','국내 특허출원','research']].map(([n,u,t,id])=><a href={id==='history'?'/company/?era=2015#history':'/company/#'+id}><strong>{n}<small>{u}</small></strong>{t}</a>)}</div>
+<small>2026년 12월 기준 · 지급결제 사업은 수행 중인 2건을 포함합니다.</small><a class="cert14" href="/company/#certs">기업 인증과 연구소 현황 보기 →</a></div>
 </section>
 <div class="ask16"><div class="wrap"><div><h2>어떤 금융 업무를 개선하고 싶으신가요?</h2><p>검토 중인 과제를 알려 주시면 담당자가 적용 범위와 다음 단계를 안내합니다.</p></div><a class="action" href="/contact/">사업 상담 문의</a></div></div>
 </div>

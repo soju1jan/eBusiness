@@ -120,3 +120,4 @@
 .xpoc h3{margin:0 0 6px}
 }
 @container(max-width:365px){.xhero .action,.xhero .download{width:100%;justify-content:center}}
+.xdr .xtrace details{background:#143b5e;color:white;padding:0 16px;border:1px solid #407698;margin-top:18px;border-radius:10px}.xdr .xtrace summary{color:#9ef8ea}.xdr .xtrace details p{color:white}

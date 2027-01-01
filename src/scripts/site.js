@@ -69,3 +69,32 @@ if (filters.length) {
       }),
   );
 }
+
+import {syncRoute} from "./route14.js";
+if (document.querySelector('.fi #remedy')) {
+  const proof = document.querySelector('[data-step="3"]');
+  const route = () => new URL(window.route12?.href || location.href);
+  function selectProof() {
+    if (route().hash !== '#remedy') return;
+    choose('[data-step]','[data-panel]',3);
+    requestAnimationFrame(()=>{
+      const lab=document.getElementById('remedy');
+      const task=lab.querySelector('.task');
+      const top=lab.getBoundingClientRect().top;
+      const offset=document.querySelector('main>header').getBoundingClientRect().height+12;
+      const bounds=task.getBoundingClientRect();
+      const target=bounds.bottom-top>innerHeight-offset-12?bounds.top:top;
+      window.scrollBy({top:target-offset,behavior:'instant'});
+    });
+  }
+  all('[data-step]').forEach(button=>button.addEventListener('click',()=>{
+    const url=route();
+    url.hash=button===proof?'remedy':'lab';
+    syncRoute(url);
+    if(button===proof) selectProof();
+    else if (innerWidth<800) document.querySelector('.fpanels').scrollIntoView({block:'nearest'});
+  }));
+  selectProof();
+  addEventListener('hashchange',selectProof);
+  addEventListener('reviewanchor',selectProof);
+}

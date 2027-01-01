@@ -1,0 +1,171 @@
+---
+import NextStep from "./NextStep.astro";
+---
+<div id="approvalLab">
+ <div class="modes11" role="group" aria-label="증빙 점검 상황">
+  {['승인 후 변경','승인본 일치','증빙 누락'].map((s,i)=><button data-mode11={i} aria-pressed={i===0}>{s}</button>)}
+ </div>
+ <div class="layout11">
+  <div class="sheet11">
+   <div class="top11"><strong>REQ-032 <span>가상 장비 실사표</span></strong><button data-reset11>↻ 처음부터</button></div>
+   <div class="body11">
+    <div class="line11" role="group" aria-label="시각별 기록 조회">
+     {['14:25','15:00','15:20'].map((t,i)=><button data-time11={i} aria-pressed={i===0}><time>{t}</time><i></i><strong></strong><span></span></button>)}
+    </div>
+    <div class="event11" role="status"></div>
+    <table aria-label="승인 시점과 현재 시점의 장비 실사표 비교">
+     <thead><tr><th scope="col">점검 항목</th><th scope="col">승인 당시<span></span></th><th scope="col">현재 자료<span></span></th></tr></thead>
+     <tbody>{['실사 대상','확인 완료','미확인','검토 의견'].map(s=><tr><th scope="row">{s}</th><td></td><td></td></tr>)}</tbody>
+    </table>
+    <div class="note11"></div>
+   </div>
+  </div>
+  <div class="task11">
+   <div class="step11"></div>
+   <div class="track11" aria-hidden="true">{[1,2,3,4].map(()=><i></i>)}</div>
+   <h3 tabindex="-1"></h3><p class="guide11"></p>
+   <div class="clue11"></div>
+   <div class="choices11"></div>
+   <p class="msg11" role="status"></p>
+   <details><summary>점검 이력</summary><ol></ol></details>
+  </div>
+ </div>
+ <NextStep kind="governance"/>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.getElementById('approvalLab'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+ const scenarios=[
+  [
+   ['승인 근거 확인','어느 자료로 승인했을까요?','승인 시각은 14시 25분입니다. 시간대별 기록을 눌러 결재 당시 연결된 자료를 찾으세요.','결재 기록에 남은 버전을 기준으로 삼습니다.','V.02를 승인본으로 선택','최신 V.03을 승인본으로 선택','V.03은 승인 35분 뒤에 등록됐습니다. 14시 25분 결재 기록을 확인하세요.'],
+   ['변경 항목 대조','무엇이 달라졌나요?','승인 당시와 현재의 실사 대상, 확인 완료, 미확인 수량을 비교하세요.','실사 대상 = 확인 완료 + 미확인','확인 완료 1대 감소','실사 대상 1대 감소','실사 대상은 두 버전 모두 20대입니다. 확인이 끝난 수량을 다시 보세요.'],
+   ['후속 조치','변경 사유를 확인했습니다','담당자가 중복으로 확인한 장비 한 대를 미확인으로 정정했습니다. 기존 승인 기록은 어떻게 처리할까요?','이 예시에서는 실사 결과가 바뀌면 담당자가 재승인 필요 여부를 검토합니다.','승인본 보존 후 재검토 요청','기존 승인본을 V.03으로 교체','승인본을 교체하면 당시 판단 근거가 사라집니다. 변경본을 별도로 관리하세요.'],
+   ['점검 결과','재검토를 요청했습니다','14시 25분의 승인 근거는 V.02로 유지했습니다. V.03의 미확인 장비 한 대와 정정 사유를 담당자에게 전달했습니다.','V.02 승인 유지　·　V.03 재검토 대기','승인본 일치 체험하기']
+  ],
+  [
+   ['승인 근거 확인','현재 자료가 승인본과 같을까요?','결재 기록에서 승인 당시 연결된 버전을 확인하고 현재 자료와 비교하세요.','14시 25분 승인　·　15시 20분 조회','두 시점 모두 V.02','15시에 V.03 등록','15시 기록은 변경 여부를 확인한 내역입니다. 새 버전은 등록되지 않았습니다.'],
+   ['검토 의견 대조','검토 의견도 같은 자료에 연결됐나요?','버전과 수량이 같아도 검토 의견이 어느 자료에 남았는지 확인해야 합니다.','검토 의견　실사 대상 20대 확인 완료','의견이 연결된 V.02 확인','수량만 확인하고 종료','수량만으로는 결재 당시 어떤 자료를 검토했는지 알 수 없습니다. 검토 의견도 확인하세요.'],
+   ['후속 조치','점검 결과를 선택하세요','결재 기록과 현재 자료의 버전, 수량, 검토 의견 연결이 일치합니다.','추가 변경 기록 없음','일치로 기록','변경으로 기록','조회 시각이 달라도 자료가 변경된 것은 아닙니다. 버전과 실사 결과를 다시 보세요.'],
+   ['점검 결과','승인 근거가 일치합니다','결재 당시와 현재의 실사표가 같고 검토 의견도 V.02에 연결돼 있습니다. 대조한 항목을 점검 이력에 남겼습니다.','V.02 일치　·　점검 완료','증빙 누락 체험하기']
+  ],
+  [
+   ['승인 근거 확인','승인 당시 자료를 찾을 수 있나요?','승인 시각은 남아 있지만 첨부 버전이 보이지 않습니다. 당시 근거를 어디에서 찾아야 할까요?','15시 등록본은 승인 시각보다 늦습니다.','결재 첨부와 등록 이력 조회','현재 V.03을 승인본으로 간주','V.03은 승인 후에 등록됐습니다. 당시 결재에 연결된 자료부터 찾아보세요.'],
+   ['조회 결과 대조','승인본을 찾지 못했습니다','결재 첨부와 등록 이력에서 승인 시점의 원본을 확인하지 못했습니다. 어느 범위까지 판단할 수 있을까요?','첨부 원본 없음　·　버전 연결 기록 없음','승인 당시 수량 확인 불가','당시 미확인 0대','기록이 없다는 이유로 수량을 0대로 추정할 수 없습니다.'],
+   ['후속 조치','어떻게 후속 점검을 남길까요?','현재 자료만으로 승인 당시의 실사 결과를 확정할 수 없습니다.','필요 자료　당시 첨부 원본과 결재 연결 기록','근거 보완 요청 후 판단 보류','현재 자료로 점검 완료','승인 근거가 확인되지 않았습니다. 원본과 연결 기록을 요청하세요.'],
+   ['점검 결과','승인 근거 확인을 보류했습니다','증빙 관리 담당자에게 당시 원본과 결재 연결 기록을 요청했습니다. 자료를 확보하면 다시 대조할 수 있습니다.','승인 기록 있음　·　근거 보완 대기','승인 후 변경 체험하기']
+  ]
+ ];
+ let mode=0;
+ function inspect(t){
+  
+  const missing=mode===2,same=mode===1;
+  all('[data-time11]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===t)));
+  q('.event11').textContent=[
+   missing?'승인 시각은 남아 있지만 연결된 증빙 버전은 확인되지 않습니다.':'부서 승인자가 V.02를 근거로 장비 실사 결과를 승인했습니다.',
+   same?'등록 이력을 조회했습니다. 승인 이후 추가된 버전은 없습니다.':missing?'V.03이 등록됐습니다. 이전 자료와의 연결 기록은 없습니다.':'승인 35분 후 실사 담당자가 장비 한 대의 확인 상태를 정정했습니다.',
+   same?'점검자가 V.02와 같은 버전에 연결된 검토 의견을 확인했습니다.':missing?'현재 V.03만 조회됩니다. 당시 수량과의 차이는 계산할 수 없습니다.':'점검자가 최신 V.03을 열었습니다. 새 승인 기록은 없습니다.'
+  ][t];
+  q('table').dataset.see=t===0?'old':'new';
+ }
+ function draw(m,n,focus=true){
+  mode=m;const step=scenarios[m][n],same=m===1,missing=m===2;
+  const old=missing?'미확인':'V.02',latest=same?'V.02':'V.03';
+  root.dataset.state=['changed','same','missing'][m];
+  all('[data-mode11]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));
+  all('[data-time11]').forEach((b,j)=>{
+   b.querySelector('strong').textContent=['승인',same?'이력 확인':'새 버전 등록','사후 점검'][j];
+   b.querySelector('span').textContent=j===0?old:latest;
+  });
+  all('thead span').forEach((e,j)=>e.textContent=j?latest:old);
+  all('tbody tr').forEach((tr,j)=>{
+   tr.cells[1].textContent=missing?'확인 불가':['20대','20대','0대','V.02 연결'][j];
+   tr.cells[2].textContent=same?tr.cells[1].textContent:['20대','19대','1대','의견 없음'][j];
+   tr.classList.toggle('delta11',!same&&!missing&&(j===1||j===2));
+  });
+  q('.note11').textContent=['확인 완료 1대 감소　·　미확인 1대 증가','버전과 실사 수량이 일치합니다.','승인본이 없어 변경 전후 수량을 비교할 수 없습니다.'][m];
+  inspect([0,1,2,2][n]);
+  q('.step11').textContent='0'+(n+1)+' / 04　·　'+step[0];
+  all('.track11 i').forEach((el,j)=>el.classList.toggle('lit11',j<=n));
+  q('h3').textContent=step[1];q('.guide11').textContent=step[2];q('.clue11').textContent=step[3];q('.msg11').textContent='';
+  const buttons=q('.choices11');buttons.replaceChildren();
+  function add(correct){
+   const b=document.createElement('button');b.textContent=step[correct?4:5];
+   b.onclick=()=>{if(!correct){q('.msg11').textContent=step[6];return}if(n===3)draw((m+1)%3,0);else draw(m,n+1)};
+   buttons.append(b)
+  }
+  if(n===3)add(true);else{add((m+n)%2===0);add((m+n)%2!==0)}
+  q('details').hidden=!n;q('details').open=false;q('summary').textContent='점검 이력 · '+n+'건';
+  q('ol').replaceChildren(...scenarios[m].slice(0,n).map(s=>{const item=document.createElement('li');item.textContent=s[4];return item}));
+  const end=q('[data-after14]');end.hidden=n!==3;
+  if(focus){
+   const task=q(".task11");
+   q('h3').focus({preventScroll:true});
+   const offset=(document.querySelector('#tec.present .tcbar')||document.querySelector('main>header'))?.getBoundingClientRect().height||0;
+   const bounds=root.getBoundingClientRect(),box=task.getBoundingClientRect();
+   if(innerWidth<1000 || box.top<offset || box.bottom>innerHeight){
+    const bottom=end.hidden?box.bottom:end.getBoundingClientRect().bottom;
+    const from=bottom-bounds.top>innerHeight-offset-28?box.top:bounds.top;
+    window.scrollBy({top:from-offset-16,behavior:'instant'});
+   }
+  }
+ }
+ all('[data-mode11]').forEach((b,i)=>b.onclick=()=>draw(i,0));
+ all('[data-time11]').forEach((b,i)=>b.onclick=()=>inspect(i));
+ q('[data-reset11]').onclick=()=>draw(mode,0);draw(0,0,false);
+})();
+</script>
+<style>
+#approvalLab{--navy11:#102d52;--blue11:#144ed0;--tone11:#904300;--bg11:#fff3dd;color:var(--navy11);margin-top:26px;scroll-margin-top:100px;line-height:1.5;word-break:keep-all}
+#approvalLab[data-state=same]{--tone11:#00695e;--bg11:#e2f8f2}
+#approvalLab[data-state=missing]{--tone11:#71419a;--bg11:#f5edfc}
+#approvalLab :global(button){font:inherit;font-size:16px;font-weight:650;color:var(--navy11);border:1px solid #c5d7ee;border-radius:10px;background:#fff;cursor:pointer;padding:10px 18px;min-height:46px}
+#approvalLab :global(button):focus-visible{outline:3px solid #d98819;outline-offset:3px}
+.modes11,.top11{display:flex;align-items:center;gap:9px}
+.layout11{display:grid;grid-template-columns:1.32fr 1fr;gap:20px;margin-top:16px;align-items:start}
+.sheet11,.task11{background:white;border:1px solid #d3e1f2;box-shadow:0 8px 24px #11376a08;border-radius:16px;overflow:hidden}
+.top11{justify-content:space-between;background:var(--navy11);color:white;padding:6px 22px;font-size:18px}
+.top11 span{font-size:15px;color:#a3efdf;margin-left:8px}
+#approvalLab .top11 button{font-size:14px;background:none;color:white;border:0;padding:6px}
+.body11{padding:18px clamp(15px,2vw,30px) 22px}
+.line11{display:grid;grid-template-columns:repeat(3,1fr)}
+#approvalLab .line11 button{background:transparent;border:none;position:relative;padding:4px 0;z-index:0}
+.line11 time,.line11 strong,.line11 span{display:block}
+.line11 time{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums}
+.line11 i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #7694bc;margin:9px auto 10px}
+.line11 button:not(:last-child):after{content:'';position:absolute;left:50%;width:100%;top:49px;height:2px;background:#c7d9ee;z-index:-1}
+#approvalLab .line11 button[aria-pressed=true]{color:var(--blue11)}
+.line11 [aria-pressed=true] i{box-shadow:0 0 0 5px #dce9ff;background:#1558df;border-color:#1558df}
+.line11 span{font-size:14px;color:#536987}
+.event11{scroll-margin-top:94px;font-size:15px;background:#edf4ff;border-left:3px solid #3265da;padding:11px 14px;border-radius:0 8px 8px 0;margin:12px 0 16px}
+#approvalLab table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-size:15px;line-height:1.45}
+#approvalLab th,#approvalLab td{padding:8px 3px;text-align:center;border-bottom:1px solid #dce6f2}
+#approvalLab thead th{background:#f0f4fa;color:#435877}
+thead span{display:block;font-size:17px}
+#approvalLab [data-see=old] th:nth-child(2),#approvalLab [data-see=new] th:nth-child(3){background:#dfeaff;color:#1249be}
+#approvalLab .delta11 td:last-child,#approvalLab[data-state=missing] td:nth-child(2){background:var(--bg11);color:var(--tone11);font-weight:720}
+.note11{margin-top:14px;text-align:center;color:var(--tone11);font-weight:700;font-size:15px}
+.task11{padding:clamp(20px,2.2vw,34px)}
+.step11{color:var(--blue11);font-weight:720;font-size:15px}
+.track11{display:flex;gap:5px;margin:12px 0 22px}
+.track11 i{height:5px;flex:1;border-radius:6px;background:#e1eaf7}
+.track11 .lit11{background:var(--blue11)}
+#approvalLab h3{font-size:clamp(22px,1.85vw,30px);margin:0 0 10px;outline:none}
+#approvalLab p{font-size:16px;line-height:1.65;margin:0}
+.clue11{margin:18px 0;background:#f0f5fc;border-radius:9px;padding:14px;font-size:15px;font-weight:600}
+.choices11{display:grid;gap:9px}
+#approvalLab .choices11 :global(button){color:var(--blue11);border-color:#91b2ee}
+#approvalLab .choices11 :global(button):not(:only-child):hover{background:#edf4ff}
+#approvalLab .modes11 [aria-pressed=true],#approvalLab .choices11 :global(button):only-child{background:var(--blue11);border-color:var(--blue11);color:white}
+#approvalLab .msg11:not(:empty){color:#943f03;margin-top:12px}
+details{font-size:15px;margin-top:17px}summary{font-weight:650;cursor:pointer}
+@media(max-width:989px){.layout11{grid-template-columns:1fr;gap:12px}.body11,.task11{padding:16px}}
+@media(max-width:570px){
+#approvalLab{scroll-margin-top:78px}.modes11{gap:4px}#approvalLab .modes11 button{font-size:13px;padding:5px 1px;flex:1}
+.layout11{margin-top:10px}.top11{padding:2px 10px;gap:0;font-size:15px}.top11 span,#approvalLab .top11 button{font-size:12px;margin-left:2px}
+.body11{padding:10px}.line11 time{font-size:16px}.line11 strong,.line11 span{font-size:13px}.line11 i{margin:7px auto}
+.line11 button:not(:last-child):after{top:41px}
+.event11{font-size:14px;margin:7px 0 10px;padding:8px}
+#approvalLab table,.note11{font-size:13px}#approvalLab td,#approvalLab th{padding:5px 1px}thead span{font-size:14px}.note11{margin-top:10px}
+.track11{margin:8px 0 12px}#approvalLab p,.clue11,#approvalLab .choices11 :global(button){font-size:15px}.clue11{padding:10px;margin:12px 0}
+}
+</style>

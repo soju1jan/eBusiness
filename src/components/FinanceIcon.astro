@@ -1,0 +1,14 @@
+---
+const {id}=Astro.props;
+const paths={
+ search:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M18 18l9 9M8 12h8m-4-4v8',
+ flow:'M3 4h10v7H3zM19 21h10v7H19zM8 11v13h7m-3-3 3 3-3 3M18 7h6v10m-3-3 3 3 3-3',
+ pad:'M5 5q0-2 2-2h15v25H5zM9 9h8M9 13h5M28 9 16 21l-4 1 1-4L25 6z',
+ check:'M5 3h17v9M5 3v25h12M9 9h8M9 14h5M29 22a8 8 0 1 1-16 0 8 8 0 1 1 16 0M17 22l3 3 5-6',
+ db:'M4 8a12 5 0 1 0 24 0 12 5 0 1 0-24 0v16a12 5 0 0 0 24 0V8M4 16a12 5 0 0 0 24 0',
+ team:'M16 16a5 5 0 1 1 0-10 5 5 0 1 1 0 10M7 28v-3a9 6 0 0 1 18 0v3M6 9a4 4 0 0 0 0 8l-4 5M26 9a4 4 0 0 1 0 8l4 5',
+ bank:'M2 11 16 3l14 8zM7 15v9m6-9v9m6-9v9m6-9v9M3 28h26'
+};
+---
+<svg aria-hidden="true" width="46" height="46" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[id]}/></svg>
+<style>svg{display:block;padding:8px;color:#0755a4;background:#e8f3ff;border-radius:12px;box-sizing:border-box;margin-bottom:12px}</style>

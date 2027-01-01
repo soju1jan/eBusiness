@@ -1,0 +1,183 @@
+---
+const eras=[
+ {date:'2015 – 2019',name:'전자금융과 대외 연계',caption:'은행 업무를 연결하다',items:[
+ ['2015','설립','6월 비에스엔텍 설립. 전자금융 통합 프로젝트에 참여했습니다.'],
+ ['2016','전자금융','인터넷뱅킹과 차세대 전자금융·대외계 시스템 구축에 참여했습니다.'],
+ ['2019','업무 전자화','집단대출·페이퍼리스 사업과 은행 대외 연계 사업에 참여했습니다.']]},
+ {date:'2020 – 2024',name:'데이터 수집과 업무 혁신',caption:'데이터와 문서를 업무에 잇다',items:[
+ ['2020','연구 기반','기업부설연구소가 처음으로 인정을 받았습니다.'],
+ ['2021','데이터 수집','Open API를 활용한 데이터 수집 시스템 구축에 참여했습니다.'],
+ ['2023','전자문서','차세대 전자문서 관리 시스템(EDMS) 구축에 참여했습니다.'],
+ ['2024','업무 재설계','은행의 BPR 고도화 사업에 참여했습니다.']]},
+ {date:'2025 – 2026',name:'지급결제와 금융 AI',caption:'지급결제 사업을 주도하다',items:[
+ ['2025','국제표준','한은망 ISO 20022 도입을 위한 시스템 구축에 착수했습니다. 메타데이터 관리 시스템의 프로그램 저작권을 등록했습니다.'],
+ ['2026','지급결제','CLS 결제회원 업무와 역외 원화결제시스템 구축을 주사업자로 시작했습니다.'],
+ ['2026','금융 AI','ISO 20022 관련 AI 프로그램 저작권을 등록하고 국내 특허 2건을 출원했습니다.']]}
+];
+const fields=[
+ {name:'금융 IT',tag:'시스템 구축',title:'금융 거래와 업무를 연결합니다',desc:'전자문서 접수부터 기관 간 데이터 교환과 지급결제까지, 금융 업무에 필요한 시스템을 구축합니다.',rows:[
+ ['bank','지급결제','한은망 ISO 20022 · CLS · 역외 원화결제','#payments'],
+ ['doc','업무 재설계','BPR · 스마트창구 · 전자문서 관리','/business/core/'],
+ ['flow','대외 연계','Open API 수집 · 기관 간 데이터 연계','/business/integration/'],
+ ['check','내부통제','승인 이력 · 증빙 관리 · IT 자산관리','/business/governance/']]},
+ {name:'AI·신사업',tag:'연구 및 자체 개발',title:'금융 데이터 검증과 업무 지원을 연구합니다',desc:'금융 AI를 연구하고 인력관리 시스템 HRMS를 자체 개발했습니다. 반도체 산업의 위험 지표를 비교하는 SRI도 개발 중입니다.',rows:[
+ ['nodes','금융 AI','ISO 20022 전문의 거래 정보 검증 연구','#research'],
+ ['doc','HRMS','기술경력서 접수 · 검토 · 인력 검색','/ai/hrms/'],
+ ['bars','SRI','반도체 기업의 재무 지표 비교 · 개발 중','/ai/sri/']]},
+ {name:'사이버보안',tag:'보안 솔루션 제안',title:'경보 분석과 접근 통제를 함께 검토합니다',desc:'여러 보안 경보를 하나의 사건으로 조사하고, 사용자와 서버의 접근 범위를 관리하는 방안을 제안합니다.',rows:[
+ ['nodes','보안 관제','Open XDR을 활용한 연관 경보 조사','/solutions/stellar-cyber/'],
+ ['lock','접근 제어','단말과 사용자의 네트워크 접근 관리','/solutions/tgate-nac/'],
+ ['flow','통신 보호','서버 간 통신 경로와 허용 범위 관리','/solutions/illumio/']]},
+ {name:'동형암호',tag:'기술 활용 검토',title:'암호화한 데이터로 계산하는 방법을 살펴봅니다',desc:'민감한 원문을 노출하지 않고 계산하는 동형암호 기술을 금융 업무에 활용할 수 있는지 검토합니다.',rows:[
+ ['lock','보호 대상','금융 문서에서 보호할 정보 구분','/solutions/cryptolab/'],
+ ['nodes','기술 원리','암호화한 상태에서의 연산','/solutions/cryptolab/'],
+ ['doc','활용 예시','금융 문서 검색에 적용할 가능성 검토','/solutions/cryptolab/']]}
+];
+const icons={
+ bank:'M3 10 16 3l13 7H3ZM7 14v10m6-10v10m6-10v10m6-10v10M3 28h26',
+ doc:'M6 3h13l7 7v19H6zM19 3v8h7M11 16h10m-10 6h8',
+ flow:'M3 5h10v8H3zM19 19h10v8H19zM17 9h7v6m-9 8H8v-6',
+ check:'M16 2 28 7v8q0 9-12 15Q4 24 4 15V7ZM10 15l4 4 8-8',
+ lock:'M6 13h20v15H6ZM10 13V9a6 6 0 0 1 12 0v4M16 19v4',
+ nodes:'M10 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M30 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M20 25a4 4 0 1 1-8 0 4 4 0 1 1 8 0M10 8h12M8 12l6 9m4 0 6-9',
+ bars:'M4 27h24M7 22v-7h4v7m3 0V5h4v17m3 0V10h4v12'
+};
+---
+<div class="story12">
+ <section id="history"><div class="wrap">
+  <div class="cap12">HISTORY　 /　 2015 – 2026</div>
+  <div class="heading12"><h2>주요 연혁</h2><button data-all12 aria-expanded="false">전체 연혁 펼치기 ＋</button></div>
+  <div class="eras12" role="group" aria-label="시기별 주요 연혁">
+   {eras.map((e,i)=><button data-era12={i} aria-pressed={i===2} aria-controls={'era12-'+i}><strong>{e.date}</strong><i></i><span>{e.name}</span></button>)}
+  </div>
+  <div aria-live="polite">
+  {eras.map((e,i)=><div class="chapter12" id={'era12-'+i} hidden={i!==2}>
+   <div class="cover12">
+    <div class="number12">0{i+1}　 /　 {e.date}</div>
+    <h3>{e.caption}</h3>
+    <svg class="diagram12" viewBox="0 0 320 126" aria-hidden="true">
+     <defs><pattern id={'dots12'+i} width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#4983be" opacity=".5"/></pattern></defs>
+     <rect width="320" height="126" fill={'url(#dots12'+i+')'}/>
+     <g fill="none" stroke="#68dddf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 63h46l25-29h85l25 29h43M48 63h46l25 29h85l25-29h43" opacity=".7"/>
+      {[0,1,2].map(j=><g transform={'translate('+(10+j*120)+' 33)'}>
+       <rect width="60" height="60" rx="15" fill={j===1?'#1959c8':'#0c3266'} stroke={j===1?'#80f0e1':'#679ad0'}/>
+       <path d={icons[[['bank','flow','bank'],['doc','nodes','flow'],['bank','nodes','check']][i][j]]} transform="translate(14 14)" stroke={j===1?'#a3fff3':'white'}/>
+      </g>)}
+      <circle cx="109" cy="46" r="4" fill="#70f5d9"/><circle cx="214" cy="104" r="0"/><circle cx="214" cy="80" r="4" fill="#70f5d9"/>
+     </g>
+    </svg>
+    <div class="diagramlabels12">{[['은행','대외계','외부 기관'],['전자문서','데이터','업무 연계'],['지급결제','금융 AI','거래 검증']][i].map(t=><span>{t}</span>)}</div>
+   </div>
+   <div class="events12">{e.items.map(([year,topic,detail])=><div class="event12"><strong>{year}</strong><div><b>{topic}</b><p>{detail}</p></div></div>)}</div>
+  </div>)}
+  </div>
+ </div></section>
+ <section id="business"><div class="wrap">
+  <div class="cap12">BUSINESS AREAS</div><h2>사업 역량</h2>
+  <div class="business12">
+   <div class="switch12" role="group" aria-label="사업 분야 선택">
+    {fields.map((f,i)=><button data-field12={i} aria-pressed={i===0} aria-controls={'field12-'+i}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d={icons[['bank','nodes','check','lock'][i]]}/></svg>
+      <span>{f.name}<small>{f.tag}</small></span>
+    </button>)}
+   </div>
+   <div aria-live="polite">
+    {fields.map((f,i)=><div class="detail12" id={'field12-'+i} hidden={i!==0}>
+     <div class="tag12">{f.tag}</div><h3>{f.title}</h3><p>{f.desc}</p>
+     <div class="rows12">{f.rows.map(([icon,title,desc,url])=><a href={url}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d={icons[icon]}/></svg>
+      <strong>{title}</strong><span>{desc}</span><b aria-hidden="true">{url.startsWith('#')?'↓':'↗'}</b>
+     </a>)}</div>
+    </div>)}
+   </div>
+  </div>
+ </div></section>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.story12'),all=s=>[...root.querySelectorAll(s)],toggle=root.querySelector('[data-all12]');
+ const param=new URLSearchParams(location.search).get('era');
+ let era=param==='2015'?0:param==='2020'?1:2;
+ function select(buttons,k){buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===k));document.getElementById(b.getAttribute('aria-controls')).hidden=k!==-1&&j!==k})}
+ function historyView(k){if(k!==-1)era=k;select(all('[data-era12]'),k);toggle.setAttribute('aria-expanded',String(k===-1));toggle.textContent=k===-1?'선택 시기만 보기 −':'전체 연혁 펼치기 ＋'}
+ function remember(k){
+  historyView(k);
+  const url=new URL(window.route12?.href||location.href);
+  url.searchParams.set('era',k===-1?'all':['2015','2020','2025'][k]);url.hash='history';
+  if(window.reviewRoute14)window.reviewRoute14(url);else history.replaceState(history.state,'',url);
+ }
+ historyView(param==='all'?-1:era);
+ all('[data-era12]').forEach((b,i)=>b.onclick=()=>remember(i));
+ toggle.onclick=()=>remember(toggle.getAttribute('aria-expanded')==='true'?era:-1);
+ all('[data-field12]').forEach((b,i)=>b.onclick=()=>select(all('[data-field12]'),i));
+})();
+</script>
+<style>
+.story12{--sea:#00736d;--blue:#134ed4;--dark:#092447;word-break:keep-all;line-height:1.5;color:var(--dark)}
+.story12 [hidden]{display:none}
+.story12 section{padding:clamp(52px,5vw,86px) 0;scroll-margin-top:86px}
+#history{background:#f0f5fc}
+.cap12{font-size:14px;letter-spacing:.12em;color:var(--blue);font-weight:750;display:flex;align-items:center;gap:12px}
+.cap12:before{content:"";height:2px;width:28px;background:currentColor}
+.heading12{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.story12 h2{font-size:clamp(34px,3.1vw,50px);margin:12px 0 28px;letter-spacing:-.05em;line-height:1.2}
+.story12 h3{font-size:clamp(23px,2vw,32px);font-weight:720;line-height:1.35;letter-spacing:-.04em;margin:12px 0}
+.story12 p{color:#455c78;font-size:clamp(16px,1.13vw,18px);line-height:1.65;margin:4px 0 0}
+.story12 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.story12 button:focus-visible,.story12 a:focus-visible{outline:3px solid #cc7507;outline-offset:3px}
+.story12 [data-all12]{font-size:15px;color:var(--blue);font-weight:680;padding:10px 0}
+.eras12{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:26px}
+.eras12 button{position:relative;display:flex;flex-direction:column;align-items:center;color:#506883;gap:10px;font-weight:620;font-size:17px}
+.eras12 strong{font-size:clamp(21px,1.9vw,29px);letter-spacing:-.035em;font-weight:700}
+.eras12 i{width:16px;height:16px;border:3px solid #8099b8;border-radius:50%;background:#f0f5fc;position:relative;z-index:1}
+.eras12 i:after,.eras12 i:before{content:'';position:absolute;top:4px;width:calc(14.33vw - 8px);max-width:260px;background:#b5c9e1;height:2px;z-index:-1}
+.eras12 i:before{right:13px}.eras12 i:after{left:13px}
+.eras12 button:first-child i:before,.eras12 button:last-child i:after{display:none}
+.eras12 button[aria-pressed=true],.eras12 button:hover{color:var(--blue)}
+.eras12 button[aria-pressed=true] i{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 5px #d4e3ff}
+.chapter12{display:grid;grid-template-columns:34% 1fr;border:1px solid #d9e5f4;border-radius:20px;overflow:hidden;background:white;box-shadow:0 10px 32px #173e7b08}
+.chapter12+.chapter12:not([hidden]){margin-top:18px}
+.cover12{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,2.35vw,40px);background:radial-gradient(ellipse at 95% 90%,#15449a,transparent 78%),#071f44;color:white}
+.number12{color:#8af0dd;font-size:15px;letter-spacing:.06em;font-weight:680}
+.diagram12{width:100%;display:block;margin-top:14px}
+.diagramlabels12{display:grid;grid-template-columns:25% 50% 25%;text-align:center;font-size:14px;color:#d5eaff;font-weight:600}
+.events12{align-self:center;padding:8px clamp(20px,2.7vw,48px)}
+.event12{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:21px 0;align-items:baseline}
+.event12+.event12{border-top:1px solid #dfe8f3}
+.event12 strong{color:var(--blue);font-size:24px;line-height:1.2;letter-spacing:-.03em}
+.event12 b{font-size:19px}
+.business12{display:grid;grid-template-columns:29% minmax(0,1fr);gap:clamp(28px,4vw,70px)}
+.switch12{display:grid;align-content:start;gap:10px}
+.business12 svg{width:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.switch12 button{display:flex;align-items:center;gap:18px;border-radius:14px;padding:20px;border:1px solid #d3e0f2;font-size:20px;font-weight:720}
+.switch12 small{display:block;color:#526984;font-size:14px;font-weight:550;margin-top:2px}
+.switch12 button:hover{border-color:var(--blue)}
+.switch12 button[aria-pressed=true]{color:white;background:#0b2e5b;border-color:#0b2e5b}
+.switch12 button[aria-pressed=true] :is(svg,small){color:#8aebdb}
+.switch12 button[aria-pressed=true]:after{content:'→';margin-left:auto}
+.tag12{display:inline-block;border-radius:6px;padding:6px 11px;color:var(--sea);background:#e1f7f3;font-size:14px;font-weight:700}
+.rows12{margin-top:22px;border-top:2px solid #1c395f}
+.rows12 a{display:grid;grid-template-columns:42px 23% 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #dce6f1;padding:17px 0}
+.rows12 svg{width:28px;color:var(--blue)}
+.rows12 strong{font-size:18px}
+.rows12 span{color:#46607f;font-size:16px}
+.rows12 b{color:var(--blue);font-size:20px}
+.rows12 a:hover{color:var(--blue);opacity:1;background:#f6faff}
+@media(max-width:1000px){
+.chapter12{grid-template-columns:38% 1fr}.event12{grid-template-columns:64px 1fr;padding:16px 0}.event12 strong{font-size:20px}
+.business12{grid-template-columns:1fr;gap:24px}.switch12{grid-template-columns:repeat(4,1fr)}
+.switch12 button{flex-direction:column;text-align:center;gap:8px;padding:14px 4px;font-size:17px}.switch12 button[aria-pressed=true]:after{display:none}
+}
+@media(max-width:760px){
+.story12 section{scroll-margin-top:68px;padding:38px 0}.story12 .wrap{width:90%}
+.story12 h2{font-size:30px;margin:10px 0 20px}.cap12{font-size:12px}.story12 [data-all12]{font-size:13px}
+.chapter12{grid-template-columns:1fr}.cover12{padding:19px 20px}.cover12 h3{font-size:22px;margin:5px 0 0}
+.diagram12,.diagramlabels12{width:min(100%,270px);margin:0 auto}.diagram12{margin-top:5px}.diagramlabels12{font-size:13px}
+.eras12{margin-bottom:18px}.eras12 button{font-size:13px;gap:8px;text-align:center}.eras12 strong{font-size:clamp(13px,3.7vw,18px)}.eras12 span{max-width:85px}
+.eras12 i:before,.eras12 i:after{width:calc(15vw - 8px)}
+.events12{padding:2px 16px}.event12{display:block}.event12 strong{float:left;margin-right:13px}.event12 b{font-size:17px}.story12 p{font-size:15px}
+.switch12{grid-template-columns:repeat(2,1fr);gap:7px}.switch12 button{padding:12px 5px;font-size:16px}.switch12 small{font-size:12px}.switch12 svg{width:26px}
+.rows12 a{grid-template-columns:32px 1fr auto;gap:3px 10px;padding:14px 0}.rows12 span{grid-column:2;grid-row:2;font-size:14px}.rows12 strong{font-size:16px}.rows12 b{grid-column:3;grid-row:1/3}
+}
+</style>

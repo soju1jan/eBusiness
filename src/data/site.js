@@ -20,6 +20,7 @@ export const nav = [
 ];
 export const topics = [
   "금융 IT",
+  "BPR", "EDMS", "대외 연계", "내부통제",
   "지급결제",
   "ISO 20022",
   "CLS",
