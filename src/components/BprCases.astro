@@ -1,0 +1,33 @@
+---
+const cases = [
+ ["2024–2025","BPR 시스템 고도화","기존 업무를 새 시스템에 맞게 전환","업무 흐름을 제어하는 워크플로 엔진을 교체하고 전자문서 관리 시스템(EDMS)과 스캔·이미지 처리 기능을 개편하는 사업이었습니다.","공통·계정 업무를 맡아 데이터베이스와 개발 프레임워크 변경에 맞춰 업무 프로그램을 수정하고, 워크플로와 문서·스캔 시스템을 연계했습니다."],
+ ["2023","스마트창구","창구에서 작성한 전자서식을 업무에 연결","직원 PC와 고객 태블릿에서 같은 전자서식을 확인하고, 작성한 문서를 보관하는 창구 업무를 개편했습니다.","스마트창구와 전자문서 관리 시스템의 변경에 맞춰 공통·여신·수신·퇴직연금·부수업무의 BPR 프로그램 개발을 주도했습니다."],
+ ["2020–2021","업무 절차 재설계","부서마다 달랐던 업무 절차를 통합","수신·여신·카드·외환·공통 분야에서 약 150개 업무 절차를 개선·통합하고 약 1,000개 화면을 개편하는 사업이었습니다.","업무 절차 분석부터 설계와 개발까지 주도했습니다. 업무 흐름과 전자문서 처리를 함께 검토하고 시스템 운영을 지원했습니다."],
+ ["2019","집단대출·페이퍼리스","영업점과 비대면 채널에서 대출 약정 처리","여신·수신·외환·카드 약정서류 약 120종을 전자화하고 집단대출 절차를 온라인으로 확장하는 사업이었습니다.","프로젝트 관리(PM)를 맡고 집단대출과 전자문서 기반 업무의 설계·개발을 주도했습니다. 계정계와 모바일·인터넷뱅킹을 연결하는 기능도 개발했습니다."]
+];
+---
+<section class="wrap" id="bpr-cases">
+ <div class="pr-tag">BANKING OPERATIONS</div>
+ <h2>은행 업무를 바꾼 네 가지 수행사례</h2>
+ <p>두 차례의 BPR 고도화와 스마트창구·집단대출 사업에서 비에스엔텍이 맡은 업무를 소개합니다.</p>
+ <div class="bpr-cards">
+ {cases.map(([year,area,title,scope,role])=><article>
+   <div class="case-label"><b>{area}</b><span>{year}</span></div>
+   <h3>{title}</h3>
+   <p>{scope}</p>
+   <div><strong>비에스엔텍이 맡은 일</strong><p>{role}</p></div>
+ </article>)}
+ </div>
+ <small>연도는 해당 업무에 참여한 시기입니다. 절차·화면·서류 수는 각 사업 전체의 규모입니다.</small>
+</section>
+<style>
+.bpr-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+article{display:flex;flex-direction:column;padding:clamp(20px,2.5vw,38px);background:#fff;border:1px solid #d3e0ef;border-radius:20px}
+article .case-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#0c4db8;margin-bottom:10px}
+.case-label span{font-weight:600;font-size:15px;color:#47607a}
+article>p{flex:1;padding-bottom:22px}
+article>div:last-child{background:#eaf6f6;padding:18px;border-radius:12px}
+strong{display:block;color:#00615c;margin-bottom:6px}
+.pr article>div p{color:#173851;margin:0}
+@media(max-width:820px){.bpr-cards{grid-template-columns:1fr}}
+</style>

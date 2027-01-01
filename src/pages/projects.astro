@@ -10,7 +10,7 @@ const list=[...Object.entries(portfolio).map(([slug,c])=>({...c,url:'/projects/'
 <div class="pr" style="--light:#77dfff">
 <div class="pr-hero"><div class="wrap">
  <div><div class="pr-tag">PROJECT PORTFOLIO</div><h1>금융 IT 수행실적</h1>
- <p>전자문서 관리부터 지급결제까지, 금융기관의 업무 시스템을 구축하고 운영하는 과정에서 비에스엔텍이 맡은 역할을 소개합니다.</p>
+ <p>은행 업무 절차 개선(BPR)부터 전자문서 관리와 지급결제까지, 금융기관의 업무 시스템을 구축하고 운영하는 과정에서 비에스엔텍이 맡은 역할을 소개합니다.</p>
  <a class="action" href="#ref">사업별 역할 보기</a></div>
  <Art id="home"/>
 </div></div>
@@ -19,7 +19,7 @@ const list=[...Object.entries(portfolio).map(([slug,c])=>({...c,url:'/projects/'
  <div role="group" aria-label="실적 분야" class="filters">{groups.map((g,i)=><button data-filter={i} aria-pressed={i===0}>{g}</button>)}</div>
  <div class="pr-grid">{list.map(c=><a href={c.url} data-group={c.group} class="pr-item">
  <div class="pr-top"><b>{c.tag}</b><span>{groups[c.group]}</span></div>
- <h3>{c.name}</h3><p>{c.question}</p><div class="pr-top"><strong>{c.role}</strong><span aria-hidden="true">↗</span></div>
+ <h3>{c.name}</h3><p>{c.card ?? c.question}</p><div class="pr-top"><strong>{c.role}</strong><span aria-hidden="true">↗</span></div>
  </a>)}</div>
  <small>수행 상태는 2026년 12월 기준입니다. 상세 페이지의 업무 예시는 가상 데이터로 구성했습니다.</small>
 </section>

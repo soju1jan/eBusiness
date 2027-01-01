@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BprCases from "../../components/BprCases.astro";
 import Art from "../../components/CaseArt.astro";
 import { portfolio } from "../../data/portfolio.js";
 import { groups } from "../../data/projects.js";
@@ -18,7 +19,7 @@ const area={core:"전자금융과 스마트창구",integration:"대외기관 연
  <div>
  <a class="pr-back" href={'/projects/?group='+c.group+'#ref'}>← {groups[c.group]} 수행실적</a>
  <h1>{c.name}</h1><p>{c.summary}</p>
- <div class="pr-tools"><a href="#demo" class="action">업무 예시 보기</a><a href="/projects/">전체 실적 보기 ↗</a></div>
+ <div class="pr-tools">{slug==="bpr"?<a href="#bpr-cases" class="action">수행사례 4건 보기</a>:<a href="#demo" class="action">업무 예시 보기</a>}<a href="/projects/">전체 실적 보기 ↗</a></div>
  </div>
  <Art id={slug}/>
 </div></div>
@@ -27,9 +28,9 @@ const area={core:"전자금융과 스마트창구",integration:"대외기관 연
  <div><dt>비에스엔텍의 역할</dt><dd>{c.role}</dd></div>
  <div><dt>참여 연도</dt><dd>{c.years}</dd></div>
 </dl>
-<section class="wrap pr-split"><div><div class="pr-tag">{c.en}</div><h2>사업 참여 이력</h2></div>
+{slug==="bpr"?<BprCases/>:<section class="wrap pr-split"><div><div class="pr-tag">{c.en}</div><h2>사업 참여 이력</h2></div>
  <div>{c.history.map(([time,name,detail])=><div class="pr-history"><b>{time}</b><div><h3>{name}</h3><p>{detail}</p></div></div>)}</div>
-</section>
+</section>}
 <section class="pr-wash" id="demo"><div class="wrap">
  <div class="pr-tag">가상 업무 예시</div>
  <h2>{c.question}</h2><p>{c.intro}</p>
