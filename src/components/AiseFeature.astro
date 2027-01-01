@@ -2,7 +2,7 @@
  <div><strong>GRIDONE　 /　 GO AiSE 총판 비에스엔텍</strong>
  <h3>모바일 이체 수수료를 바꾸면<br/>창구 거래도 달라질까요?</h3>
  <p>월 면제 횟수를 선택해 보세요. GO AiSE 체험관에서 변경할 코드와 그대로 유지해야 할 거래를 확인할 수 있습니다.</p>
- <a id="visit162" href="/solutions/go-aise/?limit=5#investigation">GO AiSE 체험하기　→</a></div>
+ <a id="visit162" href="/solutions/go-aise/?limit=5#g162">운영·유지보수 체험하기　→</a></div>
  <div class="tile162"><div>개인 이체 수수료 <span>가상 과제</span></div>
  <div class="pick162" role="group" aria-label="모바일 월 면제 횟수">{[5,7,10].map(n=><button data-limit={n} aria-pressed={n===5}>월 {n}회</button>)}</div>
  <div class="row162">모바일 <i>3회　→　<em id="new162">5회</em></i></div>
@@ -12,7 +12,7 @@
 (()=>{const buttons=document.querySelectorAll('[data-limit]');buttons.forEach(b=>b.onclick=()=>{
  buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
  document.getElementById('new162').textContent=b.dataset.limit+'회';
- const a=document.getElementById('visit162'),url='/solutions/go-aise/?limit='+b.dataset.limit+'#investigation';
+ const a=document.getElementById('visit162'),url='/solutions/go-aise/?limit='+b.dataset.limit+'#g162';
  if(window.previewSearch!==undefined){a.href='#'+url;a.onclick=e=>{e.preventDefault();parent.location.hash=url}}
  else a.href=url;
 })})();

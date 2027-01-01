@@ -1,0 +1,53 @@
+---
+const steps=[
+ ['현행 분석','Analyzer','M4 5H12L15 8H28V25H4Z M9 14H22M9 19H17','현행 업무 흐름도','소스·문서·로그를 대조해 화면, 처리 함수, 데이터의 관계를 파악합니다. CodeMap에서 조회와 이체가 같은 함수를 호출하는지 살펴봅니다.','문서에 적힌 면제 기준과 코드가 다르면 어느 버전을 기준으로 할까요?'],
+ ['변경 영향','X-Ray','M8 8H16V24H24M16 8H24M3 5H8V11H3ZM24 5H29V11H24ZM24 21H29V27H24Z','변경 대상과 유지 대상','X-Ray Analysis로 요구사항과 업무 규칙, 사용 시나리오, 코드의 연결을 따라갑니다. 모바일 한도를 바꿀 때 창구 거래도 영향 목록에 넣습니다.','수정할 기능과 기존 동작을 그대로 유지할 기능을 모두 찾았나요?'],
+ ['설계·개발','Developer','M10 9L3 16L10 23M22 9L29 16L22 23M19 5L13 27','설계 변경안과 코드 초안','검토한 규칙과 개발 표준을 반영해 초안을 만듭니다. 공통 한도를 바꾼 코드와 모바일 조건을 분리한 코드를 비교합니다.','채널 구분값이 조회와 이체 실행에 동일하게 전달되나요?'],
+ ['회귀 테스트','Tester','M5 4H27V28H5ZM10 16L14 20L23 11','기대값과 실행 결과','테스트 항목을 만들고 변경 전후의 결과를 대조합니다. 모바일 한도를 늘렸더라도 창구 4회차에는 500원이 부과돼야 합니다.','실패한 거래와 아직 시험하지 않은 조건이 남아 있나요?'],
+ ['검토·인계','운영 담당자','M5 4H21L27 10V28H5ZM20 4V11H27M10 15H21M10 21H17','다음 담당자를 위한 변경 기록','담당자가 반영 여부를 결정합니다. DocGen으로 정리한 설계서·명세서·테스트 결과에 승인 근거와 미해결 항목을 함께 남깁니다.','다음 담당자가 변경 이유와 재검증할 거래를 찾을 수 있나요?']
+];
+---
+<div class="cycle5">
+ <div class="feed5"><span>기존 소스 · 업무 문서 · 로그</span><span>변경 요청 · 개발 표준</span></div>
+ <div class="nodes5" role="group" aria-label="업무 단계별 산출물 보기">
+ {steps.map(([name,tool,path],i)=><button aria-pressed={i===0} data-cycle={i}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg><strong>0{i+1}　{name}</strong><span>{tool}</span></button>)}
+ </div>
+ <div class="return5"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M910 0V14Q910 36 888 36H112Q90 36 90 14V3"/><path d="M81 14L90 3L99 14"/></svg><span>검증한 업무 지식으로 다음 변경 검토</span></div>
+ <div class="detail5" aria-live="polite">
+ {steps.map(([name,,,out,desc,q],i)=><div data-output={i} hidden={i!==0}><div><b>0{i+1}　/　{out}</b><p>{desc}</p></div><div><b>운영 담당자의 확인 사항</b><p>{q}</p></div></div>)}
+ </div>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.cycle5');
+ root.querySelectorAll('[data-cycle]').forEach(b=>b.onclick=()=>{
+  root.querySelectorAll('[data-cycle]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+  root.querySelectorAll('[data-output]').forEach(v=>v.hidden=v.dataset.output!==b.dataset.cycle);
+ });
+})();
+</script>
+<style>
+.cycle5{background:radial-gradient(ellipse at 95% 0,#16427a,transparent 72%),#071d3b;color:white;margin:32px 0 48px;padding:clamp(14px,3vw,40px);border-radius:22px}
+.feed5,.nodes5,.return5{display:flex;align-items:center;justify-content:center;gap:12px}
+.feed5{flex-wrap:wrap;margin-bottom:24px;color:#ceebff;font-weight:600}
+.feed5 span{border:1px solid #5780a6;padding:8px 16px;border-radius:30px}
+.nodes5{display:grid;grid-template-columns:repeat(5,1fr);gap:3%}
+.nodes5 button{position:relative;border-radius:12px;background:#123867;color:white;border:1px solid #4571a2;padding:20px 4px;cursor:pointer;font:inherit;display:grid;justify-items:center;gap:7px}
+.nodes5 button:focus-visible{outline:3px solid #ffdf63;outline-offset:2px}
+.nodes5 svg{width:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;margin-bottom:6px}
+.nodes5 strong{font-size:clamp(15px,1.25vw,20px)}
+.nodes5 button span{font-size:14px;opacity:.9}
+.nodes5 button[aria-pressed=true]{color:#042f43;background:#82f1db;border-color:#82f1db}
+.nodes5 button:not(:last-child):after{content:"→";position:absolute;left:100%;width:17%;top:40%;color:#99c9ff;font-size:20px}
+.return5{height:74px;position:relative;text-align:center;color:#92f5eb}
+.return5 svg{position:absolute;inset:0;width:100%;height:60px;fill:none;stroke:currentColor;stroke-width:2}
+.return5 path:first-child{stroke-dasharray:7 5;animation:travel5 1s linear 3}
+@keyframes travel5{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.return5 path:first-child{animation:none}}
+.return5 span{background:#0b2649;z-index:1;padding:6px 14px;border-radius:22px;font-size:15px}
+.detail5>div:not([hidden]){display:grid;grid-template-columns:3fr 2fr;gap:5%;padding:24px;background:#f3f8ff;border-radius:12px}
+.detail5 p{margin:8px 0 0;font-size:16px;color:#193753}
+.detail5 b{color:#1850af}
+.detail5 div div+div b{color:#006658}
+@media(max-width:850px){.nodes5,.detail5>div:not([hidden]){grid-template-columns:1fr;gap:18px}.nodes5 button{grid-template-columns:30px auto 1fr;padding:10px 12px;gap:8px;text-align:left}.nodes5 button span{justify-self:end;font-size:12px}.nodes5 svg{width:23px;margin:0}.nodes5 button:not(:last-child):after{content:'↓';top:100%;left:45%;width:10%;line-height:18px}.feed5{font-size:14px;gap:5px;margin-bottom:15px}.return5 svg{display:none}.return5 span:before{content:'↺　'}.return5 span{font-size:14px;padding:4px}.detail5>div:not([hidden]){padding:16px}}
+</style>

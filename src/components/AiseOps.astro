@@ -1,0 +1,72 @@
+---
+import {work} from '../data/operations.js';
+---
+<div id="ops5">
+ <div class="opHead"><strong>운영 판단 실습</strong><span id="count5" aria-live="polite">검토 완료 0 / 6</span><button id="clear5">기록 초기화 ↺</button></div>
+ <div class="opNav" role="group" aria-label="운영 상황 선택">
+ {work.map((w,i)=><button data-task={i} aria-pressed={i===0}>0{i+1}　{w.title}</button>)}
+ </div>
+ <div class="opBody">
+ {work.map((w,i)=><div data-taskpage={i} hidden={i!==0}>
+ <div><b>{w.no}　/　가상 업무 기록</b><h3>{w.problem}</h3>
+ <div class="evid5">{w.evidence.map(line=><div>{line}</div>)}</div></div>
+ <div><b>담당자로서 어떤 조치를 취하시겠어요?</b>
+ {w.answers.map((a,j)=><button data-answer={j} aria-pressed="false">{j?'B':'A'}　{a}</button>)}
+ <div class="out5" role="status"></div></div></div>)}
+ </div>
+ <div class="opFoot"><button id="save5" disabled>검토 기록 저장 (.txt)</button><button id="next5">다음 상황 →</button></div>
+</div>
+<script is:inline define:vars={{work}}>
+(()=>{
+ const root=document.getElementById('ops5'),tasks=[...root.querySelectorAll('[data-task]')],pages=[...root.querySelectorAll('[data-taskpage]')];
+ const get=k=>root.querySelector('#'+k+'5');
+ let index=0,answers=[];
+ function draw(){
+  const count=work.filter((w,i)=>answers[i]===w.ok).length;
+  get('count').textContent='검토 완료 '+count+' / '+work.length;
+  get('save').disabled=!answers.some(a=>a!==undefined);
+  get('next').textContent=index===work.length-1?'첫 상황으로 ↺':'다음 상황 →';
+  tasks.forEach((b,i)=>{
+   const w=work[i],v=answers[i],good=v===w.ok,p=pages[i];
+   b.setAttribute('aria-pressed',String(i===index));b.dataset.done=good?'yes':'no';p.hidden=i!==index;
+   p.querySelectorAll('[data-answer]').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===v)));
+   const out=p.querySelector('.out5');out.dataset.pass=String(good);
+   out.textContent=v===undefined?'':good?w.file+' · '+w.action:'다시 검토해 보세요. '+w.hint;
+  });
+ }
+ function select(i){index=i;draw();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:'instant'})}
+ tasks.forEach((b,i)=>b.onclick=()=>select(i));
+ pages.forEach((p,i)=>p.querySelectorAll('[data-answer]').forEach((b,j)=>b.onclick=()=>{answers[i]=j;draw()}));
+ get('clear').onclick=()=>{answers=[];select(0)};
+ get('next').onclick=()=>{select((index+1)%tasks.length);tasks[index].focus({preventScroll:true})};
+ get('save').onclick=()=>{
+  const report=['GO AiSE | 비에스엔텍 총판 | 운영 판단 실습','가상 업무 자료이며 실제 승인 또는 제품 실행 기록이 아닙니다.',get('count').textContent];
+  work.forEach((w,i)=>{const a=answers[i];report.push('',w.no+' '+w.title,w.problem,...w.evidence,a===undefined?'미검토':'선택 · '+w.answers[a],a===undefined?'':a===w.ok?w.file+' · '+w.action:'재검토 · '+w.hint)});
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',report.join('\n')],{type:'text/plain;charset=utf-8'}));link.download='GO_AiSE_SM_Review.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ };
+ draw();
+})();
+</script>
+<style>
+#ops5{background:#fff;border:1px solid #ccdaee;border-radius:18px;margin:25px auto 36px;overflow:hidden;color:#122b4e;scroll-margin-top:110px}
+.opHead,.opFoot{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 3%}
+.opHead{background:#092a54;color:white}.opHead span{margin-left:auto;color:#80efdd;font-size:15px}
+#ops5 button{font:inherit;font-weight:650;font-size:16px;line-height:1.5;cursor:pointer;border:1px solid #c7d9eb;border-radius:9px;background:white;color:#123960;padding:11px 14px}
+#ops5 button:focus-visible{outline:3px solid #e39c12;outline-offset:-3px}
+#ops5 button:hover{border-color:#1263bf}
+#ops5 button:disabled{opacity:.5;cursor:default}
+#ops5 #clear5{background:transparent;border-color:#6e91af;color:white;font-size:14px;padding:6px 10px}
+.opNav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;background:#eff5fc;padding:18px 3%}
+#ops5 .opNav [aria-pressed=true],#ops5 #next5{background:#114fb5;color:white}
+#ops5 [data-done=yes]:after{content:' ✓'}
+.opBody>div:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:30px 3%}
+.opBody h3{font-size:clamp(21px,1.8vw,29px);margin:12px 0 22px}
+.evid5{font-size:16px;color:#294c70;line-height:1.55}
+.evid5 div{border-top:1px solid #d8e4f2;padding:9px 0}
+#ops5 [data-answer]{display:block;text-align:left;width:100%;margin-top:12px;padding:15px}
+#ops5 [data-answer][aria-pressed=true]{border-color:#195fc0;background:#ecf4ff;color:#124899}
+.out5:not(:empty){padding:14px;margin-top:16px;background:#fff4df;color:#75420e;border-radius:9px;line-height:1.6}
+.out5[data-pass=true]{background:#def7f0;color:#075544}
+.opFoot{border-top:1px solid #d9e3ee;justify-content:space-between}
+@media(max-width:840px){.opBody>div:not([hidden]){grid-template-columns:1fr;gap:16px;padding:22px 5%}.opNav{grid-template-columns:repeat(2,1fr);gap:6px}#ops5 .opNav button{font-size:14px;padding:10px 3px}.opFoot button{flex:auto}.opHead{padding:14px;gap:8px}}
+</style>
