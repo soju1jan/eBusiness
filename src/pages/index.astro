@@ -1,4 +1,5 @@
 ---
+import CompanyStrengths from "../components/CompanyStrengths.astro";
 import GoFeature from "../components/AiseFeature.astro";
 import Feature from '../components/SocDesk.astro';
 import {tracks} from "../data/experience.js";
@@ -13,14 +14,14 @@ import "../styles/home.css";
 <div class="wrap">
 <div class="ey16">BSnTECH　 /　 FINANCIAL TECHNOLOGY</div>
 <h1>금융 IT의 경험을<br/><em>AI와 보안으로</em></h1>
-<p>한은망 ISO 20022, CLS 결제회원 업무, 역외 원화결제시스템까지 지급결제 사업 세 건을 주사업자로 맡았습니다.</p><small class="prime14">2026년 12월 기준　·　CLS 및 역외 원화결제 구축 수행 중</small>
+<p>한은망 ISO 20022 도입과 CLS 결제회원 업무, 역외 원화결제시스템 구축을 주사업자로 맡았습니다.</p><small class="prime14">2026년 12월 기준　·　CLS 및 역외 원화결제 구축 수행 중</small>
 <div class="links16"><a href="#payment" class="action">지급결제 수행사례</a><a href="/experience/" class="action">기술 체험관 →</a></div>
 </div></section>
 <div class="facts16 wrap" id="areas">{sectors.map(([n,t,url,d])=><a href={url}><svg aria-hidden="true" viewBox="0 0 32 32"><path d={d}/></svg><div><b>{n}</b><span>{t}</span></div><i>↗</i></a>)}</div>
 <section class="slab pale" id="payment"><div class="wrap">
 <div class="ey16">PAYMENT SYSTEMS</div>
 <div class="top16"><h2>지급결제 주사업자 수행사례</h2><a href="/projects/">전체 수행실적 보기 →</a></div>
-<p>국내 금융기관의 지급결제 사업 세 건에서 맡은 역할과 업무 예시를 살펴보세요.</p>
+<p>국제표준 전문 변환부터 외환 결제와 원화 결제까지, 업무별 검증 과정을 살펴보세요.</p>
 <div class="case16">
 <div class="switch16" role="group" aria-label="지급결제 사업 선택">{cases.map(([n,t],i)=><button data-step={i} aria-pressed={i===0}><small>0{i+1}　{t}</small><strong>{n}</strong><span>→</span></button>)}</div>
 <div class="scene16" aria-live="polite">{cases.map(([n,t,d,q,a,av,b,bv,v,slug],i)=><div hidden={i!==0} data-panel={i}>
@@ -57,9 +58,8 @@ import "../styles/home.css";
 </section>
 <section id="company" class="pale slab"><div class="wrap">
 <div class="ey16">COMPANY</div><div class="top16"><h2>금융 IT 전문기업 비에스엔텍</h2><a href="/company/">회사소개 →</a></div>
-<p>2015년 설립 이후 금융기관의 창구와 대외 결제망을 연결해 왔습니다. 기업부설연구소를 기반으로 금융 AI와 데이터 분석 기술을 연구합니다.</p>
-<div class="hq15"><img src="/hq-office.webp" alt="비에스엔텍 본사 업무 공간" width="1134" height="666" loading="lazy"/><div class="proof16">{[['2015','년','회사 설립','history'],['3','건','지급결제 주사업자 참여','payments'],['2','건','프로그램 저작권 등록','research'],['2','건','국내 특허출원','research']].map(([n,u,t,id])=><a href={id==='history'?'/company/?era=2015#history':'/company/#'+id}><strong>{n}<small>{u}</small></strong>{t}</a>)}</div>
-</div><small>2026년 12월 기준 · 지급결제 사업은 수행 중인 2건을 포함합니다.</small><a class="cert14" href="/company/#certs">기업 인증과 연구소 현황 보기 →</a></div>
+<p>은행 창구의 전자문서 처리부터 금융기관 간 지급결제까지, 거래의 각 단계를 연결하는 시스템을 구축합니다.</p>
+<div class="hq15"><img src="/hq-office.webp" alt="비에스엔텍 본사 업무 공간" width="1134" height="666" loading="lazy"/><CompanyStrengths home /></div></div>
 </section>
 <div class="ask16"><div class="wrap"><div><h2>어떤 금융 업무를 개선하고 싶으신가요?</h2><p>검토 중인 과제를 알려 주시면 담당자가 적용 범위와 다음 단계를 안내합니다.</p></div><a class="action" href="/contact/">사업 상담 문의</a></div></div>
 </div>

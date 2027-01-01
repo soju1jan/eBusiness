@@ -1,0 +1,33 @@
+---
+const { home = false } = Astro.props;
+const items = [
+ ['금융 IT 전문기업','2015년 설립','은행·증권·카드 업무 시스템','history','M3 11 16 4l13 7H3Zm4 4v9m6-9v9m6-9v9m6-9v9M3 28h26'],
+ ['지급결제 전문성','한은망 ISO 20022','CLS 결제회원·역외 원화결제','payments','M4 11a12.8 12.8 0 0 1 23-1l1 2m0-7v7h-7M28 21A12.8 12.8 0 0 1 5 22l-1-2m0 7v-7h7M12 16a4 4 0 1 0 8 0 4 4 0 1 0-8 0'],
+ ['자체 연구개발','기업부설연구소 운영','금융 AI 연구·HRMS 개발','research','M10 3h12m-9 0v10L5 25q-2 4 3 4h16q5 0 3-4l-8-12V3M9 20h14m-8 4h1'],
+ ['기업 인증','벤처기업','Inno-Biz · Main-Biz','certs','M16 3a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm-5 10 3 3 6-6M9 21l-2 9 9-4 9 4-2-9']
+];
+---
+<nav class:list={['strengths',{home}]} aria-label="비에스엔텍 주요 역량">
+ {items.map(([title,a,b,id,path])=><a href={(home?'/company/'+(id==='history'?'?era=2015':''):'')+'#'+id}>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg>
+  <div><strong>{title}</strong><span>{a}</span><span>{b}</span></div>
+  <i aria-hidden="true">{home?'↗':'↓'}</i>
+ </a>)}
+</nav>
+<style>
+.strengths{display:grid;align-items:stretch;font-weight:500;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#dae5f2;margin:38px auto}
+.strengths.home{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.strengths a{position:relative;background:#fff;padding:clamp(19px,2cqw,34px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;color:#092346;word-break:keep-all;line-height:1.55}
+.strengths:not(.home) a{padding-block:8px}
+.strengths svg{width:34px;height:34px;stroke:#1156d9;stroke-width:1.85;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.strengths strong{display:block;font-size:clamp(19px,1.55cqw,25px);font-weight:740;letter-spacing:-.04em;margin-bottom:5px}
+.strengths span{display:block;color:#455c79;font-size:clamp(15px,1.1cqw,18px);letter-spacing:-.025em}
+.strengths i{position:absolute;right:20px;top:18px;font:normal 19px sans-serif;color:#537291}
+.strengths a:is(:hover,:focus-visible){background:#f3f8ff;color:#104ec5;outline:2px solid #246ae3;outline-offset:-2px;opacity:1}
+@container(max-width:1000px){.strengths{grid-template-columns:1fr 1fr;margin:22px auto}.strengths:not(.home) a{padding-block:20px}}
+@container(max-width:620px){
+.strengths,.strengths.home{grid-template-columns:1fr}
+.strengths a{flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;padding:18px 28px 18px 14px}
+.strengths i{right:12px;top:21px}.strengths svg{width:28px}.strengths span{font-size:14px}
+}
+</style>
