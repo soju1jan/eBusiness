@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const {slug}=Astro.params;
 const c=portfolio[slug], next=portfolio[c.next];
-const area={core:"전자금융과 스마트창구",integration:"대외기관 연계와 Open API",governance:"준법·내부통제와 IT 자산관리"}[c.area];
+const area={core:"BPR",integration:"대외기관 연계와 Open API",governance:"준법·내부통제와 IT 자산관리"}[c.area];
 ---
 <Base title={c.name} description={c.summary} topic="금융 IT">
 <div class="pr" style={'--light:'+c.color}>

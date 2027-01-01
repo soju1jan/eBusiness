@@ -15,7 +15,7 @@ export const portfolio = {
   next:"bpr",bridge:"문서를 보완할 때 접수 업무는 누구에게 돌아갈까요?",ask:"접수하는 문서의 종류와 다시 찾기 어려운 상황을 알려 주세요."
  },
  bpr:{
-  tag:"BPR",en:"PROCESS REDESIGN",name:"은행 BPR과 스마트창구",group:2,years:"2019 · 2020–2021 · 2023 · 2024–2025",role:"업무 분석·설계·개발",area:"core",color:"#60efe0",
+  tag:"BPR",en:"PROCESS REDESIGN",name:"은행 BPR 수행사례",group:2,years:"2019 · 2020–2021 · 2023 · 2024–2025",role:"업무 분석·설계·개발",area:"core",color:"#60efe0",
   summary:"은행의 업무 절차를 다시 설계하는 BPR은 창구에서 받은 서류가 심사와 승인까지 어떻게 이어지는지 살피는 일입니다. 비에스엔텍은 업무 절차를 통합하고 전자서식과 계정계, 비대면 채널을 연결했습니다.",
   card:"업무 절차 통합부터 스마트창구와 집단대출 전자화까지, 네 가지 사례에서 맡은 일을 소개합니다.",
   question:"보완을 요청한 신청 건은 누구에게 돌아갈까요?",
