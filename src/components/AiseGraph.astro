@@ -1,0 +1,163 @@
+---
+const nodes=[
+ ['모바일 조회','MobileQuote','예상 수수료를 표시합니다.'],
+ ['모바일 이체','MobilePay','이체 시 출금할 수수료를 요청합니다.'],
+ ['창구 이체','BranchPay','창구 직원이 등록한 거래의 수수료를 요청합니다.'],
+ ['견적 서비스','quoteFee','모바일 채널의 예상 수수료를 계산합니다.'],
+ ['이체 서비스','executePay','모바일 채널의 이체 요청을 처리합니다.'],
+ ['창구 서비스','submitDesk','창구 채널 구분값을 공통 함수에 전달합니다.'],
+ ['공통 수수료','transferFee','채널별 면제 한도와 이용 횟수를 대조합니다.'],
+ ['면제 기준','getLimit','모바일과 창구에 적용할 월 면제 횟수를 정합니다.'],
+ ['이용 횟수','getCount','이번 달 해당 채널의 이체 순번을 확인합니다.']
+];
+---
+<div id="map51">
+ <div class="cap51">GO AiSE　 /　 INTERACTIVE LAB　 ·　 가상 시스템</div>
+ <h3>공통 함수 하나를 바꾸면 어디까지 확인해야 할까요?</h3>
+ <div class="mode51" role="group" aria-label="그래프 탐색 방식">
+  <button data-view="code" aria-pressed="true">CodeMap · 호출 경로</button>
+  <button data-view="impact" aria-pressed="false">X-Ray · 변경 영향</button>
+ </div>
+ <div class="board51">
+  <div class="bar51"><span id="tip51"></span><button id="play51">↻ 전파 다시 보기</button></div>
+  <div id="net51" role="group" aria-label="프로그램 선택">
+   <svg aria-hidden="true" width="100%" height="100%"></svg>
+   {nodes.map(([name,fn],i)=><button data-point={i} aria-pressed={i===0}><strong>{name}</strong><span>{fn}</span></button>)}
+  </div>
+  <div class="key51"><span>선택</span><span>직접 연결</span><span>간접 연결</span><span id="num51"></span></div>
+ </div>
+ <div class="explain51" aria-live="polite"><strong id="title51"></strong><div id="path51"></div></div>
+ <div class="trial51">
+  <div><strong>모바일 면제 한도만 월 3회에서 5회로 늘리려면?</strong>
+   <div role="group" aria-label="수수료 변경안"><button data-plan="all" aria-pressed="true">공통 한도 변경</button><button data-plan="mobile" aria-pressed="false">모바일만 변경</button></div>
+  </div>
+  <div class="out51" aria-live="polite"><div>모바일 4회차 <strong>0원</strong></div><div>창구 4회차 <strong id="fee51"></strong></div></div>
+ </div>
+ <div class="foot51"><span id="decision51" role="status"></span><button id="test51">이 변경안으로 6건 검증 →</button></div>
+ <small>비에스엔텍이 구성한 모의 실습입니다. 연결선은 가상 호출 관계이며 영향 범위는 확인할 후보를 뜻합니다. 실제 제품이나 고객 소스에 연결하지 않습니다.</small>
+</div>
+<script is:inline define:vars={{nodes}}>
+(()=>{
+ const root=document.getElementById('map51'),get=k=>root.querySelector('#'+k+'51'),all=s=>[...root.querySelectorAll(s)];
+ const net=get('net'),svg=net.querySelector('svg'),points=all('[data-point]');
+ const calls=[[0,3],[1,4],[2,5],[3,6],[4,6],[5,6],[6,7],[6,8]];
+ let start=0,reverse=false,plan='all',timers=[],last='';
+ const labels=list=>list.map(i=>nodes[i][0]).join(' · ')||'없음';
+ function trace(){
+  const edges=calls.map(([a,b])=>reverse?[b,a]:[a,b]),d=new Map([[start,0]]),q=[start];
+  for(const a of q)for(const [from,to] of edges)if(from===a&&!d.has(to)){d.set(to,d.get(a)+1);q.push(to)}
+  return {edges,d,q};
+ }
+ function draw(animate=true){
+  timers.forEach(clearTimeout);timers=[];
+  const {edges,d,q}=trace(),bounds=net.getBoundingClientRect();
+  const boxes=points.map(p=>p.getBoundingClientRect()),vertical=boxes[3].top>boxes[0].bottom;
+  const instant=!animate||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const later=(level,fn)=>{if(instant||!level)fn();else timers.push(setTimeout(fn,level*420))};
+  svg.replaceChildren();
+  points.forEach((p,i)=>{
+   p.setAttribute('aria-pressed',String(i===start));p.dataset.glow='off';
+   if(d.has(i))later(d.get(i),()=>p.dataset.glow=i===start?'start':d.get(i)===1?'near':'far')
+  });
+  if(!bounds.width)return;
+  last=[bounds.width,bounds.height].join('/');
+  for(const [a,b] of edges){
+   const port=(r,end)=>{
+    const after=end===reverse;
+    return vertical?[r.left+r.width/2-bounds.left,(after?r.bottom:r.top)-bounds.top]:[(after?r.right:r.left)-bounds.left,r.top+r.height/2-bounds.top]
+   };
+   const [x,y]=port(boxes[a],false),[u,v]=port(boxes[b],true),m=(x+u)/2,n=(y+v)/2;
+   const sign=reverse?-1:1;
+   const curve=vertical?'M'+x+' '+y+' C'+x+' '+n+' '+u+' '+n+' '+u+' '+v:'M'+x+' '+y+' C'+m+' '+y+' '+m+' '+v+' '+u+' '+v;
+   const head=vertical?'M'+(u-5)+' '+(v-8*sign)+' L'+u+' '+(v-sign)+' '+(u+5)+' '+(v-8*sign):'M'+(u-8*sign)+' '+(v-5)+' L'+(u-sign)+' '+v+' '+(u-8*sign)+' '+(v+5);
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('d',curve+' '+head);svg.append(path);
+   if(d.has(a))later(d.get(a),()=>{path.dataset.glow=d.get(a)===0?'near':'far';if(!instant){
+    const pulse=document.createElementNS(svg.namespaceURI,'path');pulse.setAttribute('d',curve);pulse.setAttribute('pathLength','100');pulse.setAttribute('class','pulse51');svg.append(pulse)
+   }});
+  }
+ }
+ function render(){
+  const {d,q}=trace(),near=q.filter(i=>d.get(i)===1),far=q.filter(i=>d.get(i)>1);
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.view==='impact')===reverse)));
+  get('tip').textContent=reverse?'변경할 노드를 누르면 이 노드를 쓰는 프로그램을 역추적합니다.':'노드를 누르면 해당 프로그램이 호출하는 경로가 펼쳐집니다.';
+  get('num').textContent=(reverse?'영향 후보 ':'호출 대상 ')+(q.length-1)+'개';
+  get('title').textContent=nodes[start][0]+'  ·  '+nodes[start][1]+'  —  '+nodes[start][2];
+  get('path').textContent=q.length===1?(reverse?'이 예시에서 해당 화면을 호출하는 상위 프로그램은 없습니다.':'이 예시의 마지막 호출 지점입니다.'):(reverse?'직접 영향 후보 ':'직접 호출 ')+labels(near)+'　 /　'+(reverse?'간접 영향 후보 ':'간접 호출 ')+labels(far);
+  get('play').disabled=q.length===1;
+  draw();
+ }
+ function trial(){
+  all('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plan===plan)));
+  const shared=plan==='all';
+  get('fee').textContent=shared?'0원 · 오류':'500원 · 유지';
+  get('fee').style.color=shared?'#b3391e':'#006857';
+  get('decision').textContent=shared?'공통 한도를 바꾸면 창구까지 면제됩니다. 창구는 월 3회 기준을 유지해야 합니다.':'공통 함수를 함께 사용하므로 창구도 검증 대상입니다. 채널 조건을 분리하면 창구 수수료는 유지됩니다.';
+ }
+ all('[data-view]').forEach(b=>b.onclick=()=>{reverse=b.dataset.view==='impact';start=reverse?6:0;render()});
+ points.forEach((p,i)=>p.onclick=()=>{start=i;render()});
+ all('[data-plan]').forEach(b=>b.onclick=()=>{plan=b.dataset.plan;reverse=true;start=6;trial();render()});
+ get('play').onclick=()=>draw();
+ get('test').onclick=()=>document.getElementById('g162').dispatchEvent(new CustomEvent('review-fee',{detail:plan}));
+ new ResizeObserver(()=>{const r=net.getBoundingClientRect(),size=[r.width,r.height].join('/');if(!r.width){last='';return}if(size!==last)draw(!last)}).observe(net);
+ trial();render();
+})();
+</script>
+<style is:global>
+#map51{scroll-margin-top:108px;margin:28px auto 42px;padding:clamp(14px,2.6vw,36px);border:1px solid #cbdcf0;border-radius:22px;background:white;box-shadow:0 14px 48px #1334710c;color:#0a2546;word-break:keep-all}
+#map51 .cap51{font-weight:750;letter-spacing:.06em;font-size:13px;color:#1654ad}
+#map51 h3{margin:10px 0 22px;font-size:clamp(23px,2.2vw,36px)}
+#map51 button{background:#ecf3ff;border:1px solid transparent;border-radius:9px;font:inherit;font-weight:680;font-size:16px;cursor:pointer;padding:12px 18px;color:#194073;line-height:1.35}
+#map51 button:focus-visible{outline:3px solid #ffad2e;outline-offset:2px}
+#map51 button:hover{border-color:#3686ed}
+#map51 button[aria-pressed=true],#map51 #test51{color:white;background:#144dbb}
+.mode51,.trial51 [role=group]{display:flex;gap:8px;flex-wrap:wrap}
+.board51{margin-top:16px;background:radial-gradient(ellipse at 60% 0,#173b69,transparent 75%),#061b37;border-radius:16px;padding:clamp(14px,2vw,26px);color:white}
+.bar51,.foot51,.trial51,.key51{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.55}
+.bar51 span,.foot51 span{flex:1 1 260px}
+#map51 #play51{background:#122e53;border-color:#5681ae;color:white;font-size:14px;padding:8px 13px}
+#map51 #play51:disabled{opacity:.45;cursor:default}
+#net51{position:relative;display:grid;grid-template-columns:repeat(4,19%);justify-content:space-between;grid-template-rows:repeat(3,78px);gap:18px 0;margin:26px 0;background-image:radial-gradient(#87b8ff29 1px,transparent 1px);background-size:16px 16px}
+#net51 svg{position:absolute;inset:0;pointer-events:none;fill:none;stroke:#536f91;stroke-width:1.8;stroke-linejoin:round}
+#net51 path[data-glow=near]{stroke:#65f4d4;stroke-width:3}
+#net51 path[data-glow=far]{stroke:#78b6ff;stroke-width:3}
+#net51 .pulse51{stroke:#fff;stroke-width:4;stroke-dasharray:12 100;animation:pulse51 .42s linear forwards}
+@keyframes pulse51{from{stroke-dashoffset:12}to{stroke-dashoffset:-100}}
+#map51 #net51 button{position:relative;grid-column:var(--col);grid-row:var(--row);padding:4px 1px;background:#112d50;color:#c4d5ec;border:1px solid #45638a;transition:background .2s,color .2s,border-color .2s}
+#net51 button span{display:block;font:13px monospace;margin-top:5px}
+#net51 button:nth-of-type(-n+3){--col:1}
+#net51 button:nth-of-type(n+4){--col:2}
+#net51 button:nth-of-type(3n+1){--row:1}
+#net51 button:nth-of-type(3n+2){--row:2}
+#net51 button:nth-of-type(3n){--row:3}
+#net51 button:nth-of-type(7){--col:3;--row:2}
+#net51 button:nth-of-type(8){--col:4;--row:1}
+#net51 button:nth-of-type(9){--col:4;--row:3}
+#map51 #net51 button[data-glow=start]{background:#ffdb85;border-color:#ffdb85;color:#382709;box-shadow:0 0 24px #fec55330}
+#map51 #net51 button[data-glow=near]{background:#094c52;color:#adffeb;border-color:#65f4d4}
+#map51 #net51 button[data-glow=far]{background:#133e78;color:white;border-color:#78b6ff}
+#map51 #net51 button:hover{border-color:white}
+.key51{justify-content:start;font-size:14px;color:#c6d9f2}
+.key51 span:not(:last-child):before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffdb85;margin-right:6px}
+.key51 span:nth-child(2):before{background:#65f4d4}
+.key51 span:nth-child(3):before{background:#78b6ff}
+#num51{margin-left:auto;color:white;font-weight:700}
+.explain51{font-size:16px;line-height:1.7;color:#345177;margin:18px 0 24px}
+#title51{color:#10315a}
+.trial51{border-top:1px solid #d9e5f1;padding-top:23px;gap:18px}
+.trial51 [role=group]{margin-top:12px}
+.out51{display:flex;gap:12px;flex:1 1 290px;max-width:430px}
+.out51>div{flex:1;border-radius:12px;background:#f0f6fa;padding:14px;text-align:center;font-size:15px}
+.out51 strong{display:block;font-size:19px;margin-top:6px}
+.foot51{margin-top:20px;font-size:16px}
+#map51 small{margin-top:17px;display:block;color:#526583;font-size:14px;line-height:1.6}
+@media(max-width:820px){
+ #net51{grid-template-columns:repeat(3,31%);grid-template-rows:repeat(4,68px);row-gap:43px}
+ #map51 #net51 button{grid-column:var(--row);grid-row:var(--col);font-size:clamp(12px,3.2vw,16px)}
+ #net51 button span{font-size:clamp(10px,2.45vw,13px);letter-spacing:-.055em}
+ #map51 .mode51 button,#map51 .trial51 button,#map51 #test51{font-size:14px;flex:auto;padding:11px 5px}
+ #map51 .key51{font-size:12px;gap:8px}
+ .bar51{font-size:14px}.explain51{font-size:15px}.out51{max-width:none}.out51>div{padding:10px 2px;font-size:14px}.out51 strong{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#map51 #net51 button{transition:none}}
+</style>

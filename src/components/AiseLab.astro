@@ -1,7 +1,9 @@
 ---
+import Graph from './AiseGraph.astro';
 import Ops from './AiseOps.astro';
 import {contact} from '../data/site.js';
 ---
+<Graph/>
 <Ops/>
 <div id="g162">
 <div class="gh162"><div><span>GO AiSE　 /　 FINANCIAL IT LAB</span><h3>회귀 테스트 실습 · 이체 수수료 변경</h3></div><div>총판　<strong>㈜비에스엔텍</strong></div></div>
@@ -78,6 +80,7 @@ function draw(){
 function go(i){step=i;if(i>=3)run();draw();if(root.getBoundingClientRect().top<65)root.scrollIntoView({block:'start',behavior:'instant'})}
 list('[data-g]').forEach((b,i)=>b.onclick=()=>go(i));
 list('[data-mode162]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode162;results=null;draw()});
+root.addEventListener('review-fee',e=>{mode=e.detail==='mobile'?'mobile':'all';n=5;go(3);root.scrollIntoView({block:'start',behavior:'instant'});el('score').setAttribute('tabindex','-1');el('score').focus({preventScroll:true})});
 el('limit').onchange=e=>{n=Number(e.target.value);results=null;go(step)};
 el('reset').onclick=()=>{n=5;mode='all';results=null;go(0)};
 el('prev').onclick=()=>go(step-1);el('next').onclick=()=>go(step+1);
