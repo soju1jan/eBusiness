@@ -1,0 +1,18 @@
+---
+import {assignments} from '../data/schedule.js';
+const {compact=false}=Astro.props;
+const job=assignments.assets;
+---
+{compact ? <div class="award18" data-award={job.plannedStart}>
+ <b>{job.award.replace('-','.')} 수주</b><span data-plan hidden>{job.plannedStart.replace('-','.')} 착수 예정</span><span>수행기간 {job.duration}</span>
+</div> : <a class="link18" href="/cases/it-assets/">
+ <div><small>금융 IT　 /　 {job.role}</small><strong>{job.name}</strong><Astro.self compact/></div>
+ <span>사업 범위 보기　→</span></a>}
+<style>
+.link18{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 32px;border:1px solid #c9dcee;border-left:5px solid #1265cc;border-radius:16px;padding:clamp(17px,3vw,34px);background:white;color:#102a51;margin:28px 0;text-decoration:none}
+.link18:hover{border-color:#1265cc}
+.link18 strong{display:block;font-size:clamp(20px,2vw,27px);margin:8px 0;line-height:1.4}
+.link18 small,.link18>span{color:#145aba;font-size:16px;font-weight:700}
+.award18{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;line-height:1.6;font-weight:600;margin:12px 0 4px;color:#365575}
+.award18 b{color:#006451;background:#dbf8ef;padding:3px 10px;border-radius:20px;font-size:14px}
+</style>

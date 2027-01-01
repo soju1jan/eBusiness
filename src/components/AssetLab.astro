@@ -1,0 +1,42 @@
+---
+const rows=[
+ ['01','예산·입찰','업무용 단말기 3대','구매 요청과 예산을 대조하고 전자입찰 내역을 확인합니다.'],
+ ['02','검수·등록','검수 3대　/　등록 2대','검수 수량과 자산대장이 다릅니다. 미등록 장비의 식별번호를 확인하세요.'],
+ ['03','운영·실사','자산 PC-03　/　사용 부서 변경','실사에서 확인한 사용 부서와 자산대장의 배정 이력을 대조합니다.'],
+ ['04','교체·재활용','자산 PC-03　/　기술지원 종료 90일 전','지원 연장 가능성과 대체 장비를 확인한 뒤 교체 예산과 재활용 여부를 검토합니다.']
+];
+---
+<div class="assetLab">
+ <div class="labhead"><b>업무용 단말기 구매 건</b><small>가상 예시</small></div>
+ <div class="steps" role="group" aria-label="자산관리 단계">{rows.map(([n,title],i)=><button type="button" aria-pressed={i===1}><span>{n}</span>{title}</button>)}</div>
+ <div aria-live="polite">{rows.map(([,,fact,desc],i)=><div class="readout" hidden={i!==1}><strong>{fact}</strong><p>{desc}</p>
+ {i===1&&<div class="reconcile"><button type="button">검수 목록 대조하기</button><div hidden>PC-01과 PC-02는 등록되어 있지만 PC-03은 대장에 없습니다. 실물과 검수 증빙을 확인한 뒤 누락된 장비를 등록합니다.</div></div>}</div>)}</div>
+</div>
+<script>
+document.querySelectorAll('.assetLab').forEach(root=>{
+ const buttons=root.querySelectorAll('.steps button');
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+ root.querySelectorAll<HTMLElement>('.readout').forEach((el,k)=>el.hidden=k!==i);
+ }));
+ const check=root.querySelector<HTMLButtonElement>('.reconcile button')!;
+ const result=root.querySelector<HTMLElement>('.reconcile div')!;
+ check.onclick=()=>{result.hidden=!result.hidden;check.textContent=result.hidden?'검수 목록 대조하기':'대조 결과 접기';};
+});
+</script>
+<style>
+.assetLab{background:#0b284d;color:white;padding:clamp(16px,3vw,36px);border-radius:22px;font-size:17px;line-height:1.65}
+.labhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.labhead small,.steps span{color:#83ede4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.steps button{text-align:left;padding:14px;background:#193d68;border-radius:10px;font-weight:650;color:white}
+.steps span{display:block;font-size:14px}
+.steps button[aria-pressed=true],.steps button:hover{background:#86efdf;color:#082347}
+.steps button[aria-pressed=true] span,.steps button:hover span{color:#115354}
+.readout{background:white;padding:clamp(16px,3vw,30px);border-radius:12px;color:#163350}
+.readout strong{font-size:clamp(20px,2vw,28px)}
+.readout p{margin:8px 0;color:#375674;font-size:17px}
+.reconcile button{color:#1259b4;font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:5px}
+.reconcile div{padding:12px;background:#edf6ff;border-radius:8px}
+@media(max-width:720px){.steps{grid-template-columns:1fr 1fr}.steps button{font-size:15px;padding:10px}}
+</style>

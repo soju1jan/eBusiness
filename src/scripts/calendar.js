@@ -1,11 +1,15 @@
 (() => {
+  const awards = document.querySelectorAll('[data-award]');
   const jobs = document.querySelectorAll('[data-job]');
   const certificates = document.querySelectorAll('[data-certificate]');
-  if (!jobs.length && !certificates.length) return;
+  if (!awards.length && !jobs.length && !certificates.length) return;
   const korea = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul', year:'numeric',month:'2-digit',day:'2-digit'});
   function updateCalendar() {
     const day = korea.format(new Date());
     const month = day.slice(0,7);
+    awards.forEach(card => {
+      card.querySelector('[data-plan]').hidden = month > card.dataset.award;
+    });
     jobs.forEach(job => {
       const {from,to,confirmed} = job.dataset;
       const label = job.querySelector('[data-state]');

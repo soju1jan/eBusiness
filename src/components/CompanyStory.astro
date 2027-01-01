@@ -12,7 +12,8 @@ const eras=[
  {date:'2025 – 2026',name:'지급결제와 금융 AI',caption:'지급결제 사업을 주도하다',items:[
  ['2025','국제표준','한은망 ISO 20022 도입을 위한 시스템 구축에 착수했습니다. 메타데이터 관리 시스템의 프로그램 저작권을 등록했습니다.'],
  ['2026','지급결제','CLS 결제회원 업무와 역외 원화결제시스템 구축을 주사업자로 시작했습니다.'],
- ['2026','금융 AI','ISO 20022 관련 AI 프로그램 저작권을 등록하고, 평가 정보와 알림 후보를 생성하는 기술을 국내 특허로 출원했습니다.']]}
+ ['2026','금융 AI','ISO 20022 관련 AI 프로그램 저작권을 등록하고, 평가 정보와 알림 후보를 생성하는 기술을 국내 특허로 출원했습니다.'],
+ ['2026','IT 자산관리','12월에 국내 금융기관의 IT구매자산 통합관리체계 고도화 사업을 주사업자로 수주했습니다.','/cases/it-assets/']]}
 ];
 const fields=[
  {name:'금융 IT',tag:'시스템 구축',title:'금융 거래와 업무를 연결합니다',desc:'전자문서 접수부터 기관 간 데이터 교환과 지급결제까지, 금융 업무에 필요한 시스템을 구축합니다.',rows:[
@@ -69,7 +70,7 @@ const icons={
     </svg>
     <div class="diagramlabels12">{[['은행','대외계','외부 기관'],['전자문서','데이터','업무 연계'],['지급결제','금융 AI','거래 검증']][i].map(t=><span>{t}</span>)}</div>
    </div>
-   <div class="events12">{e.items.map(([year,topic,detail])=><div class="event12"><strong>{year}</strong><div><b>{topic}</b><p>{detail}</p></div></div>)}</div>
+   <div class="events12">{e.items.map(([year,topic,detail,url])=><div class="event12"><strong>{year}</strong><div><b>{topic}</b><p>{detail} {url && <a href={url} style="color:#1259b4;font-weight:700">사업 보기 ↗</a>}</p></div></div>)}</div>
   </div>)}
   </div>
  </div></section>

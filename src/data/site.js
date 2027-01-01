@@ -36,6 +36,7 @@ export const topics = [
   "Illumio",
   "Tgate",
   "TgateSDP",
+  "IT 자산관리",
   "기타",
 ];
 export const payments = [

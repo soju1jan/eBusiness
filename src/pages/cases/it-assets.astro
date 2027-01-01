@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import AssetAward from '../../components/AssetAward.astro';
+import AssetLab from '../../components/AssetLab.astro';
+import {assignments} from '../../data/schedule.js';
+import {contact} from '../../data/site.js';
+const job=assignments.assets;
+const scope=[
+ ['IT 예산관리','투자예산 신청부터 편성, 집행 내역 점검까지 연결합니다.'],
+ ['IT 전자입찰','구매 요청과 견적서 접수 이력을 같은 구매 건에서 조회할 수 있도록 통합합니다.'],
+ ['IT 자산관리','장비별 식별번호를 기준으로 등록과 실사, 재활용과 폐기 이력을 관리합니다.'],
+ ['기술지원 종료(EOS) 관리','기술지원 종료가 다가오는 장비를 파악하고 위험도에 따라 조치 계획을 세웁니다.']
+];
+---
+<Base title={job.name} topic="IT 자산관리" description="비에스엔텍이 국내 금융기관의 IT구매자산 통합관리체계 고도화 사업을 주사업자로 수주했습니다. IT 예산, 전자입찰, 자산과 기술지원 종료 관리 범위를 소개합니다.">
+<div class="asset18">
+<section class="intro18"><div class="wrap lead18">
+ <div><a href="/projects/?group=4#ref">← 내부통제·운영</a>
+ <h1>IT구매자산<br/>통합관리체계 고도화</h1>
+ <p>비에스엔텍은 국내 금융기관의 {job.name}을 {job.role}로 수주했습니다.</p>
+ <a href="#lab" class="action">자산관리 체험하기 ↓</a></div>
+ <div class="brief18"><small>PROJECT　 /　 금융 IT</small><h2>예산 편성부터<br/>장비 교체까지</h2>
+ <p>구매한 장비가 어디에서 쓰이는지, 언제 교체해야 하는지 확인할 수 있도록 구매 기록과 자산 이력을 연결합니다.</p>
+ <AssetAward compact/></div>
+</div></section>
+<section class="wrap body18"><small>PROJECT SCOPE</small><h2>주요 구축 범위</h2>
+<div class="scope18">{scope.map(([title,desc],i)=><div><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></div>)}</div></section>
+<section id="lab"><div class="wrap body18"><small>ASSET LIFECYCLE</small><h2>구매한 장비가 모두 등록됐을까요?</h2>
+<p>단계별로 기록을 살펴보고 검수 목록과 자산대장을 대조해 보세요. 가상 데이터로 구성한 업무 예시입니다.</p>
+<AssetLab/></div></section>
+<div class="wrap end18"><a href="/business/governance/">내부통제·자산관리 더 보기 →</a><a class="action" href={contact('IT 자산관리')}>IT 자산관리 상담하기</a></div>
+</div></Base>
+<style>
+.asset18{background:white;color:#10294b}
+.intro18{background:linear-gradient(115deg,#061c3c,#0d417d);color:white}
+.lead18,.body18{padding-block:clamp(42px,6vw,86px)}
+.lead18{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center}
+.lead18 h1{font-size:clamp(30px,4vw,60px);line-height:1.19;letter-spacing:-.055em;margin:28px 0 20px}
+.asset18 p{line-height:1.7;font-size:18px;margin:12px 0 24px}
+.lead18>div:first-child p{color:#d9edff;max-width:480px}
+.brief18{background:#fff;color:#0e3155;border-radius:22px;padding:clamp(22px,3vw,42px)}
+.brief18 p,.body18 p{color:#415875}
+.brief18 p{padding-bottom:22px;border-bottom:1px solid #d3e2f0}
+.asset18 small,.scope18 b{color:#1163c4;font-weight:750;letter-spacing:.08em}
+.asset18 h2{font-size:clamp(26px,2.8vw,40px);line-height:1.25;margin:14px 0 22px;letter-spacing:-.04em}
+.scope18{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px}
+.scope18>div{border-top:2px solid #c6d9ee;padding-top:22px}
+.scope18 h3{font-size:23px;margin:8px 0}
+#lab{background:#eef5fb}
+.end18{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;padding-block:42px}
+@media(max-width:840px){.lead18,.scope18{grid-template-columns:1fr;gap:22px}.asset18 p{font-size:16px}}
+</style>

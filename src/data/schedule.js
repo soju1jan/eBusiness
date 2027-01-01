@@ -1,5 +1,6 @@
 // Dates are inclusive, at the precision published. Completion requires an independently confirmed actual end.
 export const assignments = {
+  assets:{name:'IT구매자산 통합관리체계 고도화 사업',role:'주사업자',award:'2026-12',plannedStart:'2027-01',duration:'5.5개월'},
   'iso-20022': {name:'한은망 ISO 20022 도입',role:'주사업자 참여'},
   cls: {name:'CLS 결제회원 업무 프로세스 구축',role:'주사업자',start:'2026-03',plannedEnd:'2027-02',actualEnd:null},
   'offshore-krw': {name:'역외 원화결제시스템 구축',role:'주사업자',start:'2026-06',plannedEnd:'2027-02',actualEnd:null}

@@ -1,4 +1,5 @@
 ---
+import AssetAward from "../components/AssetAward.astro";
 import Period from "../components/Period.astro";
 import {assignments} from "../data/schedule.js";
 import ApprovalLab from "./ApprovalLab.astro";
@@ -92,8 +93,9 @@ const questions=[
         <b>{assignments[id].role}</b><h3>{title}</h3><Period id={id}/><p>{info}</p><span class="fj">사례 살펴보기 ↗</span>
       </a>)}</div>
     </div>}
+    {(!page || slug==='governance') && <AssetAward/>}
   </div></section>
-  {!page && <section class="wash"><div class="wrap fother">
+  {!page && <section class="wash" ><div class="wrap fother">
     <div><div class="ftag">EXPERIENCE</div><h2>금융 업무시스템<br/> 구축과 운영</h2><p>영업점과 심사 부서 사이의 업무 절차를 개선하고, 창구와 모바일에서 작성한 약정서를 은행 시스템에 연결합니다.</p><a class="fj" href="/projects/bpr/">BPR 수행사례 4건 보기 →</a></div>
     <div>{menu.map(([id,x])=><a class="fline" href={'/business/'+id+'/'}>
       <h3>{x.short} <span>↗</span></h3><p>{x.work.map(a=>a[0]+' '+a[1]).join(' · ')}</p>
