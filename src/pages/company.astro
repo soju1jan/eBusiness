@@ -60,14 +60,15 @@ const certs = [
     </div>
   </div></section>
   <section class="wrap" id="certs"><div class="eyebrow">CERTIFICATIONS</div><h2>기업 인증 및 연구소 현황</h2>
-    <div class="proof">{certs.map(([name,desc,date])=><div><h3>{name}</h3><p>{desc}</p><small>유효기간</small><strong>{date}</strong></div>)}</div>
+    <div class="cert15"><img loading="lazy" src="/hq-mainbiz.webp" alt="본사에 전시된 비에스엔텍 Main-Biz 명패" width="780" height="400"/><div class="proof">{certs.map(([name,desc,date])=><div><h3>{name}</h3><p>{desc}</p><small>유효기간</small><strong>{date}</strong></div>)}</div></div>
   </section>
-  <section class="office"><div class="wrap">
+  <section class="office" id="office"><div class="wrap"><div>
     <div class="eyebrow">CONTACT</div><h2>비에스엔텍 본사</h2>
     <p>{company.address}</p>
     <a class="map" href={'https://map.naver.com/p/search/'+encodeURIComponent('서울특별시 서초구 서운로 19')} target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기 ↗</a>
     <dl>{[["대표전화",company.tel,"tel:"],["이메일",company.email,"mailto:"],["팩스",company.fax,""]].map(([k,v,scheme])=><div><dt>{k}</dt><dd>{scheme?<a href={scheme+v}>{v}</a>:v}</dd></div>)}</dl>
-    <a href="/contact/" class="action">사업 상담 문의</a>
+    <a href="/contact/" class="action">사업 상담 문의</a></div>
+    <img src="/hq-entry.webp" width="704" height="480" loading="lazy" alt="1307호 출입문과 오른쪽 비에스엔텍 회사 표지판"/>
   </div></section>
 </div>
 </Base>
@@ -79,7 +80,7 @@ const certs = [
 @media(max-width:500px){.quick12{font-size:14px;gap:12px}.profile .quick12 a.action{font-size:14px;padding:12px}}
 .profile section{scroll-margin-top:86px;padding:clamp(60px,6.5cqw,108px) 0}
 .intro,.office,.vision{color:white;background:#051832}
-.intro{background:linear-gradient(90deg,#05162e 0%,#05162e 34%,transparent 65%),url(/glass.webp) right center/64% auto no-repeat,#05162e;padding:clamp(72px,6.5cqw,110px) 0}
+.intro{background:linear-gradient(90deg,#05162e 0%,#05162e 37%,#05162eaa 49%,transparent 70%),url(/hq-office.webp) right center/64% auto no-repeat,#05162e;padding:clamp(72px,6.5cqw,110px) 0}
 .eyebrow{font-size:14px;letter-spacing:.12em;font-weight:750;color:var(--accent);display:flex;align-items:center;gap:13px}
 .eyebrow:before{content:"";width:29px;height:2px;background:currentColor}
 :is(.intro,.office,.vision) .eyebrow{color:#62ecd9}
@@ -121,7 +122,6 @@ const certs = [
 .proof div{border-top:3px solid var(--accent);padding-top:22px}
 .proof small{font-size:14px;display:block;color:#52657d;margin:27px 0 6px}
 .proof strong{font-size:clamp(15px,1.18cqw,19px);font-weight:630}
-.office{background:linear-gradient(90deg,#03152d 7%,#03152df5 33%,#07193326 83%),url(/hero.webp) center / cover}
 .map{margin-top:10px;color:#7cf1e4;font-size:16px}
 .office dl{margin:25px 0 0}
 .office dl div{display:flex;line-height:1.9;font-size:17px}
@@ -134,7 +134,7 @@ const certs = [
 @container(max-width:760px){
 .wide{display:none}
 .profile .wrap{width:88%}
-.intro{background:linear-gradient(180deg,#05162e 0%,#05162e 45%,transparent 72%),url(/glass.webp) center bottom/auto 58% no-repeat,#05162e;padding:52px 0 clamp(240px,63cqw,310px)}
+.intro{background:linear-gradient(180deg,#05162e 0%,#05162e 45%,transparent 72%),url(/hq-office.webp) center bottom/auto 58% no-repeat,#05162e;padding:52px 0 clamp(240px,63cqw,310px)}
 .intro p{max-width:430px}
 .profile h1{font-size:clamp(44px,11.8cqw,58px);margin:15px 0}
 .profile .action{margin-top:22px}
@@ -154,5 +154,19 @@ const certs = [
 .proof div{padding:17px 0 4px;border-width:1px}
 .proof small{display:inline-block;margin:9px 9px 0 0}
 .proof h3{margin:0 0 4px}
+}
+
+.cert15,.office .wrap{display:grid;grid-template-columns:40% 1fr;gap:5%;align-items:center}
+.cert15 img,.office img{width:100%;height:auto;border-radius:14px;display:block}
+.cert15 img{height:100%;object-fit:cover;object-position:87% center;min-height:0}
+.cert15 .proof{grid-template-columns:1fr 1fr;margin:0;gap:30px 24px}
+.cert15 .proof small{margin-top:14px}
+.office .wrap{grid-template-columns:1fr 46%}
+@container(max-width:960px){
+.cert15,.office .wrap{grid-template-columns:1fr;gap:28px}
+.cert15 img,.office img{height:auto;max-width:620px}
+}
+@container(max-width:560px){
+.cert15 .proof{grid-template-columns:1fr;gap:14px}
 }
 </style>
