@@ -48,7 +48,7 @@ onmessage=async({data:{role,ckks,port,values,wasm}})=>{
    enc.encrypt(p,c);return pack(c)
   });
   const encrypt=tick()-start;
-  postMessage({type:'encrypted',input:sample(payload[0]),key,encrypt});
+  postMessage({type:'encrypted',input:sample(payload[0]),second:sample(payload[1]),key,encrypt});
   port.onmessage=({data:{bytes,ms}})=>{
    try{
     const cipher=read(bytes),p=new seal.Plaintext(),s=tick();

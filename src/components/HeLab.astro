@@ -1,31 +1,37 @@
 <section class="wrap" id="lab">
 <div class="xeye">LIVE LAB　 /　 WebAssembly</div>
-<h2>내 브라우저에서 암호문으로 계산하기</h2>
-<p class="xintro">가상 데이터를 선택하고 실행해 보세요. 매번 새 키로 암호화한 뒤, 비밀키가 없는 연산 작업자에게 암호문만 보냅니다. 결과를 복호화해 원래 값으로 계산한 결과와 비교합니다.</p>
+<h2>검색 서버는 어떤 정보를 볼 수 있을까요?</h2>
+<p class="xintro">검색 증강 생성(RAG)은 AI가 답변에 참고할 문서를 먼저 찾는 방식입니다. 가상의 은행 질문으로 검색 단계만 실행해 보세요. 같은 질문을 평문 벡터와 암호문으로 계산하고, 두 결과를 비교합니다.</p>
 <div id="helab">
-<div class="htabs" role="group" aria-label="실제 연산 선택">{['거래 합산','평균 잔액','문서 검색'].map((x,i)=><button data-mode={i} aria-pressed={i===0}>0{i+1}　{x}</button>)}</div>
+<div class="htabs" role="group" aria-label="실제 연산 선택">{['RAG 검색 비교','거래 합산','평균 잔액'].map((x,i)=><button data-mode={[2,0,1][i]} aria-pressed={i===0}>0{i+1}　{x}</button>)}</div>
+<div id="ragSteps">{['문서 벡터 암호화','질문 벡터 암호화','암호문으로 점수 계산','은행에서 복호화·정렬'].map((x,i)=><div><b>0{i+1}</b>{x}</div>)}</div>
 <div class="hgrid">
 <div class="hleft">
 <b id="method">BFV　/　정수 덧셈</b><h3 id="task">세 거래의 합계는 얼마일까요?</h3>
 <div id="sumInputs">{[300,150,250].map((x,i)=><label>거래 {'ABC'[i]} <output>{x}만 원</output><input aria-label={'거래 '+'ABC'[i]+' (만 원)'} type="range" min="10" max="1000" step="10" value={x}/></label>)}</div>
 <div id="avgInputs" hidden><label>가상 고객 5명의 잔액 선택<select id="sample"><option>표본 A · 입출금 계좌</option><option>표본 B · 저축 계좌</option></select></label><p id="amounts"></p><small>각 잔액과 가중치 0.2를 모두 암호화해 곱한 뒤 다섯 값을 더합니다.</small></div>
 <div id="docInputs" hidden><label>가상 업무 질문 선택<select id="question"><option>중도상환수수료 면제 요건은?</option><option>감사 결과 보고 절차는?</option><option>배치 재처리 승인 기준은?</option><option>담보 재평가 사유는?</option></select></label>
-<small>설명용으로 직접 정한 4차원 벡터를 씁니다. 질문과 문서 벡터를 모두 암호화해 내적을 구합니다. 복호화 후 점수순으로 정렬합니다.</small>
+<small>질문 1개와 문서 5개를 각각 숫자 4개로 표현합니다. 직접 만든 예시 벡터로 실제 암호 연산을 수행합니다. 임베딩 모델이나 AI 답변 생성은 사용하지 않습니다.</small>
 <details><summary>입력 벡터 보기</summary><div id="vectors"></div></details></div>
-<button id="runhe">암호 연산 실행 →</button><button id="clearhe">초기화</button>
+<button id="runhe">암호 연산 실행 →</button><button id="clearhe">초기화</button><button hidden id="toViews">검색 서버가 받은 값 비교하기</button>
 </div>
 <div class="hright" aria-live="polite">
 <div class="hstatus"><span>실행 결과</span><span id="heState">준비 완료</span></div>
 <div id="emptyhe"><svg viewBox="0 0 240 92" width="240" aria-hidden="true"><g stroke="#62e8d7" fill="none" stroke-width="2"><path d="M0 48h62l9-9h29m40 0h29l9 9h62" stroke-dasharray="4 5"/><circle cx="120" cy="44" r="42" opacity=".35"/><path d="M108 37V27a12 12 0 0 1 24 0v10"/><rect x="100" y="37" width="40" height="32" rx="7"/><path d="M120 48v10"/></g></svg>
 <p id="hinthe">실행하면 암호문과 복호화 결과가 표시됩니다.</p></div>
 <div id="received" hidden><div class="comparehe"><div>일반 계산<strong id="plainhe"></strong></div><div>복호화 결과<strong id="actualhe"></strong></div></div>
-<p id="matchhe"></p><div id="rankhe"></div>
+<p id="matchhe"></p><div id="scoreBars"></div><details id="expert"><summary>기술 상세 · 점수, 암호문, 처리 시간</summary><div id="rankhe"></div>
 <div class="sampleshe">{['첫 입력 암호문','결과 암호문'].map((x,i)=><div>{x}<span id={'bytes'+i}></span><code id={'cipher'+i}></code></div>)}</div>
-<div id="timings"></div>
+<div id="timings"></div></details>
 </div></div>
 </div>
 </div>
+<div id="ragViews" role="region" aria-label="검색 방식과 관점 비교" tabindex="-1" hidden>
+<div class="rvbar"><b>같은 검색을 두 관점에서 비교하세요</b><div role="group" aria-label="검색 관점"><button data-view="server" aria-pressed="true">검색 서버</button><button data-view="bank" aria-pressed="false">은행 내부</button></div></div>
+<div id="rvPanels" aria-live="polite"></div>
+<div id="rvNote"></div>
+</div>
 <small>공개 라이브러리 node-seal 7.1.0(Microsoft SEAL 기반)으로 실행합니다. 두 작업자는 같은 브라우저에서 동작하며 외부 연산 서버로 입력이나 키를 보내지 않습니다. 실제 고객 정보는 입력하지 마세요.</small>
-<details><summary>측정값과 라이브러리 안내</summary><p>시간은 현재 기기에서 측정합니다. 키 준비, 암호화와 직렬화, 암호문 연산, 복호화와 디코딩을 구분하며 초기 모듈 로딩과 작업자 간 전송 시간은 제외합니다. 암호문은 압축 전 바이트 수와 본문 일부를 16진수로 표시합니다. CKKS는 근사 연산이므로 원래 값과의 차이를 함께 확인하세요. 이 체험은 크립토랩 상용 제품의 성능을 측정하지 않습니다.</p><a class="xsource" href="/he7/node-seal-LICENSE.txt">node-seal 라이선스</a>　<a class="xsource" href="/he7/SEAL-LICENSE.txt">Microsoft SEAL 라이선스</a></details>
+<a class="xsource checklink" href="/solutions/cryptolab/#readiness">우리 업무에 적용할 수 있을까요?　도입 자가진단 →</a><details><summary>측정값과 라이브러리 안내</summary><p>시간은 현재 기기에서 측정합니다. 키 준비, 암호화와 직렬화, 암호문 연산, 복호화와 디코딩을 구분하며 초기 모듈 로딩과 작업자 간 전송 시간은 제외합니다. 암호문은 압축 전 바이트 수와 본문 일부를 16진수로 표시합니다. CKKS는 근사 연산이므로 원래 값과의 차이를 함께 확인하세요. 이 체험은 크립토랩 상용 제품의 성능을 측정하지 않습니다.</p><a class="xsource" href="/he7/node-seal-LICENSE.txt">node-seal 라이선스</a>　<a class="xsource" href="/he7/SEAL-LICENSE.txt">Microsoft SEAL 라이선스</a></details>
 </section>
 <script is:inline src="/he7/lab.js"></script>

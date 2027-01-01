@@ -1,0 +1,76 @@
+---
+import {contact} from '../data/site.js';
+const checks=[
+ ['문서','검색 대상에 내부 심사 기준이나 비공개 업무 매뉴얼이 있나요?','민감한 원문은 은행 안에 두고, 검색에 쓰는 문서 벡터의 암호화를 검토하세요.'],
+ ['질문','검색어에 고객이나 거래를 식별할 수 있는 내용이 들어갈 수 있나요?','질문을 벡터로 바꾸기 전에 식별정보를 줄이고, 변환 위치와 질문 벡터의 암호화를 확인하세요.'],
+ ['운영 환경','검색을 외부 클라우드나 위탁 운영 환경에서 처리하나요?','복호화 키를 검색 환경과 분리하고 외부에 전달되는 값과 요청 기록을 점검하세요.'],
+ ['검색 기록','질문이나 AI 답변을 로그에 남기나요?','평문 로그의 수집 범위, 보존 기간과 열람 권한을 확인하세요. 검색 연산을 암호화해도 로그는 별도 관리가 필요합니다.'],
+ ['접근 권한','운영자가 문서 벡터와 점수를 직접 볼 수 없도록 해야 하나요?','운영 권한과 복호화 권한을 분리하고 원문 조회 시 사용자별 접근 권한도 확인하세요.'],
+ ['업무 자동화','AI가 문서 검색 후 업무 시스템을 직접 실행할 계획인가요?','모델에 전달할 문장과 실행 가능한 업무를 제한하고 중요 작업에 담당자 승인을 두세요.']
+];
+---
+<section class="wrap" id="readiness">
+<div class="xeye">SELF CHECK　 /　 도입 자가진단</div>
+<h2>우리 업무에서는 무엇부터 보호할까요?</h2>
+<p>검색 서비스 한 가지를 떠올리고 여섯 문항에 답해 보세요. 답변은 이 화면에서만 사용하며 저장하거나 상담 양식에 보내지 않습니다. 결과는 시범 검증을 위한 참고 의견입니다.</p>
+<div class="ckgrid">
+<div>{checks.map(([topic,label,tip],i)=><fieldset data-tip={tip}>
+<legend><b>0{i+1}　{topic}</b>{label}</legend>
+<div>{['예','아니요','미확인'].map((a,k)=><label><input type="radio" name={'he-check-'+i} value={k} autocomplete="off"/><span>{a}</span></label>)}</div>
+</fieldset>)}</div>
+<div><div class="ckbox">
+<div class="ckhead"><b aria-live="polite" id="ckcount">0 / 6 응답</b><button id="ckreset">초기화</button></div>
+<progress id="ckmeter" max="6" value="0" aria-label="자가진단 진행률"></progress>
+<div id="ckstart"><h3>검토할 업무를 고르세요.</h3><p>예를 들어 직원이 내부 감사 절차를 찾는 상황입니다. 파악되지 않은 항목은 ‘미확인’으로 남겨 두세요.</p></div>
+<div id="ckout" hidden tabindex="-1">
+<small>우선 검토할 업무</small><h3 id="cktitle"></h3><p id="ckplan"></p>
+<b>함께 확인할 사항</b><ul id="cklist"></ul>
+<a class="action" href="#poc">검증 지표 보기 ↓</a>
+<a href={contact('동형암호')}>비에스엔텍에 동형암호 상담하기 →</a>
+</div>
+<button id="ckgo">응답 결과 보기 →</button>
+</div></div></div>
+</section>
+<section class="xsoft" id="heRoad"><div class="wrap">
+<div class="xeye">USE CASES　 /　 적용 후보</div><h2>작은 문서 집합에서 시작해 적용 범위를 넓힙니다.</h2>
+<ol>
+<li><b>01</b><h3>직원용 내규 검색</h3><p>가상의 여신 지침과 감사 절차서에서 검색 순위와 처리 시간을 비교합니다. 운영자가 볼 수 있는 정보도 확인합니다.</p></li>
+<li><b>02</b><h3>이상거래·감사 분석</h3><p>가상 경보와 관련 규정을 연결할 때 어떤 검색 정보를 보호할지 검토합니다. 경보 판단과 근거 확인은 담당자가 맡습니다.</p></li>
+<li><b>03</b><h3>AI 업무 지원</h3><p>상담을 돕는 AI가 조회할 수 있는 문서와 실행할 수 있는 업무를 구분합니다. 민감한 작업은 승인 절차부터 정합니다.</p></li>
+</ol></div></section>
+<script is:inline>
+(()=>{
+ const root=document.getElementById('readiness'),q=s=>root.querySelector(s);
+ const fields=[...root.querySelectorAll('fieldset')];
+ const answers=()=>fields.map(f=>f.querySelector(':checked')?.value);
+ function refresh(){
+  const n=answers().filter(x=>x!==undefined).length;
+  q('#ckmeter').value=n;q('#ckcount').textContent=n+' / 6 응답';
+  q('#ckout').hidden=true;q('#ckstart').hidden=false;q('#ckgo').hidden=false;
+  q('#ckgo').textContent=n===6?'응답 결과 보기 →':'다음 미응답 문항으로 →';
+ }
+ root.addEventListener('change',refresh);
+ q('#ckreset').onclick=()=>{fields.forEach(f=>{const r=f.querySelector(':checked');if(r)r.checked=false});refresh();fields[0].querySelector('input').focus();fields[0].scrollIntoView({block:'center'})};
+ q('#ckgo').onclick=()=>{
+  const a=answers(),missing=a.indexOf(undefined);
+  if(missing>=0){fields[missing].querySelector('input').focus();fields[missing].scrollIntoView({block:'center'});return}
+  const yes=i=>a[i]==='0';
+  const content=yes(0)||yes(1),access=yes(2)||yes(4);
+  const [title,plan]=content&&access?['민감한 문서 검색과 운영 권한 분리','가상 심사 지침과 질문을 준비해 두 검색 방식의 상위 문서와 응답 시간을 비교하세요. 검색 환경에 평문 벡터나 복호화 키가 남는지도 확인하세요.']:
+   content?['내부 문서와 질문 보호','가상의 내부 규정과 대표 질문을 사용해 암호화 전후의 순위와 처리 시간을 비교하고, 입력부터 원문 조회까지 평문이 필요한 곳을 표시하세요.']:
+   access?['검색 운영 권한 분리','가상 문서로 운영자와 사용자의 화면을 비교해 보세요. 서버가 처리하는 값과 키를 보관하는 위치를 기록하세요.']:
+   yes(3)||yes(5)?['로그와 AI 실행 권한 점검','가상 질문 하나가 남기는 기록과 후속 작업을 추적하세요. 기록과 권한을 정리한 뒤 검색 벡터 보호가 필요한지 검토하세요.']:
+   a.includes('2')?['검색 데이터 흐름 파악','미확인 항목을 담당자와 확인한 뒤 대표 질문 하나로 검색 경로를 그려 보세요.']:
+   ['현재 검색 방식 점검','응답에서 우선 보호할 구간이 뚜렷하지 않습니다. 공개 문서로 현재의 검색 품질과 처리 시간을 기록하고 대상 데이터가 바뀔 때 다시 검토하세요.'];
+  q('#cktitle').textContent=title;q('#ckplan').textContent=plan;
+  const items=fields.filter((f,i)=>yes(i)).map(f=>f.dataset.tip);
+  const unknown=fields.filter((f,i)=>a[i]==='2').map(f=>f.querySelector('b').textContent.slice(3));
+  if(unknown.length)items.push('미확인 항목을 먼저 확인하세요. '+unknown.join(' · '));
+  if(!items.length)items.push('문서의 공개 범위와 사용자의 열람 권한을 정기적으로 확인하세요.');
+  q('#cklist').replaceChildren(...items.map(s=>{const x=document.createElement('li');x.textContent=s;return x}));
+  q('#ckstart').hidden=q('#ckgo').hidden=true;q('#ckout').hidden=false;q('#ckout').focus();q('.ckbox').scrollIntoView({block:'start',behavior:'instant'});
+ };
+ window.addEventListener('pagehide',()=>{root.querySelectorAll('input').forEach(r=>r.checked=false);refresh()});
+ refresh();
+})();
+</script>

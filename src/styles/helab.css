@@ -30,3 +30,58 @@
 #timings strong{display:block;color:white;margin-top:6px}
 #hepartner .action{margin:24px 0 0;background:#75f4dd;color:#052344}
 @media(max-width:850px){.hgrid{grid-template-columns:1fr}.htabs{gap:5px}#helab .htabs button{padding:13px 2px;font-size:15px}.htabs button{white-space:normal}#timings>div{width:45%}#helab #runhe{margin-right:4px}.hleft,.hright{padding:20px 16px}#helab button{padding:13px 9px}#helab select{font-size:14px}}
+#ragSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e6f5f3;color:#124b55;font-size:16px;font-weight:650;border-radius:12px;margin:18px 0;gap:1px}
+#ragSteps>div{padding:17px 12px;text-align:center}
+#ragSteps b{color:#007771;margin-right:9px}
+#helab .hright details{margin-top:18px;border:1px solid #557591;background:#0b294b;border-radius:9px;padding:12px}
+#helab .hright summary,#helab .hright small{color:#d0e6f9;font-size:14px;line-height:1.55}
+#scoreBars:not(:empty){margin-top:20px}
+#scoreBars>div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:15px;margin:10px 0;font-variant-numeric:tabular-nums}
+#scoreBars i{grid-column:1/-1;height:6px;border-radius:6px;background:#82b0da}
+#scoreBars>div:first-of-type i{background:#69f1cf}
+#ragViews{margin:22px 0;background:#eef4fa;padding:clamp(15px,2.5vw,32px);border-radius:16px;color:#0a2a4b;scroll-margin-top:105px}
+.rvbar,.ckhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rvbar b{font-size:clamp(19px,1.8vw,24px)}
+#ragViews button,.ckbox button{font:inherit;border:1px solid #a9c3d8;border-radius:9px;font-weight:650;padding:11px 15px;background:white;color:#103755}
+#ragViews button[aria-pressed=true]{background:#006b68;color:white;border-color:#006b68}
+.rvbar>div{display:flex;gap:6px}
+#rvPanels,.ckgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+#rvPanels>div{min-width:0;padding:clamp(16px,2.3vw,29px);border-radius:13px;background:white}
+#rvPanels>div+div{background:#082849;color:#fff}
+#rvPanels h4{font-size:20px;margin:0 0 18px}
+#rvPanels>div>div{display:grid;gap:4px;padding:11px 0;border-top:1px solid #92adc654}
+#rvPanels span{font-size:14px;opacity:.83}
+#rvPanels strong{font-size:17px;overflow-wrap:anywhere}
+#rvPanels>div+div strong{color:#83f6d9}
+#rvNote{line-height:1.65}
+#lab .checklink{display:block;margin:20px 0;font-weight:700;color:#006b68}
+.ckgrid{align-items:start;gap:4%;margin-top:32px}
+#readiness fieldset{border:0;border-bottom:1px solid #cfdeeb;margin:0 0 23px;padding:0 0 20px;min-width:0}
+#readiness legend{font-size:18px;line-height:1.5;font-weight:650;margin-bottom:13px}
+#readiness legend b{font-size:14px;color:#006b68;display:block;margin-bottom:4px}
+#readiness fieldset>div{display:flex;gap:7px}
+#readiness label{flex:1;position:relative;cursor:pointer}
+#readiness input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer;scroll-margin-top:180px}
+#readiness label span{display:block;border:1px solid #b8cbdc;padding:11px 3px;text-align:center;border-radius:9px;font-weight:650}
+#readiness input:checked+span{background:#006b68;border-color:#006b68;color:white}
+#readiness input:focus-visible+span,#ragViews button:focus-visible,.ckbox button:focus-visible{outline:3px solid #ea8a22;outline-offset:2px}
+.ckgrid>div+div{position:sticky;top:108px}
+.ckbox{background:linear-gradient(145deg,#082446,#10455a);color:white;padding:clamp(19px,3vw,38px);border-radius:18px;scroll-margin-top:108px}
+.ckbox progress{width:100%;accent-color:#58e8c6;margin:15px 0 18px;height:9px}
+#readiness .ckbox h3{font-size:clamp(22px,2vw,30px);color:white;margin:9px 0}
+#readiness .ckbox :is(p,li){font-size:16px;line-height:1.6;color:#dfecfa}
+#readiness .ckbox small,.ckhead b{color:#81f5da}
+.ckbox ul{padding-left:20px}.ckbox li{margin-bottom:9px}
+.ckbox a{display:block;width:fit-content;margin:17px 0 0;font-weight:670}
+#ckgo,#ckout .action{background:#82f4d9;color:#072442;margin-top:18px;border:0}
+#ckreset{font-size:14px;padding:9px 12px;background:transparent;color:white}
+#readiness [hidden]{display:none!important}
+@media(max-width:850px){#ragSteps{grid-template-columns:1fr 1fr;font-size:14px}#ragSteps>div{padding:11px 5px}#rvPanels,.ckgrid{grid-template-columns:100%;gap:12px}.ckgrid>div+div{position:static}#ragViews button{font-size:14px;padding:11px 8px}#rvPanels strong{font-size:15px}#helab .htabs button{font-size:14px}.comparehe{flex-wrap:wrap}#helab .hright details{padding:10px}#timings{font-size:13px}}
+#helab #scoreBars b,#helab #expert summary:after,#readiness .ckbox b{color:#88f4dd}
+#readiness .ckbox li{display:list-item;border:0;padding:0;line-height:1.55;margin:12px 0}
+#readiness .ckbox ul{padding-left:19px}
+#readiness .ckgrid>div:has(#ckout:not([hidden])){position:static}
+#helab #toViews{display:block;margin-top:22px;color:#005b58;font-weight:700;line-height:1.45;text-align:left;border:1px solid #98c9c3;background:#e1f6f2}
+#helab #toViews:after{content:"　↓"}
+#ragViews:focus-visible{outline:3px solid #168475}
+#helab .hleft,#helab .hright{overflow-wrap:anywhere}
