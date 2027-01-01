@@ -1,0 +1,21 @@
+---
+import AssetLab from './AssetLab.astro';
+import '../styles/journey.css';
+---
+<div class="journey" id="asset-flow">
+ <div class="jbar" role="group" aria-label="자산관리 체험 선택">
+  <button data-mode="flow" aria-pressed="true">통합 체험 · 교체와 구매</button>
+  <button data-mode="basic" aria-pressed="false">간편 체험 · 검수와 등록</button>
+ </div>
+ <div data-basic hidden><AssetLab/></div>
+ <div class="jboard" data-flow>
+  <div class="jhead"><div><small>IT ASSET MANAGEMENT　 /　 가상 시나리오</small><strong data-title></strong></div><button data-do="reset">↻ 처음부터</button></div>
+  <ol class="jsteps" aria-label="진행 단계"></ol>
+  <div class="jbody" tabindex="-1" aria-label="업무 진행" role="region"></div>
+  <div class="jfoot">가상 데이터로 진행합니다. 실제 신청이나 전송은 없으며, 페이지를 벗어나면 입력 내용이 사라집니다.</div>
+ </div>
+ <noscript>통합 체험을 진행하려면 자바스크립트를 켜 주세요.</noscript>
+</div>
+<script>
+ import '../scripts/journey.js';
+</script>

@@ -1,0 +1,53 @@
+.journey{color:#102e4d;font-size:16px;line-height:1.5;scroll-margin-top:106px;word-break:keep-all}
+.journey [hidden]{display:none!important}
+.journey button,.journey select{font:inherit;font-weight:680;line-height:1.4;border-radius:10px;padding:12px 18px;min-height:46px;letter-spacing:-.025em}
+.journey button:hover{opacity:1;box-shadow:0 0 0 2px #258bca}
+.journey :is(select,button):focus-visible{outline:3px solid #e27512;outline-offset:3px}
+.jbar,.jroles,.jactions,.jhead,.jquantity{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.jbar,.jroles{margin-bottom:18px}
+.jbar button,.jroles button,.jminor{background:white;color:#254664;border:1px solid #b8cbde}
+.jbar button[aria-pressed=true],.jroles button[aria-pressed=true]{background:#0c3a72;color:white;border-color:#0c3a72}
+.jboard{border:1px solid #c4d7e7;border-radius:21px;overflow:hidden;background:#fff;box-shadow:0 12px 28px #0c37650b}
+.jhead{background:linear-gradient(108deg,#072448,#104987);color:white;padding:23px 4%;justify-content:space-between}
+.jhead strong{display:block;font-size:clamp(19px,2vw,25px);line-height:1.35;margin-top:5px}
+.jhead button{color:white;border:1px solid #87add1;padding:9px 15px}
+.journey .jhead small{font-size:12px;font-weight:700;letter-spacing:.08em;color:#8af3df}
+.jsteps,.jmetrics,.jchoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jsteps{list-style:none;margin:0;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#eef4fa}
+.jsteps li{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;border-bottom:3px solid transparent;font-weight:680;color:#506881}
+.jsteps b{font-size:14px}
+.jsteps li[aria-current],.jsteps li.past{color:#006250;background:#dcf8ef;border-color:#008670}
+.jsteps li[aria-current]{background:#105ec3;color:#fff;border-color:#105ec3}
+.jbody{padding:clamp(18px,3vw,36px) 4%;scroll-margin-top:150px;outline:none}
+.journey .jbody h3{font-size:clamp(22px,2.1vw,31px);color:#102b50;line-height:1.35;margin:0 0 7px;letter-spacing:-.04em}
+.jdesc,.jfoot{color:#4c647b;line-height:1.65}
+.jdesc{margin-bottom:20px}
+.jchoices button{border:1px solid #b8cde2;color:#405976;background:#fff;text-align:left;position:relative;padding:18px;font-weight:550}
+.jchoices button[aria-pressed=true]{border-color:#126acc;box-shadow:inset 0 0 0 1px #126acc;background:#edf6ff}
+.jchoices svg{width:34px;height:34px;fill:none;stroke:#0b5ac0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jchoices span{float:right;background:#e6eef6;color:#224974;border-radius:6px;padding:4px 9px;font-size:14px;font-weight:720}
+.jchoices button:first-child span{background:#ffe9db;color:#993c10}
+.jchoices strong,.jmetrics strong{display:block;color:#0d315c;font-size:clamp(18px,1.6vw,22px);margin:8px 0 3px}
+.jrows{margin:18px 0 0}
+.jrows>div{display:grid;grid-template-columns:minmax(140px,23%) 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #dfebf4}
+.jrows dt{color:#4b617b}.jrows dd{margin:0;font-weight:680}
+.jnotice{background:#e4f7f2;color:#075a50;border-radius:12px;padding:14px 18px;margin-top:16px;font-weight:600}
+.jmetrics>div{padding:16px 18px;background:#eff5fb;border-radius:12px;color:#385878}
+.jmetrics strong{margin:5px 0 0;color:#104fa0;font-size:clamp(21px,2vw,29px)}
+.jactions{justify-content:flex-end;margin-top:22px}
+.journey .jmain{background:#105bc5;color:white;padding-inline:23px}
+.jfoot{padding:14px 4%;background:#f4f8fc;font-size:14px}
+.jquantity{margin-bottom:17px;font-weight:680}
+.jquantity select{padding:8px 20px;border:1px solid #98b7d5;color:#104681;background:white}
+.jquantity span{color:#506782;font-weight:500}
+.jmeter{height:9px;margin-top:15px;background:#f7d1b5;border-radius:10px;overflow:hidden}
+.jmeter div{height:100%;background:#008674}
+@media(max-width:700px){
+.journey{font-size:15px}.jsteps li{flex-direction:column;font-size:13px;gap:2px;text-align:center}.jsteps b{font-size:12px}
+.jbar,.jroles{gap:6px}.jbar button,.jroles button{flex:1;font-size:14px;padding:10px 5px}
+.jchoices,.jmetrics{grid-template-columns:1fr;gap:8px}
+.jchoices button{padding:12px 10px;font-size:14px}.jchoices svg{float:left;margin:6px 10px 6px 0;width:27px}.jchoices strong{margin:0 0 3px;font-size:16px}
+.jmetrics>div{display:flex;align-items:center;justify-content:space-between;padding:10px 13px}.jmetrics strong{font-size:19px;margin:0}
+.jrows>div{grid-template-columns:1fr;gap:3px;padding:9px 0}.jrows dt{font-size:14px}
+.jactions button{width:100%}.jhead button{padding:6px 10px;font-size:14px}.jhead{padding:15px 4%}.jhead strong{font-size:17px}.journey .jhead small{font-size:10px}.jbody{scroll-margin-top:155px}.jfoot{font-size:13px}
+}

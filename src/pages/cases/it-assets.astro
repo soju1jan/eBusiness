@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AssetAward from '../../components/AssetAward.astro';
-import AssetLab from '../../components/AssetLab.astro';
+import AssetJourney from '../../components/AssetJourney.astro';
 import {assignments} from '../../data/schedule.js';
 import {contact} from '../../data/site.js';
 const job=assignments.assets;
@@ -25,9 +25,9 @@ const scope=[
 </div></section>
 <section class="wrap body18"><small>PROJECT SCOPE</small><h2>주요 구축 범위</h2>
 <div class="scope18">{scope.map(([title,desc],i)=><div><b>0{i+1}</b><h3>{title}</h3><p>{desc}</p></div>)}</div></section>
-<section id="lab"><div class="wrap body18"><small>ASSET LIFECYCLE</small><h2>구매한 장비가 모두 등록됐을까요?</h2>
-<p>단계별로 기록을 살펴보고 검수 목록과 자산대장을 대조해 보세요. 가상 데이터로 구성한 업무 예시입니다.</p>
-<AssetLab/></div></section>
+<section id="lab"><div class="wrap body18"><small>ASSET LIFECYCLE</small><h2>기술지원이 끝나는 장비, 교체 예산은 어디까지 진행됐을까요?</h2>
+<p>장비를 선택하고 교체 계획부터 예산 편성, 견적 접수까지 직접 진행해 보세요. 간편 체험에서는 검수 목록과 자산대장을 대조할 수 있습니다.</p>
+<AssetJourney/></div></section>
 <div class="wrap end18"><a href="/business/governance/">내부통제·자산관리 더 보기 →</a><a class="action" href={contact('IT 자산관리')}>IT 자산관리 상담하기</a></div>
 </div></Base>
 <style>
